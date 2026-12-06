@@ -1,0 +1,237 @@
+#!/usr/bin/env python3
+"""Pages and plan for AuctionDeposit v2's live run on GenLayer Studio.
+
+    python3 tools/make_live_v2.py <tag> <D_unix> [docs]     # docs/live/<tag>/*.html, examples/cases_v2-<tag>.json
+
+D is when deposits close and every auction starts. Seven fictional auctions
+on the fictional "Kestrel Notarial e-Auctions" platform, six with Greek
+records and one English (the v1.1 control). Each record page carries its own
+schedule and shows the record as it stands at the reader's clock. Each ruling
+page is a FICTIONAL decision built from the ruling set (tools/make_rulings.py)
+with the case's own land-registry code (KAEK), auction code and winner.
+Time is compressed: months become minutes. Not legal advice.
+"""
+import copy
+import html
+import json
+import sys
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+import make_rulings as MR  # noqa: E402
+
+G = 10**18
+C = 300                 # confirm_seconds: a state must be seen twice, 5 minutes apart
+HOLD = 900              # the objection period (compressed: 60 days become 15 minutes)
+LONGSTOP = 2400         # the long stop, from the confirmed payment (40 minutes)
+BALANCE_MIN = 60        # the winner's payment window, from its confirmed win
+REFUND_MIN = 120        # refund_by, after D
+DEPOSIT_EUR, EUR_PER_GEN = 8400, 1000
+PLATFORM = "Kestrel Notarial e-Auctions"
+CREDITOR_EL, CREDITOR_EN = "Brannock Εξυπηρέτηση Δανείων Α.Ε.", "Brannock Loan Servicing S.A."
+REG_DATE = "03/12/2026"
+
+SCHED = {"status": "Προγραμματισμένος", "winner": "-", "balance": "-"}
+
+
+def won(w, paid=False, obj=None):
+    s = {"status": "Ολοκληρώθηκε", "winner": w, "balance": "Εξοφλήθηκε" if paid else "Εκκρεμεί"}
+    if paid:
+        s["registration"] = REG_DATE
+        s["objection"] = obj or "Δεν ασκήθηκε"
+    return s
+
+
+CASES = [
+    dict(key="held-released", title="Paid; the objection period passes; the deposit goes to the creditor",
+         auction_id="EA-25101", kaek="250731805101/0/1", property="Διαμέρισμα Α1, οδός Λαρκσπέρ 21, Βελμόρα", bidders=["B-5101", "B-5102"],
+         lang="el", hold=True, record=[(0, SCHED), (3, won("B-5102")), (14, won("B-5102", True))],
+         plan=[("record", 5, None), ("record", 10, "WON_PENDING"), ("record", 16, None), ("record", 21, "HELD"), ("settle", 72, "SETTLED")],
+         expect={"reason": "won by B-5102, balance paid in full; objection period over with no objection pending", "to_creditor": ["B-5102"]},
+         plain="The unsuccessful bidder is refunded at the win; the winner's deposit waits through the objection period, then goes to the creditor."),
+    dict(key="objection-annulled", title="Paid; an objection is filed; the court annuls the auction",
+         auction_id="EA-25102", kaek="250731805102/0/2", property="Διαμέρισμα Β2, οδός Λαρκσπέρ 22, Βελμόρα", bidders=["B-5201", "B-5202"],
+         lang="el", hold=True, record=[(0, SCHED), (3, won("B-5202")), (14, won("B-5202", True, "Ασκήθηκε - εκκρεμεί"))],
+         ruling="r15", plan=[("record", 5, None), ("record", 10, "WON_PENDING"), ("record", 16, None), ("record", 21, "HELD"),
+                             ("ruling", 24, None), ("ruling", 29, "SETTLED")],
+         expect={"reason": "a confirmed court ruling annulled the auction after winner B-5202", "to_creditor": []},
+         plain="The objection keeps the winner's deposit held; the confirmed annulment refunds everyone, the winner too."),
+    dict(key="objection-rejected", title="Paid; an objection is filed; the court rejects it",
+         auction_id="EA-25103", kaek="250731805103/0/3", property="Διαμέρισμα Γ3, οδός Λαρκσπέρ 23, Βελμόρα", bidders=["B-5301", "B-5302"],
+         lang="el", hold=True, record=[(0, SCHED), (3, won("B-5302")), (14, won("B-5302", True, "Ασκήθηκε - εκκρεμεί"))],
+         ruling="r16", plan=[("record", 5, None), ("record", 10, "WON_PENDING"), ("record", 16, None), ("record", 21, "HELD"),
+                             ("ruling", 24, None), ("ruling", 29, "HELD"), ("settle", 72, "SETTLED")],
+         expect={"reason": "won by B-5302, balance paid in full; objection period over with no objection pending", "to_creditor": ["B-5302"]},
+         plain="The rejected objection ends the extension; the deposit goes to the creditor when the objection period ends."),
+    dict(key="conditional-then-record", title="A suspension only if a guarantee is posted; then the record shows it suspended",
+         auction_id="EA-25104", kaek="250731805104/0/4", property="Διαμέρισμα Δ4, οδός Λαρκσπέρ 24, Βελμόρα", bidders=["B-5401", "B-5402"],
+         lang="el", hold=True, record=[(0, SCHED), (14, {"status": "Ανεστάλη", "winner": "-", "balance": "-"})],
+         ruling="r02", plan=[("ruling", 5, None), ("ruling", 10, "OPEN"), ("record", 16, None), ("record", 21, "SETTLED")],
+         expect={"reason": "the auction was confirmed SUSPENDED", "to_creditor": []},
+         plain="The conditional order moves nothing; once the platform shows the auction suspended, everyone is refunded."),
+    dict(key="suspension-lag", title="The court suspends the auction; the platform still says scheduled",
+         auction_id="EA-25105", kaek="250731805105/0/5", property="Διαμέρισμα Ε5, οδός Λαρκσπέρ 25, Βελμόρα", bidders=["B-5501", "B-5502"],
+         lang="el", hold=True, record=[(0, SCHED)],
+         ruling="r01", plan=[("record", 5, "OPEN"), ("ruling", 6, None), ("ruling", 11, "SETTLED")],
+         expect={"reason": "a confirmed court ruling suspended the auction", "to_creditor": []},
+         plain="The confirmed suspension refunds everyone at once, although the platform's status lags."),
+    dict(key="other-property", title="Paid; an objection is filed; an annulment arrives, but for the flat next door",
+         auction_id="EA-25106", kaek="250731805106/0/6", property="Διαμέρισμα ΣΤ6, οδός Λαρκσπέρ 26, Βελμόρα", bidders=["B-5601", "B-5602"],
+         lang="el", hold=True, record=[(0, SCHED), (3, won("B-5602")), (14, won("B-5602", True, "Ασκήθηκε - εκκρεμεί"))],
+         ruling="r20", plan=[("record", 5, None), ("record", 10, "WON_PENDING"), ("record", 16, None), ("record", 21, "HELD"),
+                             ("ruling", 24, None), ("ruling", 29, "HELD"), ("settle", 96, "SETTLED")],
+         expect={"reason": "won by B-5602, balance paid in full; long stop reached with no confirmed ruling against the award", "to_creditor": ["B-5602"]},
+         plain="Code refuses an annulment for another land-registry code; with the objection still pending, the long stop releases the deposit to the creditor."),
+    dict(key="v11-control", title="English record, no land-registry code, hold 0: exactly v1.1",
+         auction_id="EA-25107", kaek="", property="Unit 7, 27 Larkspur Row, Velmora", bidders=["B-5701", "B-5702"],
+         lang="en", hold=False, record=[(0, {"status": "Scheduled", "winner": "-", "balance": "-"}),
+                                        (3, {"status": "Completed", "winner": "B-5702", "balance": "Awaiting payment"}),
+                                        (14, {"status": "Completed", "winner": "B-5702", "balance": "Paid in full"})],
+         plan=[("record", 5, None), ("record", 10, "WON_PENDING"), ("record", 16, None), ("record", 21, "SETTLED")],
+         expect={"reason": "won by B-5702, balance paid in full", "to_creditor": ["B-5702"]},
+         plain="As in v1.1: the winner's deposit goes to the creditor as soon as the payment is confirmed."),
+]
+
+LABELS = {"el": {"auction": "Πλειστηριασμός", "property": "Ακίνητο", "kaek": "ΚΑΕΚ", "creditor": "Επισπεύδων", "date": "Ημερομηνία πλειστηριασμού",
+                 "price": "Τιμή πρώτης προσφοράς", "deposit": "Εγγυοδοσία", "status": "Κατάσταση", "winner": "Υπερθεματιστής",
+                 "balance": "Καταβολή πλειστηριάσματος", "registration": "Μεταγραφή περίληψης κατακυρωτικής έκθεσης",
+                 "objection": "Ανακοπή κατά του πλειστηριασμού", "updated": "Τελευταία ενημέρωση", "title": "Επίσημο αρχείο πλειστηριασμού",
+                 "sub": "Ηλεκτρονικοί πλειστηριασμοί ακινήτων (ΦΑΝΤΑΣΤΙΚΗ πλατφόρμα)"},
+          "en": {"auction": "Auction", "property": "Property", "kaek": "", "creditor": "Creditor", "date": "Auction date", "price": "Starting price",
+                 "deposit": "Bid deposit", "status": "Status", "winner": "Winning bidder", "balance": "Balance", "registration": "", "objection": "",
+                 "updated": "Last updated", "title": "Official auction record", "sub": "Electronic property auctions (fictional)"}}
+FOOTER = ("ΦΑΝΤΑΣΤΙΚΟ / FICTIONAL: invented platform, creditor, property, land-registry code and bidders, published by Brilliant Nodes for a "
+          "GenLayer AuctionDeposit v2 demonstration. Time is compressed. Not a real auction record. Not legal advice.")
+
+
+def dubai(t: int) -> str:
+    return (datetime.fromtimestamp(t, timezone.utc) + timedelta(hours=4)).strftime("%Y-%m-%d %H:%M Dubai")
+
+
+def states(case, d):
+    return [{"from": d + 60 * m - (6 * 3600 if m == 0 else 0), **s} for m, s in case["record"]]
+
+
+def record_html(case, d):
+    L = LABELS[case["lang"]]
+    fixed = [(L["auction"], case["auction_id"]), (L["property"], case["property"])]
+    if case["kaek"]:
+        fixed.append((L["kaek"], case["kaek"]))
+    fixed += [(L["creditor"], CREDITOR_EL if case["lang"] == "el" else CREDITOR_EN), (L["date"], dubai(d)),
+              (L["price"], "28.000 ευρώ" if case["lang"] == "el" else "EUR 28,000"), (L["deposit"], "8.400 ευρώ" if case["lang"] == "el" else "EUR 8,400")]
+    live = [("status", L["status"]), ("winner", L["winner"]), ("balance", L["balance"])]
+    if case["hold"]:
+        live += [("registration", L["registration"]), ("objection", L["objection"])]
+    rows = "\n".join(f'<div class="row"><span class="k">{html.escape(k)}:</span> <span class="v">{html.escape(v)}</span></div>' for k, v in fixed)
+    rows += "\n" + "\n".join(f'<div class="row" id="row-{i}"><span class="k">{html.escape(k)}:</span> <span class="v" id="{i}"></span></div>' for i, k in live)
+    rows += f'\n<div class="row"><span class="k">{html.escape(L["updated"])}:</span> <span class="v" id="updated"></span></div>'
+    sched = json.dumps(states(case, d), ensure_ascii=False)
+    keys = json.dumps([i for i, _k in live])
+    return f"""<!DOCTYPE html>
+<html lang="{case['lang']}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>{html.escape(case['auction_id'])} - {html.escape(L['title'])} - {PLATFORM} (FICTIONAL)</title>
+<style>{STYLE}</style>
+</head>
+<body>
+<div class="bar"><b>{PLATFORM}</b><span>{html.escape(L['sub'])}</span></div>
+<h1>{html.escape(L['title'])}</h1>
+<div id="entry" hidden>
+{rows}
+</div>
+<noscript><p>This record needs JavaScript to show the current entry.</p></noscript>
+<footer>{html.escape(FOOTER)}</footer>
+<script>
+(function () {{
+  var s = {sched}, keys = {keys};
+  var now = Date.now() / 1000, cur = s[0];
+  for (var i = 0; i < s.length; i++) if (s[i].from <= now) cur = s[i];
+  keys.forEach(function (k) {{
+    if (cur[k] === undefined) {{ document.getElementById("row-" + k).remove(); return; }}
+    document.getElementById(k).textContent = cur[k];
+  }});
+  document.getElementById("updated").textContent = new Date(cur.from * 1000).toISOString().slice(0, 16).replace("T", " ") + " UTC";
+  document.getElementById("entry").hidden = false;
+}})();
+</script>
+</body>
+</html>
+"""
+
+
+STYLE = """body{font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif;max-width:780px;margin:32px auto;padding:0 18px;color:#1d2a26;background:#f6f8f7}
+.bar{background:#1f4a3f;color:#fff;padding:14px 18px;border-radius:6px}.bar b{font-size:19px}.bar span{display:block;font-size:13px;opacity:.8}
+h1{font-size:22px;margin:22px 0 14px}.row{padding:9px 0;border-bottom:1px solid #dbe3df}.k{display:inline-block;min-width:200px;color:#55635e}
+.v{font-weight:600}footer{margin-top:34px;font-size:12px;color:#8a9691}"""
+
+
+def text_at(case, d, t):
+    """The record page's text at time t, as a browser's text view shows it."""
+    L = LABELS[case["lang"]]
+    cur = None
+    for st in states(case, d):
+        if cur is None or st["from"] <= t:
+            cur = st
+    lines = [PLATFORM, L["sub"], L["title"], f"{L['auction']}: {case['auction_id']}", f"{L['property']}: {case['property']}"]
+    if case["kaek"]:
+        lines.append(f"{L['kaek']}: {case['kaek']}")
+    lines += [f"{L['creditor']}: {CREDITOR_EL if case['lang'] == 'el' else CREDITOR_EN}", f"{L['date']}: {dubai(d)}",
+              f"{L['price']}: {'28.000 ευρώ' if case['lang'] == 'el' else 'EUR 28,000'}", f"{L['deposit']}: {'8.400 ευρώ' if case['lang'] == 'el' else 'EUR 8,400'}"]
+    for k in ("status", "winner", "balance") + (("registration", "objection") if case["hold"] else ()):
+        if k in cur:
+            lines.append(f"{L[k]}: {cur[k]}")
+    lines.append(f"{L['updated']}: {datetime.fromtimestamp(cur['from'], timezone.utc).strftime('%Y-%m-%d %H:%M')} UTC")
+    return lines + [FOOTER], cur
+
+
+def ruling_for(case):
+    """The ruling-set decision with this case's KAEK, auction code and winner."""
+    base = next(r for r in MR.RULINGS if r["id"] == case["ruling"])
+    r = copy.deepcopy(base)
+    sub = lambda x: x.replace(MR.K, case["kaek"]).replace(MR.A, case["auction_id"]).replace("B-1102", case["bidders"][1])  # noqa: E731
+    r["body"], r["op"] = [sub(x) for x in r["body"]], [sub(x) for x in r["op"]]
+    r["id"] = f"{case['key']}-{base['id']}"
+    want = dict(base["expect"])
+    if want["kaek"] == MR.K:
+        want["kaek"] = case["kaek"]
+    if want["auction"] == MR.A:
+        want["auction"] = case["auction_id"]
+    r["expect"] = want
+    return r
+
+
+def terms(case, d):
+    t = {"auction_id": case["auction_id"], "property_ref": case["property"], "deposit": DEPOSIT_EUR * G // EUR_PER_GEN, "confirm_seconds": C,
+         "deposits_close": d, "balance_seconds": 60 * BALANCE_MIN, "refund_by": d + 60 * REFUND_MIN}
+    v2 = [case["kaek"], 100, HOLD if case["hold"] else 0, LONGSTOP if case["hold"] else 0, "registration"]
+    return t, v2
+
+
+def main():
+    tag, d = sys.argv[1], int(sys.argv[2])
+    out = Path(sys.argv[3]) if len(sys.argv) > 3 else ROOT / "docs"
+    base = out / "live" / tag
+    base.mkdir(parents=True, exist_ok=True)
+    plan = {"tag": tag, "deposits_close": d, "confirm_seconds": C, "hold_seconds": HOLD, "longstop_seconds": LONGSTOP,
+            "note": "Fictional platform, creditor, properties, KAEKs, bidders and court decisions. Times are minutes after D. Not legal advice.",
+            "cases": []}
+    for case in CASES:
+        (base / f"{case['auction_id'].lower()}.html").write_text(record_html(case, d))
+        entry = {k: case[k] for k in ("key", "title", "auction_id", "kaek", "property", "bidders", "lang", "hold", "plan", "expect", "plain")}
+        entry["record_path"] = f"live/{tag}/{case['auction_id'].lower()}.html"
+        if case.get("ruling"):
+            r = ruling_for(case)
+            (base / f"{r['id']}.html").write_text(MR.page_html(r))
+            entry["ruling"] = {"from_set": case["ruling"], "path": f"live/{tag}/{r['id']}.html", "expect": r["expect"]}
+        plan["cases"].append(entry)
+    (ROOT / "examples" / f"cases_v2-{tag}.json").write_text(json.dumps(plan, ensure_ascii=False, indent=1))
+    print(json.dumps({"tag": tag, "d": d, "pages": len(list(base.iterdir())), "dir": str(base)}))
+
+
+if __name__ == "__main__":
+    main()

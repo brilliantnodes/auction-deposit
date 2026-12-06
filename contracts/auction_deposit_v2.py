@@ -561,14 +561,26 @@ def _is_date(v: str) -> bool:
     return False
 
 
+def _line_value(pl: str, start: int, labels) -> str:
+    """What a label line (found by _label_form_lines) prints after its label."""
+    eol = pl.find("\n", start)
+    line = pl[start:] if eol < 0 else pl[start:eol]
+    k = 0
+    while k < len(line) and (line[k] in SEPARATORS or line[k] in LEAD_MARKS):
+        k += 1
+    rest = line[k:]
+    lab = max((x for x in labels if rest.startswith(x)), key=len, default="")
+    return rest[len(lab):].strip(" :|=\t")
+
+
 def _hold_fields(ans: dict, page: str, r: dict) -> dict:
     """v2, an auction with an objection hold: add the registration and
     objection lines to a reading of a completed auction, by the same rules as
     the other fields (closed labels, the value anchored after its label on the
     validator's own copy, one such line only, no qualifying next line, closed
-    phrase tables: anything else is UNCLEAR). A page that prints no such line
-    reads NOT_YET and NONE; a copy that leaves out a line the page prints is
-    no reading."""
+    phrase tables: anything else is UNCLEAR). A page that prints no such line,
+    or prints it empty ("-"), reads NOT_YET and NONE; a copy that leaves out a
+    value the page prints is no reading."""
     if r["kind"] != "READ":
         return r
     out = {**r, "registration": "", "objection": ""}
@@ -580,9 +592,9 @@ def _hold_fields(ans: dict, page: str, r: dict) -> dict:
         f = _unlabel(_field(ans, key))
         lab, val = _norm_label(f.get("label")), _norm(f.get("value"))
         lines = _label_form_lines(pl, labels)
-        if lab == "" and _norm_phrase(val) in EMPTY_VALUES:
-            if lines:
-                return {"kind": "NO_READING", "reason": "N2_AMBIGUOUS"}  # the page prints the line, the copy left it out
+        if _norm_phrase(val) in EMPTY_VALUES:
+            if any(_norm_phrase(_line_value(pl, x, labels)) not in EMPTY_VALUES for x in lines):
+                return {"kind": "NO_READING", "reason": "N2_AMBIGUOUS"}  # the page prints a value, the copy left it out
             out[key] = empty
             continue
         if lab not in labels:

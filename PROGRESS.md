@@ -244,3 +244,6 @@ Record: `examples/aborted/live-studio-v2-v2a.json`. Contract [`0x1E40c071…`](h
 ## Before v2
 
 v1 and v1.1 (accepted 23 Nov 2026): live runs s1 (Studio) and b1 (Bradbury), the Try it page and the article; see the README.
+
+---
+Built by Brilliant Nodes on GenLayer.

@@ -10,7 +10,8 @@
 - **Live:** run v2b on Studio, seven cases in seven contracts, 7 of 7 as planned, all balances zero at the end; tx hashes in [PROGRESS.md](PROGRESS.md).
 - **Tests:** 333 v2 tests in `tests/v2` plus the 259 v1.1 tests unchanged against v2; `tools/mutate_v2.py`: 298 of 298 mutants caught (159 from v1.1 applied to v2, 139 new), five more listed as equivalent with the reasons. The same 592 tests (v1.1 + v2) also pass on GenVM v0.6 against the packed Bradbury build (`tools/test_v6.sh <venv> --v2`).
 - **Where to look in the code:** `_fold` and the Greek tables (top); `_interpret_ruling`, `_check_ruling`, `_same_ruling`, `_ruling_effect` (the ruling); `_hold`, `_hold_end`, `_confirm_held`, `_confirm_ruling`, `_apply_ruling` (the money); the precedence order is written at the top of the file.
-- **Not yet done:** a Greek lawyer has not reviewed the procedure claims; appeals are not modelled; the "Try it yourself" page still runs v1.1.
+- **Try v2 yourself:** the "Try it yourself" page offers v2 stories (Greek record, a court decision, the hold) next to v1.1, on the v2 visitor contract `0xDA9A…2835`. Summary for the milestone: [MILESTONE.md](MILESTONE.md).
+- **Not yet done:** a Greek lawyer has not reviewed the procedure claims; appeals are not modelled.
 
 ## 1. How consensus binds the money (v1.1, unchanged in v2)
 
@@ -41,4 +42,4 @@
 - Demo video file: [`docs/auctiondeposit-demo-v3.mp4`](docs/auctiondeposit-demo-v3.mp4) (91 s; the earlier cut `docs/auctiondeposit-demo.mp4` is kept)
 - Limits, stated plainly: README, [Limits](README.md#limits-stated-plainly)
 
-*Fictional platform, creditor, properties and bidders; test GEN only. Not legal advice.*
+*Fictional platform, creditor, court, properties and bidders; test GEN only. Not legal advice. Built by Brilliant Nodes on GenLayer.*

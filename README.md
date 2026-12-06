@@ -10,7 +10,7 @@ When a bank or loan servicer auctions a repossessed property, every bidder must 
 
 Status: **work in progress**. Contract v2 (`contracts/auction_deposit_v2.py`) is the current version; the accepted v1.1 (`contracts/auction_deposit.py`) is unchanged and still runs the "Try it yourself" page.
 
-**Try it yourself:** https://brilliantnodes.github.io/auction-deposit/app/ runs your own fictional auction on GenLayer Studio with free temporary accounts (creditor and two bidders; the record shows a paid, defaulted or cancelled outcome; about 20 to 35 minutes). Everything in the demo is fictional: the auction platform, creditor, properties and bidders. Test GEN only. Not legal advice.
+**Try it yourself:** https://brilliantnodes.github.io/auction-deposit/app/ runs your own fictional auction on GenLayer Studio with free temporary accounts (creditor and two bidders; about 20 to 35 minutes). Choose **v1.1** (English record: paid, defaulted or cancelled) or **v2** (Greek record and a court decision: a suspension while the platform lags, a conditional suspension, or an annulment after payment; v2 visitor contract [`0xDA9A…2835`](https://explorer-studio.genlayer.com/address/0xDA9A315AAb9e4C39629f378624d42Ae68a6C2835), `tools/deploy_visitor_v2.py`). **Milestone summary:** [MILESTONE.md](MILESTONE.md). Everything in the demo is fictional: the auction platform, creditor, properties and bidders. Test GEN only. Not legal advice.
 
 **The article:** [Who holds the deposit? A proposal for settling property-auction deposits from the official auction record](https://brilliantnodes.github.io/auction-deposit/article.html). **For reviewers:** [REVIEWERS.md](REVIEWERS.md).
 
@@ -144,3 +144,6 @@ python3 tools/baseline.py                                                       
 - `tests/direct/test_auction_deposit_more.py` holds the tests added for every break the first mutation check found uncaught.
 - `tools/mutate.py` breaks the contract on purpose, one change at a time (150 changes), and checks that the tests catch each one; three further changes are listed as equivalent, with the reasons.
 - GenVM v0.6 (Testnet Bradbury): `bradbury/port.py` makes `bradbury/build/auction_deposit.py` and the compressed `auction_deposit_packed.py` (12.3 KB; ClaimEscrow's 15.5 KB packed build deployed on Bradbury where its 42.7 KB plain build did not); `tools/test_v6.sh` runs the unchanged tests against either with genlayer-test 0.30.0rc2 (`pip install --pre genlayer-test==0.30.0rc2`) and `tests/conftest_v6.py`.
+
+---
+Built by Brilliant Nodes on GenLayer. Fictional demo; test GEN only; not legal advice.

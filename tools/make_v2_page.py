@@ -215,7 +215,7 @@ def index():
 <p><b>We continue building on GenLayer.</b> At a Greek property auction, a bidder's deposit can hang on a judge's order written in Greek legal language, and only about 1 in 7 auctions ends in a sale.</p>
 <p>v2 reads the auction record in Greek and reads the judge's order too. Several independent AI validators must agree on what the order does and which property it covers; plain code checks the property's land-registry number exactly; the winner's deposit waits through the objection period before it reaches the creditor.</p>
 <span class="pill">Fictional court, platform, parties and properties</span><span class="pill">Test GEN only</span><span class="pill">Not legal advice</span>
-<p class="small" style="margin-top:12px"><a href="../">Back to AuctionDeposit (v1.1 site)</a> · <a href="diff.html">Code diff v1.1 → v2</a> · <a href="{REPO}/compare/717ab88...main">Compare on GitHub</a> · <a href="{REPO}/blob/main/contracts/auction_deposit_v2.py">Contract v2</a> · <a href="{REPO}/blob/main/PROGRESS.md">Progress log</a></p>
+<p class="small" style="margin-top:12px"><a href="../">Back to AuctionDeposit (v1.1 site)</a> · <a href="diff.html">Code diff v1.1 → v2</a> · <a href="{REPO}/compare/717ab88...main">Compare on GitHub</a> · <a href="{REPO}/blob/main/contracts/auction_deposit_v2.py">Contract v2</a> · <a href="{REPO}/blob/main/PROGRESS.md">Progress log</a> · <a href="{REPO}/blob/main/MILESTONE.md">Milestone summary</a> · <a href="../app/">Try v2 yourself</a></p>
 </div></header>
 <main>
 <h2>What changed in v2</h2>
@@ -283,6 +283,7 @@ def diff_page():
 <p>Every line v2 adds (green) or changes (red, then green) in the contract. {adds} lines added, {dels} lines changed or removed. The v1.1 file itself stays as it is in the repository.</p>
 <p class="small"><a href="./">What changed in v2, in plain words</a> · <a href="{REPO}/compare/717ab88...main">Compare on GitHub</a></p></div></header>
 <main><pre class="diff">{"".join(lines)}</pre></main>
+<footer>Built by Brilliant Nodes on GenLayer. Fictional demo; test GEN only; not legal advice.</footer>
 </div></body></html>
 """
 

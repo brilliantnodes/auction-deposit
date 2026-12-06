@@ -109,7 +109,7 @@ def main():
         for s in d["steps"]:
             lines.append(f'| {s.get("sent_utc", s.get("at", ""))} | {s["case"]} | `{s["fn"]}` | {tx(s.get("tx"))} | {s.get("status")} / {s.get("execution")} |')
         lines.append("")
-    lines += ["## Before v2", "", "v1 and v1.1 (accepted 23 Nov 2026): live runs s1 (Studio) and b1 (Bradbury), the Try it page and the article; see the README."]
+    lines += ["## Before v2", "", "v1 and v1.1 (accepted 23 Nov 2026): live runs s1 (Studio) and b1 (Bradbury), the Try it page and the article; see the README.", "", "---", "Built by Brilliant Nodes on GenLayer."]
     (ROOT / "PROGRESS.md").write_text("\n".join(lines) + "\n")
     print("PROGRESS.md written")
 

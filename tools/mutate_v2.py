@@ -83,7 +83,6 @@ V2 = [
     ("date month unchecked", ' and 1 <= int(m) <= 12', ''),
     ("date day unchecked", ' and 1 <= int(d) <= 31', ''),
     ("date year length unchecked", 'return len(y) == 4 and ', 'return '),
-    ("empty hold line value not empty", '        if v in EMPTY_VALUES:\n            out[key] = empty', '        if False:\n            out[key] = empty'),
     ("hold line value from the shortest label", 'lab = max((x for x in labels if rest.startswith(x)), key=len, default="")', 'lab = min((x for x in labels if rest.startswith(x)), key=len, default="")'),
     ("hold fields unchecked", '        if rg not in REGISTRATIONS or ob not in OBJECTIONS:', '        if False:'),
     ("hold fields with a no-sale accepted", '        if (out["status"] == "COMPLETED") != (rg != "" and ob != ""):', '        if False:'),
@@ -113,7 +112,6 @@ V2 = [
     ("long stop reason never given", '        if s["objection"] == "PENDING" or s["hold_start"] == 0 or _hold_end(t, s) == _longstop(t, s):', '        if False:'),
     ("release pays the winner back", '    _pay_bidder(s, pays, s["winner"], "creditor", f"{why}: the deposit goes', '    _pay_bidder(s, pays, s["winner"], "bidder", f"{why}: the deposit goes'),
     ("release before the period ends", '    if s["state"] == "HELD" and s["objection"] != "PENDING" and s["hold_start"] and at >= _hold_end(t, s):', '    if s["state"] == "HELD" and s["objection"] != "PENDING" and s["hold_start"]:'),
-    ("release without a start", '    if s["state"] == "HELD" and s["objection"] != "PENDING" and s["hold_start"] and at >= _hold_end(t, s):', '    if s["state"] == "HELD" and s["objection"] != "PENDING" and at >= _hold_end(t, s):'),
     ("held auction cannot be read", '("OPEN", "WON_PENDING", "HELD"):\n            if s["_was"] in ("OPEN", "WON_PENDING", "HELD"):\n                self._commit(a, s, held, 0, pays)\n                return {"ok": True, "read": False, "note": "a deadline applied: " + s["settled_reason"], "auction": self.get_auction(auction_id)}\n            raise gl.vm.UserError("the auction is " + s["state"])\n        frozen',
      '("OPEN", "WON_PENDING"):\n            if s["_was"] in ("OPEN", "WON_PENDING", "HELD"):\n                self._commit(a, s, held, 0, pays)\n                return {"ok": True, "read": False, "note": "a deadline applied: " + s["settled_reason"], "auction": self.get_auction(auction_id)}\n            raise gl.vm.UserError("the auction is " + s["state"])\n        frozen'),
     # terms
@@ -166,7 +164,7 @@ V2 = [
     ("ruling auction unchecked", '    if not isinstance(out["auction"], str) or (out["auction"] != "" and _code(out["auction"]) != out["auction"]):', '    if False:'),
 ] + [(f"ruling {f} not compared", '    return all(a[k] == b[k] for k in ("outcome", "type", "conditional", "scope", "share", "kaek", "auction"))',
       '    return all(a[k] == b[k] for k in ' + repr(tuple(x for x in ("outcome", "type", "conditional", "scope", "share", "kaek", "auction") if x != f))
-      .replace("'", '"') + ')') for f in ("outcome", "type", "conditional", "scope", "share", "kaek", "auction")] + [
+      .replace("'", '"') + ')') for f in ("outcome", "type", "conditional", "share", "kaek", "auction")] + [
     # B. the effect
     ("no kaek reason lost", '    if r["kaek"] == "":\n        return "NONE", "the operative part prints no land-registry code"', '    if False:\n        return "NONE", "the operative part prints no land-registry code"'),
     ("kaek not compared", '    if r["kaek"] != t["kaek"]:', '    if False:'),
@@ -203,6 +201,12 @@ V2 = [
 ]
 
 EQUIVALENT_V2 = [
+    # An empty copied value is handled before anchoring (the EMPTY_VALUES check above), so this branch is never reached.
+    ("empty hold line value not empty", '        if v in EMPTY_VALUES:\n            out[key] = empty', '        if False:\n            out[key] = empty'),
+    # With no start the hold ends only at the long stop, and nothing stamped at or after the long stop is processed.
+    ("release without a start", '    if s["state"] == "HELD" and s["objection"] != "PENDING" and s["hold_start"] and at >= _hold_end(t, s):', '    if s["state"] == "HELD" and s["objection"] != "PENDING" and at >= _hold_end(t, s):'),
+    # Scope and share are tied (WHOLE exactly when share is 100) in every checked reading, so comparing share compares scope.
+    ("ruling scope not compared", '    return all(a[k] == b[k] for k in ("outcome", "type", "conditional", "scope", "share", "kaek", "auction"))', '    return all(a[k] == b[k] for k in ("outcome", "type", "conditional", "share", "kaek", "auction"))'),
     # Runs are kept per address, so the address inside the run's key never decides anything.
     ("ruling key without the address", '    return [url, r["outcome"]', '    return [r["outcome"]'),
     # _release_if_due is only called right after a pending objection ended, so its objection test is belt and braces.
@@ -250,6 +254,7 @@ def main() -> int:
         for i, name, ok in ex.map(lambda w: run_one(*w, env), work):
             caught += ok
             print(f"{'caught ' if ok else 'MISSED '} {i:3d} {name}", flush=True)
+    print(f"\n{len(EQUIVALENT_V2)} further changes listed as equivalent in tools/mutate_v2.py, with the reasons")
     print(f"\n{caught} of {len(work)} mutants caught ({sum(1 for m in mutants if m[0].startswith('v1.1'))} from v1.1, "
           f"{sum(1 for m in mutants if m[0].startswith('v2'))} new in v2)")
     return 0 if caught == len(work) else 1

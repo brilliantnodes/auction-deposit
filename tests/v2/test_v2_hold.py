@@ -382,3 +382,18 @@ def test_terms_accepted_edges(env):
     assert b["terms"]["kaek"] == "" and b["hold"]["objection"] == ""
     c = open_(env, hold=0, longstop=0)                                   # a KAEK with no hold: rulings, v1.1 payout timing
     assert c["terms"]["hold_seconds"] == 0 and c["terms"]["kaek"] == KAEK
+
+
+def test_hold_auction_reads_with_the_hold_prompt(env):
+    # the model is asked for the registration and objection lines only when the auction has a hold
+    import re as _re
+    from tests.v2.conftest import URL
+    ready(env)
+    pg, ans = grec(*PAID, rg=DATE, ob=NONE)
+    env.vm.clear_mocks()
+    env.vm.warp(iso(WON))
+    env.vm.sender = env.anyone
+    env.vm.mock_web(_re.escape(URL), {"status": 200, "body": pg})
+    env.vm.mock_llm(r"(?s).*registration \(μεταγραφή\) of the award summary.*objection \(ανακοπή\).*", ans)
+    r = env.c.read_record("1")["reading"]
+    assert r["kind"] == "READ" and r["registration"] == "REGISTERED"

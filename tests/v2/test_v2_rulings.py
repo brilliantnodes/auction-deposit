@@ -375,3 +375,52 @@ def test_duplicate_record_hosts_refused_with_separate_ruling_hosts(direct_vm, di
     direct_vm.warp(iso(T0))
     with pytest.raises(Exception, match="record_hosts must list"):
         direct_deploy(CONTRACT, json.dumps([HOST, HOST]), C, json.dumps([RHOST]))
+
+
+def test_a_ruling_reading_moves_the_reading_clock(env):
+    # a record reading stamped before an already processed ruling reading is an older reading processed late
+    ready(env)
+    rread(env, *CONDITIONAL, CLOSE + 1000)
+    a = read(env, grec("Ματαιώθηκε"), CLOSE + 500)["auction"]
+    assert a["log"][-1]["what"] == "IGNORED" and a["log"][-1]["note"] == "an older reading processed late"
+    other = f"https://{RHOST}/rulings/r02.html"
+    a = rread(env, *SUSPENSION, CLOSE + 800, url=other)["auction"]
+    assert a["log"][-1]["note"] == "an older reading processed late" and other not in a["rulings_waiting"]
+
+
+# ------------------------------------------------- added after the v2 mutation check
+
+
+@pytest.mark.parametrize("v", ["250731804017/a/3", "250731804017/0/x", "250731804017/0/ 3x"])
+def test_kaek_suffix_digits_only(mod, v):
+    assert mod._kaek(v) == ""
+
+
+@pytest.mark.parametrize("over", [dict(scope="half", share_percent=50), dict(scope="share", share_percent=None), dict(scope="share", share_percent="50")])
+def test_scope_and_share_checked_on_their_own(mod, over):
+    pg, ans = SUSPENSION
+    assert mod._interpret_ruling({**json.loads(ans), **over}, pg) == {"kind": "NO_READING", "reason": "R2_FORMAT"}
+
+
+@pytest.mark.parametrize("bad", [R(scope="HALF", share=50), R(scope="SHARE", share=None), R(scope="SHARE", share="50")])
+def test_check_ruling_scope_and_share_on_their_own(mod, bad):
+    with pytest.raises(Exception):
+        mod._check_ruling(bad)
+
+
+def test_a_confirmed_ruling_leaves_the_waiting_list(env):
+    ready(env)
+    a = rtwice(env, *CONDITIONAL, CLOSE + 100)["auction"]
+    assert RURL not in a["rulings_waiting"]
+    a = rread(env, *CONDITIONAL, CLOSE + 100 + 2 * C + 10)["auction"]   # a third look starts a new run, it confirms nothing
+    assert a["log"][-1]["what"] == "RULING READ" and RURL in a["rulings_waiting"]
+
+
+def test_a_waiting_ruling_can_change_its_reading_when_the_list_is_full(env, mod):
+    ready(env)
+    urls = [f"https://{RHOST}/rulings/x{i}.html" for i in range(mod.MAX_RULING_RUNS)]
+    for i, u in enumerate(urls):
+        rread(env, *CONDITIONAL, CLOSE + 100 + i, url=u)
+    rread(env, *SUSPENSION, CLOSE + 200, url=urls[0])                    # same address, new reading: its run restarts
+    a = rread(env, *SUSPENSION, CLOSE + 200 + C, url=urls[0])["auction"]
+    assert a["state"] == "SETTLED"

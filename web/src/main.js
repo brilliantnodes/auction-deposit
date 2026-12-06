@@ -24,7 +24,7 @@ const CHANGE_AT = 10 * 60; // and the balance change from D + 10 min
 const CONFIRM = 120;
 const BALANCE_SECONDS = 15 * 60;
 const REFUND_AFTER = 40 * 60;
-const LEAD = 6 * 60; // at least this long to set up deposits before the auction starts
+const LEAD = 12 * 60; // at least this long to set up deposits before the auction starts (Studio can take minutes per transaction when busy)
 const PAGES_FROM = 1795239900; // first and last slot with a published record page
 const PAGES_TO = 1798695000;
 const G = 10n ** 18n;
@@ -348,7 +348,7 @@ async function send(role, fn, args, value, what) {
       if (ans && ans.reverted) { drawSteps("REVEALING", true); $("life-note").textContent = `The contract refused this step: ${ans.reverted}`; }
       else if (ans && ans.ok === false) { drawSteps("REVEALING", true); $("life-note").textContent = `Refused and credited straight back: ${ans.error}`; }
       else if (ans && ans.reading) { const r = ans.reading; $("life-note").textContent = r.kind === "READ" ? `Validators agreed on: status ${r.status}${r.winner ? ", winner " + r.winner : ""}${r.balance ? ", balance " + r.balance : ""}.` : `No reading (${r.reason}); nothing moved. Read again.`; }
-      else if (ans && ans.ruling) { const r = ans.ruling; $("life-note").textContent = r.kind === "READ" ? `Validators agreed: the court ${r.outcome.toLowerCase()} a ${r.type.toLowerCase()}${r.conditional ? " on a condition" : ""}, ${r.scope === "WHOLE" ? "whole property" : r.share + "% share"}, KAEK ${r.kaek || "none"}. Effect once seen twice: ${ans.effect} (${ans.why}).` : `No reading (${r.reason}); nothing moved. Read again.`; }
+      else if (ans && ans.ruling) { const r = ans.ruling; $("life-note").textContent = r.kind === "READ" ? `Validators agreed: the court ${r.outcome.toLowerCase()} ${r.type === "ANNULMENT" ? "an annulment objection" : r.type === "SUSPENSION" ? "a suspension application" : "an application"}${r.conditional ? ", on a condition" : ""}, ${r.scope === "WHOLE" ? "whole property" : r.share + "% share"}, KAEK ${r.kaek || "none"}. Effect once seen twice: ${ans.effect} (${ans.why}).` : `No reading (${r.reason}); nothing moved. Read again.`; }
       else if (ans && ans.amount) $("life-note").textContent = `Accepted: ${gen(ans.amount)} is on its way; it reaches the wallet when the transaction is finalized.`;
       else $("life-note").textContent = "Accepted by a majority of validators.";
       out = { hash, answer: ans };

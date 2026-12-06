@@ -20,7 +20,7 @@ Fictional court, platform, parties and properties; test GEN only; simplified pro
 - Plain-words page with a before/after table: https://brilliantnodes.github.io/auction-deposit/v2/
 - Line-by-line code diff (v1.1 to v2): https://brilliantnodes.github.io/auction-deposit/v2/diff.html
 - All changes on GitHub: https://github.com/brilliantnodes/auction-deposit/compare/717ab88...main
-- Try it yourself, now with v2 stories: https://brilliantnodes.github.io/auction-deposit/app/ (choose "v2 (new)"; v2 visitor contract [`0xDA9A315AAb9e4C39629f378624d42Ae68a6C2835`](https://explorer-studio.genlayer.com/address/0xDA9A315AAb9e4C39629f378624d42Ae68a6C2835))
+- Try it yourself, now with v2 stories: https://brilliantnodes.github.io/auction-deposit/app/ (choose "v2 (new)"; v2 visitor contract [`0xDA9A315AAb9e4C39629f378624d42Ae68a6C2835`](https://explorer-studio.genlayer.com/address/0xDA9A315AAb9e4C39629f378624d42Ae68a6C2835)). Two headless click-throughs on Studio settled as designed: "annulled" (record read twice, deposit held, decision read twice, everyone refunded; [`examples/try/e2e-v2-annulled/`](examples/try/e2e-v2-annulled/)) and "suspension" (decision read twice, everyone refunded; [`examples/try/e2e-v2-suspension/`](examples/try/e2e-v2-suspension/)).
 - Full description, the legal grounding and the limits: [README, What changed in v2](README.md#what-changed-in-v2) and [Limits](README.md#limits-stated-plainly)
 
 ## Why it needs AI: the day-1 gate

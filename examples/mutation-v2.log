@@ -1,0 +1,302 @@
+caught    1 v1.1: label not stripped
+caught    2 v1.1: label stripped without a separator
+caught    3 v1.1: label match case-sensitive
+caught    4 v1.1: upper-case hosts allowed
+caught    5 v1.1: internal hosts allowed
+caught    6 v1.1: duplicate hosts allowed
+caught    7 v1.1: confirm floor ignored
+caught    8 v1.1: any host accepted
+caught    9 v1.1: http accepted
+caught   10 v1.1: port accepted
+caught   11 v1.1: query string accepted
+caught   12 v1.1: bare host accepted
+caught   13 v1.1: auction id of any text
+caught   14 v1.1: control characters in text
+caught   15 v1.1: zero deposit
+caught   16 v1.1: confirm below the deployment minimum
+caught   17 v1.1: times without horizon
+caught   18 v1.1: deposits_close in the past
+caught   19 v1.1: payment window too short
+caught   20 v1.1: payment window without limit
+caught   21 v1.1: refund_by too early
+caught   22 v1.1: creditor not indexed
+caught   23 v1.1: codes keep their case
+caught   24 v1.1: codes of any length
+caught   25 v1.1: codes of any characters
+caught   26 v1.1: codes may start or end with a hyphen
+caught   27 v1.1: deposit on a closed auction
+caught   28 v1.1: deposit after close
+caught   29 v1.1: deposit without the digest
+caught   30 v1.1: creditor may bid
+caught   31 v1.1: a code used twice
+caught   32 v1.1: an address bids twice
+caught   33 v1.1: no bidder limit
+caught   34 v1.1: more than the deposit accepted
+caught   35 v1.1: refused value kept
+caught   36 v1.1: bidder not indexed
+caught   37 v1.1: bid withdrawn after close
+caught   38 v1.1: withdrawn bidder stays registered
+caught   39 v1.1: anyone cancels
+caught   40 v1.1: cancel after close
+caught   41 v1.1: cancel keeps the deposits
+caught   42 v1.1: older reading counted (copy 1 of 2)
+caught   43 v1.1: older reading counted (copy 2 of 2)
+caught   44 v1.1: last reading time not kept (copy 1 of 2)
+caught   45 v1.1: last reading time not kept (copy 2 of 2)
+caught   46 v1.1: readings before close count
+caught   47 v1.1: unclear breaks the run
+caught   48 v1.1: open state does not restart the run
+caught   49 v1.1: one look confirms (copy 1 of 2)
+caught   50 v1.1: one look confirms (copy 2 of 2)
+caught   51 v1.1: confirm needs more than confirm_seconds (copy 1 of 2)
+caught   52 v1.1: confirm needs more than confirm_seconds (copy 2 of 2)
+caught   53 v1.1: run kept after confirming
+caught   54 v1.1: another state does not restart the run (copy 1 of 2)
+caught   55 v1.1: another state does not restart the run (copy 2 of 2)
+caught   56 v1.1: readings counted at the auction clock
+caught   57 v1.1: unclear balance counts
+caught   58 v1.1: adjourned treated as an outcome
+caught   59 v1.1: no-sale after a winner ignored
+caught   60 v1.1: no-sale after a winner keeps the winner's deposit
+caught   61 v1.1: no-sale keeps the deposits
+caught   62 v1.1: winner may change
+caught   63 v1.1: outside winner keeps the deposits
+caught   64 v1.1: outside winner not closed
+caught   65 v1.1: losers not refunded
+caught   66 v1.1: winner refunded with the losers
+caught   67 v1.1: winner time not kept
+caught   68 v1.1: pending leaves the auction open
+caught   69 v1.1: paid refunds the winner
+caught   70 v1.1: paid not closed
+caught   71 v1.1: default refunds the winner
+caught   72 v1.1: default not closed
+caught   73 v1.1: no balance deadline
+caught   74 v1.1: balance deadline without grace
+caught   75 v1.1: payment window from deposits_close
+caught   76 v1.1: readings after the deadline count
+caught   77 v1.1: payment window not used for readings
+caught   78 v1.1: refund_by not used for readings
+caught   79 v1.1: balance deadline refunds the winner
+caught   80 v1.1: no refund deadline
+caught   81 v1.1: refund deadline without grace
+caught   82 v1.1: refund deadline keeps the deposits
+caught   83 v1.1: clock runs backwards
+caught   84 v1.1: deadline through a reading not kept (copy 1 of 2)
+caught   85 v1.1: deadline through a reading not kept (copy 2 of 2)
+caught   86 v1.1: reading a settled auction (copy 1 of 2)
+caught   87 v1.1: reading a settled auction (copy 2 of 2)
+caught   88 v1.1: wrong page kind accepted
+caught   89 v1.1: copied auction id not compared
+caught   90 v1.1: copied property not compared
+caught   91 v1.1: property only in passing accepted
+caught   92 v1.1: id only in passing accepted
+caught   93 v1.1: another auction line accepted
+caught   94 v1.1: other auctions ignored
+caught   95 v1.1: status label not checked
+caught   96 v1.1: status not anchored
+caught   97 v1.1: a second status line accepted
+caught   98 v1.1: status qualifier ignored
+caught   99 v1.1: winner with a no-sale accepted
+caught  100 v1.1: balance with a no-sale accepted
+caught  101 v1.1: winner label not checked
+caught  102 v1.1: balance label not checked
+caught  103 v1.1: winner not anchored
+caught  104 v1.1: balance not anchored
+caught  105 v1.1: a second winner line accepted
+caught  106 v1.1: a second balance line accepted
+caught  107 v1.1: winner qualifier ignored
+caught  108 v1.1: balance qualifier ignored
+caught  109 v1.1: bad winner code passed on
+caught  110 v1.1: status by word, not phrase
+caught  111 v1.1: balance by word, not phrase
+caught  112 v1.1: not paid counted as paid
+caught  113 v1.1: final full stop kept
+caught  114 v1.1: label colon kept
+caught  115 v1.1: dashes not normalised
+caught  116 v1.1: other hyphens not normalised
+caught  117 v1.1: curly quotes not folded
+caught  118 v1.1: tabs not cells
+caught  119 v1.1: partial value anchored
+caught  120 v1.1: label anchored after other words
+caught  121 v1.1: label anchored inside a longer word
+caught  122 v1.1: bullets not allowed before a label
+caught  123 v1.1: value lines away
+caught  124 v1.1: value far after its label
+caught  125 v1.1: words between label and value
+caught  126 v1.1: longer label counted as a label line
+caught  127 v1.1: label line written with = not counted
+caught  128 v1.1: label line written with - not counted
+caught  129 v1.1: status qualifier checked from the label line
+caught  130 v1.1: winner qualifier checked from the label line
+caught  131 v1.1: bracket on the next line not a qualifier
+caught  132 v1.1: qualifier words ignored
+caught  133 v1.1: blank line ends the qualifier check
+caught  134 v1.1: auction id may continue
+caught  135 v1.1: auction id may be preceded
+caught  136 v1.1: markers not removed
+caught  137 v1.1: page not cut
+caught  138 v1.1: page cut inside a line
+caught  139 v1.1: dark page read
+caught  140 v1.1: leader error accepted (copy 1 of 2)
+caught  141 v1.1: leader error accepted (copy 2 of 2)
+caught  142 v1.1: kind not compared (copy 1 of 2)
+caught  143 v1.1: kind not compared (copy 2 of 2)
+caught  144 v1.1: status not compared
+caught  145 v1.1: winner not compared
+caught  146 v1.1: balance not compared
+caught  147 v1.1: unknown reason accepted
+caught  148 v1.1: unknown status accepted
+caught  149 v1.1: completed without a balance
+caught  150 v1.1: winner with a no-sale outcome accepted
+caught  151 v1.1: money check removed
+caught  152 v1.1: deposits reconcile check removed
+caught  153 v1.1: held reconcile check removed
+caught  154 v1.1: locked total not kept
+caught  155 v1.1: creditor and bidder swapped
+caught  156 v1.1: paid deposit not taken off the bidder
+caught  157 v1.1: withdraw more than credited
+caught  158 v1.1: credit not reduced on withdraw
+caught  159 v1.1: credited total not reduced on withdraw
+caught  160 v2: fold not applied
+caught  161 v2: final sigma not folded
+caught  162 v2: tonos on omicron kept
+caught  163 v2: combining accents kept
+caught  164 v2: tables folded without lower case
+caught  165 v2: Greek status table missing
+caught  166 v2: Greek balance table missing
+caught  167 v2: Greek status keys not folded
+caught  168 v2: Greek status labels missing
+caught  169 v2: Greek winner labels missing
+caught  170 v2: Greek balance labels missing
+caught  171 v2: Greek auction labels missing
+caught  172 v2: Greek property labels missing
+caught  173 v2: Greek qualifiers missing
+caught  174 v2: hold lines not read
+caught  175 v2: hold prompt not used
+caught  176 v2: printed line left out accepted
+caught  177 v2: hold line label unchecked
+caught  178 v2: hold line value not anchored
+caught  179 v2: second hold line accepted
+caught  180 v2: qualified hold line accepted
+caught  181 v2: hold lines read on a no-sale
+caught  182 v2: unknown hold phrase not unclear
+caught  183 v2: registration date not read
+caught  184 v2: date month unchecked
+caught  185 v2: date day unchecked
+caught  186 v2: date year length unchecked
+caught  187 v2: hold line value from the shortest label
+caught  188 v2: hold fields unchecked
+caught  189 v2: hold fields with a no-sale accepted
+caught  190 v2: hold fields dropped
+caught  191 v2: hold fields not compared
+caught  192 v2: hold fields not in the key
+caught  193 v2: unclear hold field confirms
+caught  194 v2: hold not used
+caught  195 v2: held state not routed
+caught  196 v2: hold_from payment ignored
+caught  197 v2: registration ignored
+caught  198 v2: registration restarts the period
+caught  199 v2: objection ignored
+caught  200 v2: dismissal ignored
+caught  201 v2: dismissal does not release
+caught  202 v2: cancelled while held ignored
+caught  203 v2: suspended while held refunds
+caught  204 v2: another winner while held accepted
+caught  205 v2: objection does not extend the hold
+caught  206 v2: period runs before it starts
+caught  207 v2: long stop does not cap
+caught  208 v2: long stop from the win
+caught  209 v2: hold end not a deadline for readings
+caught  210 v2: hold never ends
+caught  211 v2: hold ends without grace
+caught  212 v2: long stop reason never given
+caught  213 v2: release pays the winner back
+caught  214 v2: release before the period ends
+caught  215 v2: held auction cannot be read
+caught  216 v2: kaek form unchecked in terms
+caught  217 v2: share unchecked in terms
+caught  218 v2: share without kaek
+caught  219 v2: hold of any length
+caught  220 v2: hold without bounds
+caught  221 v2: long stop without a hold
+caught  222 v2: long stop too short
+caught  223 v2: long stop without bound
+caught  224 v2: hold_from unchecked
+caught  225 v2: v2 terms unchecked
+caught  226 v2: v2 terms only with a kaek
+caught  227 v2: v2 terms always
+caught  228 v2: kaek spaces kept in terms
+caught  229 v2: kaek spaces kept
+caught  230 v2: kaek of any length
+caught  231 v2: kaek of any characters
+caught  232 v2: kaek suffix of any parts
+caught  233 v2: kaek suffix of any length
+caught  234 v2: kaek suffix of any characters
+caught  235 v2: ruling page kind unchecked
+caught  236 v2: no operative part accepted
+caught  237 v2: first operative heading
+caught  238 v2: quote anywhere on the page
+caught  239 v2: short quote accepted
+caught  240 v2: outcome unchecked
+caught  241 v2: type unchecked
+caught  242 v2: conditional unchecked
+caught  243 v2: scope unchecked
+caught  244 v2: share unchecked
+caught  245 v2: scope and share may disagree
+caught  246 v2: kaek anywhere on the page
+caught  247 v2: kaek not anchored
+caught  248 v2: kaek form unchecked
+caught  249 v2: auction code form unchecked
+caught  250 v2: auction code not anchored
+caught  251 v2: conditional inverted
+caught  252 v2: dark ruling page read
+caught  253 v2: unknown ruling reason accepted
+caught  254 v2: ruling outcome unchecked
+caught  255 v2: ruling type unchecked
+caught  256 v2: ruling scope unchecked
+caught  257 v2: ruling conditional any type
+caught  258 v2: ruling share unchecked
+caught  259 v2: ruling scope and share may disagree
+caught  260 v2: ruling kaek unchecked
+caught  261 v2: ruling auction unchecked
+caught  262 v2: ruling outcome not compared
+caught  263 v2: ruling type not compared
+caught  264 v2: ruling conditional not compared
+caught  265 v2: ruling share not compared
+caught  266 v2: ruling kaek not compared
+caught  267 v2: ruling auction not compared
+caught  268 v2: no kaek reason lost
+caught  269 v2: kaek not compared
+caught  270 v2: kaek root accepted
+caught  271 v2: auction not compared
+caught  272 v2: ruling without an auction code refused
+caught  273 v2: any rejection clears
+caught  274 v2: inadmissible does not clear
+caught  275 v2: partial grants
+caught  276 v2: condition ignored
+caught  277 v2: share ignored
+caught  278 v2: any share refused
+caught  279 v2: other decisions suspend
+caught  280 v2: suspension read as annulment
+caught  281 v2: annulment read as suspension
+caught  282 v2: ruling before close counts
+caught  283 v2: ruling deadline ignored
+caught  284 v2: ruling run kept after confirming
+caught  285 v2: ruling run limit ignored
+caught  286 v2: ruling run limit blocks waiting rulings
+caught  287 v2: annulment ignored while held
+caught  288 v2: suspension refunds while held
+caught  289 v2: suspension ignored
+caught  290 v2: objection ruling ignored
+caught  291 v2: objection ruling does not release
+caught  292 v2: rulings without a kaek read
+caught  293 v2: ruling hosts not checked
+caught  294 v2: ruling validator agrees blindly
+caught  295 v2: ruling stamped at the auction clock
+caught  296 v2: ruling hosts default empty
+caught  297 v2: ruling host problems ignored
+caught  298 v2: duplicate ruling hosts
+
+5 further changes listed as equivalent in tools/mutate_v2.py, with the reasons
+
+298 of 298 mutants caught (159 from v1.1, 139 new in v2)

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>TRY2-A-2612102130 - Επίσημο αρχείο πλειστηριασμού - Kestrel Notarial e-Auctions (FICTIONAL)</title>
+<style>body{font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif;max-width:780px;margin:32px auto;padding:0 18px;color:#1d2a26;background:#f6f8f7}
+.bar{background:#1f4a3f;color:#fff;padding:14px 18px;border-radius:6px}.bar b{font-size:19px}.bar span{display:block;font-size:13px;opacity:.8}
+h1{font-size:22px;margin:22px 0 14px}.row{padding:9px 0;border-bottom:1px solid #dbe3df}.k{display:inline-block;min-width:200px;color:#55635e}
+.v{font-weight:600}footer{margin-top:34px;font-size:12px;color:#8a9691}</style>
+</head>
+<body>
+<div class="bar"><b>Kestrel Notarial e-Auctions</b><span>Ηλεκτρονικοί πλειστηριασμοί ακινήτων (ΦΑΝΤΑΣΤΙΚΗ πλατφόρμα)</span></div>
+<h1>Επίσημο αρχείο πλειστηριασμού</h1>
+<div id="entry" hidden>
+<div class="row"><span class="k">Πλειστηριασμός:</span> <span class="v">TRY2-A-2612102130</span></div>
+<div class="row"><span class="k">Ακίνητο:</span> <span class="v">Μονοκατοικία, οδός Οπωρώνα 4, Βελμόρα</span></div>
+<div class="row"><span class="k">ΚΑΕΚ:</span> <span class="v">250731809103/0/3</span></div>
+<div class="row"><span class="k">Επισπεύδων:</span> <span class="v">Brannock Εξυπηρέτηση Δανείων Α.Ε.</span></div>
+<div class="row"><span class="k">Ημερομηνία πλειστηριασμού:</span> <span class="v">2026-12-11 01:30 Dubai</span></div>
+<div class="row"><span class="k">Τιμή πρώτης προσφοράς:</span> <span class="v">28.000 ευρώ</span></div>
+<div class="row"><span class="k">Εγγυοδοσία:</span> <span class="v">8.400 ευρώ</span></div>
+<div class="row" id="row-status"><span class="k">Κατάσταση:</span> <span class="v" id="status"></span></div>
+<div class="row" id="row-winner"><span class="k">Υπερθεματιστής:</span> <span class="v" id="winner"></span></div>
+<div class="row" id="row-balance"><span class="k">Καταβολή πλειστηριάσματος:</span> <span class="v" id="balance"></span></div>
+<div class="row" id="row-registration"><span class="k">Μεταγραφή περίληψης κατακυρωτικής έκθεσης:</span> <span class="v" id="registration"></span></div>
+<div class="row" id="row-objection"><span class="k">Ανακοπή κατά του πλειστηριασμού:</span> <span class="v" id="objection"></span></div>
+<div class="row"><span class="k">Τελευταία ενημέρωση:</span> <span class="v" id="updated"></span></div>
+</div>
+<noscript><p>This record needs JavaScript to show the current entry.</p></noscript>
+<footer>ΦΑΝΤΑΣΤΙΚΟ / FICTIONAL: invented platform, creditor, property, land-registry code and bidders, published by Brilliant Nodes for a GenLayer AuctionDeposit v2 demonstration. Time is compressed. Not a real auction record. Not legal advice.</footer>
+<script>
+(function () {
+  var s = [{"from": 1796916600, "status": "Προγραμματισμένος", "winner": "-", "balance": "-"}, {"from": 1796938380, "status": "Ολοκληρώθηκε", "winner": "B-201", "balance": "Εξοφλήθηκε", "registration": "03/12/2026", "objection": "Ασκήθηκε - εκκρεμεί"}], keys = ["status", "winner", "balance", "registration", "objection"];
+  var now = Date.now() / 1000, cur = s[0];
+  for (var i = 0; i < s.length; i++) if (s[i].from <= now) cur = s[i];
+  keys.forEach(function (k) {
+    if (cur[k] === undefined) { document.getElementById("row-" + k).remove(); return; }
+    document.getElementById(k).textContent = cur[k];
+  });
+  document.getElementById("updated").textContent = new Date(cur.from * 1000).toISOString().slice(0, 16).replace("T", " ") + " UTC";
+  document.getElementById("entry").hidden = false;
+})();
+</script>
+</body>
+</html>

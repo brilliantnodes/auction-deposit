@@ -3,6 +3,7 @@
 visitor does, against the visitor contract on GenLayer Studio.
 
     python tools/e2e_try.py <page url> <story: paid|default|cancelled> <out dir>
+    python tools/e2e_try.py <page url> <story: suspension|conditional|annulled> <out dir> --v2
 
 Sets up the three temporary accounts, opens an auction for the next slot,
 lodges both deposits, then keeps pressing the button the page offers ("Read
@@ -18,6 +19,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 url, story, out = sys.argv[1], sys.argv[2], Path(sys.argv[3])
+V2 = "--v2" in sys.argv[4:]
 out.mkdir(parents=True, exist_ok=True)
 LOG = []
 
@@ -40,7 +42,9 @@ def wait_tx(pg, limit=900):
 
 
 with sync_playwright() as p:
-    b = p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox"])
+    import os
+    proxy = os.environ.get("HTTPS_PROXY") or os.environ.get("https_proxy")
+    b = p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox", "--ignore-certificate-errors"] + ([f"--proxy-server={proxy}"] if proxy else []))
     pg = b.new_page(viewport={"width": 1200, "height": 1600})
     pg.on("pageerror", lambda e: log("page error", error=str(e)))
     pg.goto(url)
@@ -48,6 +52,8 @@ with sync_playwright() as p:
     pg.click("#btn-setup")
     pg.wait_for_function("document.getElementById('bidder2-bal').textContent.includes('Wallet')", timeout=120000)
     log("accounts", creditor=pg.inner_text("#creditor-addr"), b1=pg.inner_text("#bidder1-addr"), b2=pg.inner_text("#bidder2-addr"))
+    pg.check(f"input[name=ver][value={'v2' if V2 else 'v11'}]")
+    pg.wait_for_timeout(500)
     pg.check(f"input[name=story][value={story}]")
     log("slot", note=pg.inner_text("#slot-note"))
     pg.screenshot(path=str(out / "01-start.png"), full_page=True)

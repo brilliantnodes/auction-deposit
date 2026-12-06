@@ -46,8 +46,10 @@
 
   <section id="start" class="panel">
     <h2>2. Open an auction (as the creditor)</h2>
-    <p class="small">Pick what the official record will show after the auction. The record page is published in advance by the fictional platform and changes on its own clock.</p>
+    <p class="small">First pick the contract version, then what happens after the auction. The record page (and, for v2, the court's decision) is published in advance by the fictional platform and changes on its own clock.</p>
+    <div class="stories" id="versions"></div>
     <div class="stories" id="stories"></div>
+    <p class="small">v2 stories use fictional Greek records and fictional court decisions watermarked «ΦΑΝΤΑΣΤΙΚΗ ΑΠΟΦΑΣΗ / FICTIONAL». <a href="../v2/">What changed in v2</a>.</p>
     <p class="small" id="slot-note"></p>
     <button type="button" id="btn-open">Open the auction</button>
   </section>
@@ -97,13 +99,14 @@
       <li><strong>Seen twice:</strong> a state counts once two readings stamped at least the confirmation time apart show it, after deposits close.</li>
       <li><strong>Outcomes:</strong> cancelled, suspended or no bidders refund everyone; completed with a pending balance refunds the unsuccessful bidders and holds the winner's deposit; paid in full sends it to the creditor as part of the price; buyer in default sends it as the penalty; no confirmed payment within the winner's window forfeits it; no outcome by the refund date refunds everyone.</li>
       <li><strong>Payouts are credits:</strong> each address withdraws its own.</li>
+      <li><strong>v2 adds:</strong> Greek records (accents and final sigma folded in code); court decisions read by the validators into a fixed form, with the land-registry code checked exactly by code; the winner's deposit held through the objection period after payment.</li>
     </ul>
     <p class="small">Full rules and limits: <a href="https://github.com/brilliantnodes/auction-deposit#readme" target="_blank" rel="noopener noreferrer">README</a>. The contract's <code>get_rules()</code> returns them on chain.</p>
   </section>
 </main>
 
 <footer class="wrap foot">
-  <p>Fictional demo: every platform, bank, property and bidder is invented. Test GEN only. Not legal advice. Built on <a href="https://genlayer.com" target="_blank" rel="noopener noreferrer">GenLayer</a> by Brilliant Nodes. MIT licence.</p>
+  <p>Fictional demo: every platform, bank, court, property and bidder is invented. Test GEN only. Not legal advice. Built by Brilliant Nodes on GenLayer. MIT licence.</p>
   <p class="small" id="foot-contract"></p>
 </footer>
 <script type="module" src="./src/main.js"></script>

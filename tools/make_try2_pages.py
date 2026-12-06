@@ -1,0 +1,103 @@
+#!/usr/bin/env python3
+"""Write the record and ruling pages for the "Try it yourself" page's v2 stories.
+
+    python3 tools/make_try2_pages.py <out_dir> [--days 10] [--from <unix>]
+
+A visitor runs one fictional auction on the v2 visitor contract (GenLayer
+Studio). Deposits close at a slot D (every 15 minutes, UTC). Three stories,
+each with a Greek record page per slot and one court decision per story:
+
+  suspension  the record keeps saying «Προγραμματισμένος» (scheduled); the
+              court's decision suspends the auction with no condition. Two
+              readings of the decision refund everyone.
+  conditional the decision suspends only if a guarantee is posted: nothing
+              moves. From D + 3 the record shows «Ανεστάλη» (suspended): two
+              readings of the record refund everyone.
+  annulled    from D + 3 the record shows the auction completed, B-201 the
+              winner, the price paid, the award summary registered and an
+              objection pending. Two readings hold B-201's deposit (B-202 is
+              refunded); the court's decision annuls the auction: two readings
+              refund B-201 too.
+
+Record pages: <out_dir>/record/try2/<story>/<auction id, lower case>.html.
+Decisions: <out_dir>/rulings/try2/<story>.html (they name the property by
+its land-registry code, KAEK, and no auction code, so one page serves every
+slot). Every name, property, KAEK and decision is fictional; not legal advice.
+"""
+import copy
+import json
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import make_live_v2 as L  # noqa: E402
+import make_rulings as MR  # noqa: E402
+
+SLOT = 15 * 60
+RESULT_MIN = 3
+WINNER, OTHER = "B-201", "B-202"
+SCHED = {"status": "Προγραμματισμένος", "winner": "-", "balance": "-"}
+STORIES = {
+    "suspension": {"letter": "S", "kaek": "250731809101/0/1", "property": "Διαμέρισμα Α1, οδός Μαργαρίτας 7, Βελμόρα", "ruling": "r01",
+                   "record": [(0, SCHED)]},
+    "conditional": {"letter": "K", "kaek": "250731809102/0/2", "property": "Κατάστημα 1, οδός Γαϊδουράγκαθου 30, Βελμόρα", "ruling": "r02",
+                    "record": [(0, SCHED), (RESULT_MIN, {"status": "Ανεστάλη", "winner": "-", "balance": "-"})]},
+    "annulled": {"letter": "A", "kaek": "250731809103/0/3", "property": "Μονοκατοικία, οδός Οπωρώνα 4, Βελμόρα", "ruling": "r15",
+                 "record": [(0, SCHED), (RESULT_MIN, {"status": "Ολοκληρώθηκε", "winner": WINNER, "balance": "Εξοφλήθηκε",
+                                                      "registration": L.REG_DATE, "objection": "Ασκήθηκε - εκκρεμεί"})]},
+}
+
+
+def auction_id(story: str, d: int) -> str:
+    return f"TRY2-{STORIES[story]['letter']}-" + datetime.fromtimestamp(d, timezone.utc).strftime("%y%m%d%H%M")
+
+
+def case(story: str, d: int) -> dict:
+    s = STORIES[story]
+    return {"key": f"try2-{story}", "auction_id": auction_id(story, d), "kaek": s["kaek"], "property": s["property"], "lang": "el",
+            "hold": True, "record": s["record"], "bidders": [WINNER, OTHER]}
+
+
+def ruling(story: str) -> dict:
+    """The ruling-set decision with this story's KAEK and winner, and no auction code."""
+    s = STORIES[story]
+    r = copy.deepcopy(next(x for x in MR.RULINGS if x["id"] == s["ruling"]))
+
+    def sub(x: str) -> str:
+        for a in (f" με κωδικό πλειστηριασμού {MR.A}", f", που διενεργήθηκε στις 25 Νοεμβρίου 2026 με κωδικό {MR.A},", f" με κωδικό {MR.A}"):
+            x = x.replace(a, "," if a.startswith(",") else "")
+        return x.replace(MR.K, s["kaek"]).replace("B-1102", WINNER)
+
+    r["body"], r["op"] = [sub(x) for x in r["body"]], [sub(x) for x in r["op"]]
+    assert MR.A not in MR.text_of(r) and MR.K not in MR.text_of(r), story
+    r["id"] = f"try2-{story}"
+    r["expect"] = {**r["expect"], "kaek": s["kaek"], "auction": ""}
+    return r
+
+
+def main():
+    a = sys.argv[1:]
+    if not a:
+        sys.exit(__doc__)
+    out = Path(a[0])
+    days = int(a[a.index("--days") + 1]) if "--days" in a else 10
+    start = int(a[a.index("--from") + 1]) if "--from" in a else int(datetime.now(timezone.utc).timestamp())
+    first = (start // SLOT + 1) * SLOT
+    rd = out / "rulings" / "try2"
+    rd.mkdir(parents=True, exist_ok=True)
+    for story in STORIES:
+        (rd / f"{story}.html").write_text(MR.page_html(ruling(story)))
+    n = 0
+    for d in range(first, first + days * 86400, SLOT):
+        for story in STORIES:
+            c = case(story, d)
+            p = out / "record" / "try2" / story / f"{c['auction_id'].lower()}.html"
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_text(L.record_html(c, d))
+            n += 1
+    print(json.dumps({"pages": n, "rulings": len(STORIES), "first_slot": first, "last_slot": first + days * 86400 - SLOT}))
+
+
+if __name__ == "__main__":
+    main()

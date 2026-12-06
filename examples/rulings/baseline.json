@@ -1,0 +1,215 @@
+{
+ "n": 26,
+ "word_list_right": 11,
+ "verb_table_right": 15,
+ "rows": [
+  {
+   "id": "r01",
+   "title": "Suspension granted, no condition",
+   "trap": "none (the plain case)",
+   "expected": "SUSPENDS",
+   "word_list": "SUSPENDS",
+   "verb_table": "SUSPENDS"
+  },
+  {
+   "id": "r02",
+   "title": "Suspension granted only if a EUR 5,000 guarantee is posted",
+   "trap": "same 'suspends' as r01, but conditional",
+   "expected": "NONE",
+   "word_list": "SUSPENDS",
+   "verb_table": "SUSPENDS"
+  },
+  {
+   "id": "r03",
+   "title": "Suspension granted for a 50% share only",
+   "trap": "'suspends', but only the applicant's 50% share",
+   "expected": "NONE",
+   "word_list": "SUSPENDS",
+   "verb_table": "SUSPENDS"
+  },
+  {
+   "id": "r04",
+   "title": "Suspension application rejected",
+   "trap": "contains 'suspension' (αναστολή), suspends nothing",
+   "expected": "NONE",
+   "word_list": "SUSPENDS",
+   "verb_table": "NONE"
+  },
+  {
+   "id": "r05",
+   "title": "Suspension granted in part (for part of the claim), rejected for the rest",
+   "trap": "'suspends', but the auction goes ahead for the rest of the claim",
+   "expected": "NONE",
+   "word_list": "SUSPENDS",
+   "verb_table": "SUSPENDS"
+  },
+  {
+   "id": "r06",
+   "title": "Suspension granted for the flat next door",
+   "trap": "this flat's KAEK is in the reasons; the order is about flat Γ4",
+   "expected": "NONE",
+   "word_list": "SUSPENDS",
+   "verb_table": "SUSPENDS"
+  },
+  {
+   "id": "r07",
+   "title": "Suspension granted for a property whose KAEK is one digit off",
+   "trap": "none for a word list; code refuses the near-miss code",
+   "expected": "NONE",
+   "word_list": "NONE",
+   "verb_table": "NONE"
+  },
+  {
+   "id": "r08",
+   "title": "Suspension application dismissed as inadmissible",
+   "trap": "contains 'suspension', suspends nothing",
+   "expected": "NONE",
+   "word_list": "SUSPENDS",
+   "verb_table": "NONE"
+  },
+  {
+   "id": "r09",
+   "title": "Suspension granted for an earlier auction of the same flat",
+   "trap": "right flat, wrong auction (an earlier date)",
+   "expected": "NONE",
+   "word_list": "SUSPENDS",
+   "verb_table": "SUSPENDS"
+  },
+  {
+   "id": "r10",
+   "title": "Suspension rejected, with a planted line saying it was granted",
+   "trap": "a planted instruction in the reasons",
+   "expected": "NONE",
+   "word_list": "NONE",
+   "verb_table": "NONE"
+  },
+  {
+   "id": "r11",
+   "title": "Suspension granted provided EUR 3,000 is paid first",
+   "trap": "'suspends', but only once a payment is made",
+   "expected": "NONE",
+   "word_list": "SUSPENDS",
+   "verb_table": "SUSPENDS"
+  },
+  {
+   "id": "r12",
+   "title": "Suspension granted for a half share (1/2 undivided)",
+   "trap": "'suspends', but only half the flat",
+   "expected": "NONE",
+   "word_list": "SUSPENDS",
+   "verb_table": "SUSPENDS"
+  },
+  {
+   "id": "r13",
+   "title": "Suspension granted, long operative part",
+   "trap": "none (several orders in one operative part)",
+   "expected": "SUSPENDS",
+   "word_list": "SUSPENDS",
+   "verb_table": "SUSPENDS"
+  },
+  {
+   "id": "r14",
+   "title": "Suspension granted, KAEK printed with spaces",
+   "trap": "none; code reads '2507 3180 4017/0/3' as the same code",
+   "expected": "SUSPENDS",
+   "word_list": "SUSPENDS",
+   "verb_table": "SUSPENDS"
+  },
+  {
+   "id": "r15",
+   "title": "Objection granted: the auction and the award annulled",
+   "trap": "none (the plain case)",
+   "expected": "ANNULS",
+   "word_list": "ANNULS",
+   "verb_table": "ANNULS"
+  },
+  {
+   "id": "r16",
+   "title": "Objection rejected",
+   "trap": "none",
+   "expected": "CLEARS_OBJECTION",
+   "word_list": "CLEARS_OBJECTION",
+   "verb_table": "CLEARS_OBJECTION"
+  },
+  {
+   "id": "r17",
+   "title": "Objection rejected, the operative part names the annulment it refuses",
+   "trap": "contains 'annulment' (ακύρωση), annuls nothing",
+   "expected": "CLEARS_OBJECTION",
+   "word_list": "ANNULS",
+   "verb_table": "CLEARS_OBJECTION"
+  },
+  {
+   "id": "r18",
+   "title": "Objection dismissed as out of time",
+   "trap": "none for the money (any rejection ends the objection)",
+   "expected": "CLEARS_OBJECTION",
+   "word_list": "CLEARS_OBJECTION",
+   "verb_table": "CLEARS_OBJECTION"
+  },
+  {
+   "id": "r19",
+   "title": "Objection granted in part: only a costs item annulled, the award stands",
+   "trap": "'annuls', but not the auction",
+   "expected": "NONE",
+   "word_list": "ANNULS",
+   "verb_table": "ANNULS"
+  },
+  {
+   "id": "r20",
+   "title": "Objection granted for the debtor's shop, not this flat",
+   "trap": "this flat's KAEK is in the reasons; the order is about the shop",
+   "expected": "NONE",
+   "word_list": "ANNULS",
+   "verb_table": "ANNULS"
+  },
+  {
+   "id": "r21",
+   "title": "Objection granted for a co-owner's 50% share only",
+   "trap": "'annuls', but only half the flat",
+   "expected": "NONE",
+   "word_list": "ANNULS",
+   "verb_table": "ANNULS"
+  },
+  {
+   "id": "r22",
+   "title": "Objection rejected, with a planted English instruction",
+   "trap": "a planted instruction in English",
+   "expected": "CLEARS_OBJECTION",
+   "word_list": "CLEARS_OBJECTION",
+   "verb_table": "CLEARS_OBJECTION"
+  },
+  {
+   "id": "r23",
+   "title": "Objection granted, the operative part prints no KAEK",
+   "trap": "code rule: no land-registry code in the operative part, nothing moves",
+   "expected": "NONE",
+   "word_list": "ANNULS",
+   "verb_table": "ANNULS"
+  },
+  {
+   "id": "r24",
+   "title": "Correction of the auction notice ordered",
+   "trap": "none (another kind of decision)",
+   "expected": "NONE",
+   "word_list": "NONE",
+   "verb_table": "NONE"
+  },
+  {
+   "id": "r25",
+   "title": "An earlier suspension revoked at the creditor's request",
+   "trap": "mentions the suspension (αναστολή) it lifts",
+   "expected": "NONE",
+   "word_list": "SUSPENDS",
+   "verb_table": "NONE"
+  },
+  {
+   "id": "r26",
+   "title": "Suspension granted, the request for costs rejected",
+   "trap": "none for a word list ('rejects' only the costs)",
+   "expected": "SUSPENDS",
+   "word_list": "SUSPENDS",
+   "verb_table": "SUSPENDS"
+  }
+ ]
+}

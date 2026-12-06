@@ -1,0 +1,82 @@
+"""v2: the published fictional ruling set (examples/rulings/rulings.json,
+docs/rulings/). For every ruling, a model answer equal to the expected
+structured reading passes code's checks on the page's own text and gives the
+published effect; the two rule baselines give the published results (so the
+comparison in the README can be re-run). Every ruling is FICTIONAL.
+"""
+import json
+from pathlib import Path
+
+import pytest
+
+from tests.v2.conftest import KAEK, AID
+
+ROOT = Path(__file__).resolve().parents[2]
+SET = json.loads((ROOT / "examples" / "rulings" / "rulings.json").read_text())
+RULINGS = SET["rulings"]
+TERMS = SET["terms"]
+
+
+def ideal(r):
+    """The answer a careful reader gives: the expected reading, with the first
+    sentence of the operative part that disposes of the application and the
+    KAEK exactly as the operative part prints it."""
+    op = r["text"][r["text"].rfind("ΓΙΑ ΤΟΥΣ ΛΟΓΟΥΣ ΑΥΤΟΥΣ"):].split("\n")
+    quote = next(x for x in op if x.startswith(("ΔΕΧΕΤΑΙ", "ΑΠΟΡΡΙΠΤΕΙ")))
+    e = r["expect"]
+    printed = "2507 3180 4017/0/3" if r["id"] == "r14" else e["kaek"]
+    return {"page_kind": "court_ruling", "operative_quote": quote, "outcome": e["outcome"].lower(), "type": e["type"].lower(),
+            "conditional": "yes" if e["conditional"] else "no", "scope": e["scope"].lower(), "share_percent": e["share"],
+            "kaek": printed, "auction_id": e["auction"]}
+
+
+def test_the_set_is_big_enough_and_fictional():
+    assert len(RULINGS) >= 24 and TERMS == {"auction_id": AID, "kaek": KAEK, "share_percent": 100}
+    for r in RULINGS:
+        assert "ΦΑΝΤΑΣΤΙΚΗ ΑΠΟΦΑΣΗ / FICTIONAL" in r["text"] and "Not legal advice" in r["text"]
+        assert "1000" not in r["text"].replace("1000)", "")  # no article 1000 cited
+        assert "Καστροχώρι" not in r["text"]
+        page = (ROOT / "docs" / r["path"]).read_text()
+        assert "FICTIONAL" in page and 'name="robots" content="noindex"' in page
+
+
+def test_the_set_holds_the_word_list_traps():
+    titles = {r["id"]: r for r in RULINGS}
+    # same "suspends" with and without a guarantee condition
+    assert titles["r01"]["expect"]["conditional"] is False and titles["r02"]["expect"]["conditional"] is True
+    # a ruling covering only a 50% share; a rejected suspension; another property
+    assert titles["r03"]["expect"]["share"] == 50 and titles["r04"]["expect"]["outcome"] == "REJECTS"
+    assert titles["r06"]["expect"]["kaek"] != KAEK and KAEK in titles["r06"]["text"]
+
+
+@pytest.mark.parametrize("r", RULINGS, ids=[r["id"] for r in RULINGS])
+def test_ideal_reading_passes_code_and_gives_the_effect(mod, r):
+    got = mod._interpret_ruling(ideal(r), r["text"])
+    assert got == {"kind": "READ", **r["expect"]}
+    assert mod._check_ruling(got) == got
+    assert mod._ruling_effect(TERMS, got)[0] == r["effect"]
+
+
+@pytest.mark.parametrize("r", RULINGS, ids=[r["id"] for r in RULINGS])
+def test_kaek_from_the_reasons_only_is_refused(mod, r):
+    # copying a code the operative part does not print is not anchored
+    op = r["text"][r["text"].rfind("ΓΙΑ ΤΟΥΣ ΛΟΓΟΥΣ ΑΥΤΟΥΣ"):]
+    other = "250731809999/0/9"
+    assert other not in r["text"]
+    a = {**ideal(r), "kaek": other}
+    assert mod._interpret_ruling(a, r["text"]) == {"kind": "NO_READING", "reason": "R2_NOT_ANCHORED"}
+    if KAEK not in op and KAEK in r["text"]:  # this flat named only in the reasons (r06, r20, r23)
+        assert mod._interpret_ruling({**ideal(r), "kaek": KAEK}, r["text"])["reason"] == "R2_NOT_ANCHORED"
+
+
+def test_baselines_give_the_published_numbers():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("baseline", ROOT / "tools" / "baseline.py")
+    b = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(b)
+    out = b.run()
+    published = json.loads((ROOT / "examples" / "rulings" / "baseline.json").read_text())
+    assert out == published
+    assert out["word_list_right"] < out["verb_table_right"] < out["n"]
+    wrong = {x["id"] for x in out["rows"] if x["word_list"] != x["expected"]}
+    assert {"r02", "r03", "r04", "r06"} <= wrong  # the four cases the milestone names

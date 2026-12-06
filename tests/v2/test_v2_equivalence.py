@@ -15,7 +15,8 @@ from tests.direct.test_auction_deposit import (AID, C, CLOSE, DEP, HOST, PROMPT,
                                                iso, rec)
 from tests.direct.conftest import to_hex
 
-V11, V2 = "contracts/auction_deposit.py", os.environ.get("AD2_CONTRACT", "contracts/auction_deposit_v2.py")
+V11 = os.environ.get("AD11_CONTRACT", "contracts/auction_deposit.py")   # tools/test_v6.sh points these at the GenVM v0.6 builds
+V2 = os.environ.get("AD2_CONTRACT", "contracts/auction_deposit_v2.py")
 GOLDEN = Path(__file__).resolve().parents[2] / "examples" / "equivalence" / "v11-outputs.json"
 # The golden file is v1.1's own output for these scenarios (written by this test
 # with UPDATE_GOLDEN=1 on contracts/auction_deposit.py). v1.1 and v2 must both match it.

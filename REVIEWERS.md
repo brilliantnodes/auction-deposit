@@ -8,7 +8,7 @@
 - **v1.1 is untouched and hold 0 is v1.1:** `contracts/auction_deposit.py` is byte for byte the accepted file; the 259 v1.1 tests pass unchanged against `contracts/auction_deposit_v2.py`, and `tests/v2/test_v2_equivalence.py` matches v1.1's golden output step by step.
 - **Why AI is needed:** on 26 fictional Greek decisions a word list gets 11 money effects right and a verb table 15; Studio's validators returned the exactly expected structured reading in 104 of 104 readings (gate: 90%) (README, [the day-1 gate](README.md#why-it-needs-ai-the-day-1-gate-and-a-word-list-comparison)).
 - **Live:** run v2b on Studio, seven cases in seven contracts, 7 of 7 as planned, all balances zero at the end; tx hashes in [PROGRESS.md](PROGRESS.md).
-- **Tests:** 333 v2 tests in `tests/v2` plus the 259 v1.1 tests unchanged against v2; `tools/mutate_v2.py`: 298 of 298 mutants caught (159 from v1.1 applied to v2, 139 new), five more listed as equivalent with the reasons.
+- **Tests:** 333 v2 tests in `tests/v2` plus the 259 v1.1 tests unchanged against v2; `tools/mutate_v2.py`: 298 of 298 mutants caught (159 from v1.1 applied to v2, 139 new), five more listed as equivalent with the reasons. The same 592 tests (v1.1 + v2) also pass on GenVM v0.6 against the packed Bradbury build (`tools/test_v6.sh <venv> --v2`).
 - **Where to look in the code:** `_fold` and the Greek tables (top); `_interpret_ruling`, `_check_ruling`, `_same_ruling`, `_ruling_effect` (the ruling); `_hold`, `_hold_end`, `_confirm_held`, `_confirm_ruling`, `_apply_ruling` (the money); the precedence order is written at the top of the file.
 - **Not yet done:** a Greek lawyer has not reviewed the procedure claims; appeals are not modelled; the "Try it yourself" page still runs v1.1.
 

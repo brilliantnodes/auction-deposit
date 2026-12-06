@@ -128,6 +128,7 @@ python3 -m venv venv && venv/bin/pip install -r requirements.txt
 PYTHONPATH=. venv/bin/pytest tests/direct -q                 # v1.1: 259 passed, 28 skipped (GenVM v0.2)
 PYTHONPATH=. venv/bin/python tools/mutate.py                 # v1.1: 150 of 150 mutants caught
 tools/test_v6.sh /path/to/v6-venv                            # v1.1: the same 259 on GenVM v0.6, packed Bradbury build
+tools/test_v6.sh /path/to/v6-venv --v2                       # v2: 592 passed (v1.1 suite + v2 suite) on GenVM v0.6
 
 # v2
 AD_CONTRACT=contracts/auction_deposit_v2.py PYTHONPATH=. venv/bin/pytest tests/direct -q   # the v1.1 suite, unchanged, on v2: 259 passed, 28 skipped
@@ -137,7 +138,7 @@ python3 tools/baseline.py                                                       
 ```
 - v2 tests (`tests/v2/`): `test_v2_greek.py` (folding: accents, capitals, final sigma, decomposed accents; Greek phrases, labels and qualifiers; Greek records moving money), `test_v2_rulings.py` (KAEK form; every check on the model's form; every effect; agreement; seen twice per address; adversarial decisions: planted instructions, the flat next door, a near-miss code, a code only in the reasons, another auction), `test_v2_ruling_set.py` (all 26 published decisions with a faithful answer, and the baseline numbers), `test_v2_hold.py` (the hold to the second: registration, payment start, objection pending, long stop, dismissal, rulings ending an objection; the record's registration and objection lines; v2 terms), `test_v2_precedence.py` (one test per conflict), `test_v2_equivalence.py` (v1.1 and v2 against v1.1's golden output), `test_v2_live_plan.py` (the live run rehearsed on the exact page text), `test_v2_probe.py` (the probe is v2's own source).
 - `tools/mutate_v2.py` applies v1.1's 150 mutants to v2 (where v2 has a v1.1 line twice, for records and for rulings, each copy is broken separately) and adds v2's own; each mutant runs both suites.
-- GenVM v0.6 (Bradbury) has not been run for v2 yet; v2 has run on GenLayer Studio (GenVM v0.2) only.
+- GenVM v0.6 (Testnet Bradbury): `tools/test_v6.sh /path/to/v6-venv --v2` builds the packed v2 (and the ruling probe) for GenVM v0.6 and runs both suites against it: **592 passed, 28 skipped** (the 259 v1.1 tests and the 333 v2 tests). The first try failed 73 v2 tests: genlayer-test 0.30.0rc2's mock turns any plain-JSON answer into a dict, and GenVM v0.6's SDK rightly rejects a dict as the answer to a text prompt (a real node returns text). v1.1's answers were wrapped in a ```json fence, so they stayed text. `tests/conftest_v6.py` now keeps text answers as text; the contract did not change. v2 has run live on GenLayer Studio only.
 - `tests/direct/test_demo_cases.py` runs the ten cases on the exact page text, on both timetables, alone and all together in one contract, with each scheduled reading dropped in turn, plus the planted-instruction and wrong-page attacks. The skipped tests are drops of a third or fourth reading in two-reading cases.
 - `tests/direct/test_auction_deposit_review1.py` holds the tests for the fixes after the first independent review.
 - `tests/direct/test_auction_deposit_more.py` holds the tests added for every break the first mutation check found uncaught.

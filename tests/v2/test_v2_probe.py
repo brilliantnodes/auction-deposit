@@ -9,6 +9,7 @@ from tests.v2.conftest import RULING_PROMPT, SUSPENSION, CONDITIONAL, KAEK, AID,
 
 ROOT = Path(__file__).resolve().parents[2]
 PROBE = ROOT / "tools" / "probes" / "ruling_probe.py"
+PROBE_BUILD = __import__("os").environ.get("AD_PROBE_CONTRACT", str(PROBE))  # the GenVM v0.6 build under tools/test_v6.sh
 V2 = ROOT / "contracts" / "auction_deposit_v2.py"
 MARK = "# -------------------------------------------------------------- the contract"
 
@@ -22,7 +23,7 @@ def test_probe_is_v2_source_unchanged():
 
 def test_probe_reads_like_read_ruling(direct_vm, direct_deploy):
     direct_vm.warp(iso(T0))
-    c = direct_deploy(str(PROBE), json.dumps(["rulings.example.org"]))
+    c = direct_deploy(PROBE_BUILD, json.dumps(["rulings.example.org"]))
     url = "https://rulings.example.org/rulings/r01.html"
     for (pg, ans), effect in ((SUSPENSION, "SUSPENDS"), (CONDITIONAL, "NONE")):
         direct_vm.clear_mocks()

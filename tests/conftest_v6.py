@@ -40,3 +40,31 @@ def _patch_warp():
 
 
 _patch_warp()
+
+
+# genlayer-test 0.30.0rc2: the LLM mock json.loads() every mocked answer, so a
+# plain-JSON answer reaches exec_prompt() as a dict even when the contract asks
+# for a text answer (the default), and GenVM v0.6's SDK then rejects it ("text
+# result is not a string"). A real node returns text for a text prompt. Keep
+# the mocked answer as the string the test wrote unless JSON was asked for.
+# (v1.1's tests wrap answers in a ```json fence, which json.loads() leaves as
+# text; v2's tests use plain JSON, which exposed this.)
+def _patch_llm_text():
+    from gltest.direct import wasi_mock as _wm
+
+    original = _wm._handle_llm_request
+    if getattr(original, "_patterns_patched", False):
+        return
+
+    def handle(vm, data):
+        if data.get("response_format", "text") == "text":
+            response = vm._match_llm_mock(data.get("prompt", ""))
+            if isinstance(response, str):
+                return {"ok": response}
+        return original(vm, data)
+
+    handle._patterns_patched = True
+    _wm._handle_llm_request = handle
+
+
+_patch_llm_text()

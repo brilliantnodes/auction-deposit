@@ -1,0 +1,183 @@
+{
+ "net": "studio",
+ "tag": "v2a",
+ "deposits_close": 1796584200,
+ "site": "https://brilliantnodes.github.io/auction-deposit/",
+ "code_sha256": "a7f0e0ad55a7dc30bbe166828ca77e5bc015f03521e18e7fe65ee6de2fe5371e",
+ "contract": {
+  "address": "0x1E40c07124B765b3A84733Cb356Cd53cD5C79d87",
+  "deploy_tx": "0x13eb5559fa39a8ebacc16e277ec777712c94ac8567a8665b3256609763aec5dc",
+  "status": "ACCEPTED",
+  "execution": "SUCCESS",
+  "at_utc": "2026-12-06 18:49:35",
+  "at_dubai": "2026-12-06 22:49:35"
+ },
+ "accounts": {
+  "creditor": "0x34c6677B89c8bA77B6a2f1ed9fbaDFd98d26ff85",
+  "bidder1": "0x76E7c3fd176da09523f51Cb4a4161aC710D9aD4E",
+  "bidder2": "0x9b59cb0a1E289777FA768D5AC9EbE6509C459352",
+  "reader0": "0x28A40D52c696258e094e2cE751bCE30C89CB4AdE",
+  "reader1": "0xB76a04EBbd8a65B6A012167202d12234d92c32Ef",
+  "reader2": "0xcAF1a169802F025e61Ba3166A87c369421ccE4fc",
+  "reader3": "0x1E6D8999D4D8A8E4D72E895D3B68ac5F64acA960",
+  "reader4": "0xd6694a5C18d4b079740EC2D8c2B0e10660B43F44",
+  "reader5": "0x9E8dBd16b54C9eAA4997571bcd0620F6cd309C75",
+  "reader6": "0xCeA972C9b767eAE7a8D4B9B1e4358cc632E110D5"
+ },
+ "auctions": {
+  "held-released": {
+   "id": "1",
+   "digest": "4b37880b74319abf21fbfc0628b7d6bbd2c9971e890c0bc1b832eee4edd33ed8",
+   "deposit": "8400000000000000000",
+   "url": "https://brilliantnodes.github.io/auction-deposit/live/v2a/ea-25101.html",
+   "title": "Paid; the objection period passes; the deposit goes to the creditor",
+   "ruling_url": ""
+  },
+  "objection-annulled": {
+   "id": "2",
+   "digest": "f68a81da3e1d9438c57962c3a4c9f1e7d1451c181a50dcde7bd067d104fbefef",
+   "deposit": "8400000000000000000",
+   "url": "https://brilliantnodes.github.io/auction-deposit/live/v2a/ea-25102.html",
+   "title": "Paid; an objection is filed; the court annuls the auction",
+   "ruling_url": "https://brilliantnodes.github.io/auction-deposit/live/v2a/objection-annulled-r15.html"
+  }
+ },
+ "steps": [
+  {
+   "case": "refused open",
+   "fn": "open_auction",
+   "args": [
+    "EA-25101",
+    "Διαμέρισμα Α1, οδός Λαρκσπέρ 21, Βελμόρα",
+    "https://brilliantnodes.github.io/auction-deposit/live/v2a/ea-25101.html",
+    8400000000000000000,
+    300,
+    1796584200,
+    3600,
+    1796591400,
+    "2507318051/0/1",
+    100,
+    900,
+    2400,
+    "registration"
+   ],
+   "value": "0",
+   "from": "0x34c6677B89c8bA77B6a2f1ed9fbaDFd98d26ff85",
+   "why": "refused: a malformed land-registry code",
+   "tx": "0x6fc27d4962859c654bbf7025328bae161594be3e905118b052404c8964b29c05",
+   "status": "ACCEPTED",
+   "execution": "ERROR",
+   "result": "kaek must be a land-registry code: 12 digits, optionally /n/n for a flat (or empty)",
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "idle",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "idle",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree"
+   },
+   "sent_utc": "2026-12-06 18:49:35",
+   "sent_dubai": "2026-12-06 22:49:35",
+   "done_utc": "2026-12-06 18:49:59",
+   "done_dubai": "2026-12-06 22:49:59",
+   "done_at": 1796582999.2044823
+  },
+  {
+   "case": "held-released",
+   "fn": "open_auction",
+   "args": [
+    "EA-25101",
+    "Διαμέρισμα Α1, οδός Λαρκσπέρ 21, Βελμόρα",
+    "https://brilliantnodes.github.io/auction-deposit/live/v2a/ea-25101.html",
+    8400000000000000000,
+    300,
+    1796584200,
+    3600,
+    1796591400,
+    "250731805101/0/1",
+    100,
+    900,
+    2400,
+    "registration"
+   ],
+   "value": "0",
+   "from": "0x34c6677B89c8bA77B6a2f1ed9fbaDFd98d26ff85",
+   "why": "auction opened",
+   "tx": "0x92eed0c0b535cff4269857c578957ae2abf9ad60f14807000e4f73ddc4599af0",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "state": "OPEN",
+    "settled_reason": "",
+    "hold": {
+     "ends": 0,
+     "hold_start": 0,
+     "long_stop": 0,
+     "objection": "",
+     "paid_at": 0
+    }
+   },
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "agree",
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "idle",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "idle"
+   },
+   "sent_utc": "2026-12-06 18:49:59",
+   "sent_dubai": "2026-12-06 22:49:59",
+   "done_utc": "2026-12-06 18:51:22",
+   "done_dubai": "2026-12-06 22:51:22",
+   "done_at": 1796583082.2680235
+  },
+  {
+   "case": "objection-annulled",
+   "fn": "open_auction",
+   "args": [
+    "EA-25102",
+    "Διαμέρισμα Β2, οδός Λαρκσπέρ 22, Βελμόρα",
+    "https://brilliantnodes.github.io/auction-deposit/live/v2a/ea-25102.html",
+    8400000000000000000,
+    300,
+    1796584200,
+    3600,
+    1796591400,
+    "250731805102/0/2",
+    100,
+    900,
+    2400,
+    "registration"
+   ],
+   "value": "0",
+   "from": "0x34c6677B89c8bA77B6a2f1ed9fbaDFd98d26ff85",
+   "why": "auction opened",
+   "tx": "0x2bee5cc1db067245fec9baf3405b7fd49e794702c985b9c0448764c44b5f6053",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "state": "OPEN",
+    "settled_reason": "",
+    "hold": {
+     "ends": 0,
+     "hold_start": 0,
+     "long_stop": 0,
+     "objection": "",
+     "paid_at": 0
+    }
+   },
+   "votes": {
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "agree",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "idle",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "idle",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree"
+   },
+   "sent_utc": "2026-12-06 18:51:23",
+   "sent_dubai": "2026-12-06 22:51:23",
+   "done_utc": "2026-12-06 18:51:47",
+   "done_dubai": "2026-12-06 22:51:47",
+   "done_at": 1796583107.0243733
+  }
+ ],
+ "started_utc": "2026-12-06 18:48:54",
+ "started_dubai": "2026-12-06 22:48:54"
+}

@@ -220,13 +220,12 @@ def nth_replace(src, old, new, k):
 
 
 def run_one(i, name, path, env):
+    # one pytest run over both suites, the one most likely to catch the break first (-x stops at the first failure)
     e = {**env, "AD_CONTRACT": str(path), "AD2_CONTRACT": str(path)}
-    for tests in ("tests/v2", "tests/direct"):
-        r = subprocess.run([sys.executable, "-m", "pytest", tests, "-q", "-x", "-p", "no:cacheprovider"], cwd=ROOT, env=e,
-                           capture_output=True, text=True)
-        if r.returncode != 0:
-            return i, name, True
-    return i, name, False
+    order = ["tests/direct", "tests/v2"] if name.startswith("v1.1") else ["tests/v2", "tests/direct"]
+    r = subprocess.run([sys.executable, "-m", "pytest", *order, "-q", "-x", "-p", "no:cacheprovider"], cwd=ROOT, env=e,
+                       capture_output=True, text=True)
+    return i, name, r.returncode != 0
 
 
 def main() -> int:

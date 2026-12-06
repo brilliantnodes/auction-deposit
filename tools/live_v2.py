@@ -5,20 +5,24 @@ record every transaction.
     python3 tools/make_live_v2.py <tag> <D_unix>          # pages first; commit and push them (GitHub Pages)
     LIVE_KEY_DIR=/home/claude/ic-keys-auctiondeposit /home/claude/live-venv/bin/python tools/live_v2.py <tag> <D_unix>
 
-D is when deposits close and every auction starts. Before D: deploy v2, one
-refused open (a malformed land-registry code), seven opens, fourteen deposits
-and a check that every bidder is registered (else stop). From D, each case
-follows its plan (examples/cases_v2-<tag>.json, minutes after D): record
-readings, ruling readings and settle calls. A second reading of a pair waits
-confirm_seconds + 60 s after the first one's receipt came back, so "seen
-twice" holds even when a transaction waited. If a case is not in the state
-its plan expects after a pair, one spare reading of the same kind goes out.
-Then withdrawals by all three parties; totals and the contract's balance
-reconciled; every case checked against its expected outcome.
+D is when deposits close and every auction starts. Each case runs in its own
+v2 contract with its own four throwaway accounts (creditor, two bidders, a
+reader), so a stalled Studio queue holds up one case only (run v2a stopped
+when one transaction stayed PENDING for over ten minutes and blocked every
+later one on the shared contract: examples/aborted/). Before D, per case:
+deploy, open, two deposits, and a check that both bidders are registered
+(else that case stops). The first case also sends one refused open (a
+malformed land-registry code). From D each case follows its plan
+(examples/cases_v2-<tag>.json, minutes after D): record readings, ruling
+readings and settle calls. A second reading of a pair waits confirm_seconds
++ 60 s after the first one's receipt came back, so "seen twice" holds even
+when a transaction waited. If a case is not in the state its plan expects
+after a pair, a spare reading of the same kind goes out (at most two). Then
+withdrawals; every case checked against its expected outcome, with its
+contract's balance, locked and credited amounts.
 
-Throwaway Studio accounts funded from Studio's faucet; keys in LIVE_KEY_DIR,
-never printed or committed. Every name, auction, property, KAEK, decision
-and figure is fictional; only test GEN moves.
+Keys in LIVE_KEY_DIR, never printed or committed. Every name, auction,
+property, KAEK, decision and figure is fictional; only test GEN moves.
 """
 import hashlib
 import json
@@ -42,7 +46,8 @@ TAG, D = sys.argv[1], int(sys.argv[2])
 PLAN = json.loads((ROOT / "examples" / f"cases_v2-{TAG}.json").read_text())
 REC_PATH = ROOT / "examples" / f"live-studio-v2-{TAG}.json"
 REC = {"net": "studio", "tag": TAG, "deposits_close": D, "site": SITE, "code_sha256": hashlib.sha256(CODE.read_bytes()).hexdigest(),
-       "contract": {}, "accounts": {}, "auctions": {}, "steps": []}
+       "contracts": {}, "accounts": {}, "auctions": {}, "steps": []}
+STALL = 600
 C = PLAN["confirm_seconds"]
 
 
@@ -75,12 +80,18 @@ def brief(res):
 def step(case, role, addr, fn, fargs, value=0, why=""):
     log(f"[{case}] {fn} from {role}" + (f" value {value}" if value else "") + (f" ({why})" if why else ""))
     sent = time.time()
+    tx = None
     try:
-        tx, res = S.send(role, addr, fn, fargs, value)
+        c, _a = S.ACCTS[role]
+        fees = S._backoff(lambda: S._fees(c, _a, addr, fn, fargs, value), "fee estimate")
+        tx = S._backoff(lambda: c.write_contract(address=addr, function_name=fn, args=fargs, value=value, fees=fees), fn)
+        res = S.result(S.wait(c, tx, seconds=STALL))
+    except RuntimeError as e:
+        res = {"status": "STUDIO_STALL" if tx else "SEND_FAILED", "error": str(e)[:300]}
     except Exception as e:
-        tx, res = None, {"status": "SEND_FAILED", "error": str(e)[:300]}
+        res = {"status": "SEND_FAILED", "error": str(e)[:300]}
     done = time.time()
-    entry = {"case": case, "fn": fn, "args": fargs, "value": str(value), "from": REC["accounts"].get(role), "why": why, "tx": tx,
+    entry = {"case": case, "contract": addr, "fn": fn, "args": fargs, "value": str(value), "from": REC["accounts"].get(role), "why": why, "tx": tx,
              "status": res.get("status"), "execution": res.get("execution"), "result": brief(res), "votes": res.get("votes") or {},
              "sent_utc": utc(sent), "sent_dubai": dubai(sent), "done_utc": utc(done), "done_dubai": dubai(done), "done_at": done}
     if res.get("error"):
@@ -100,9 +111,52 @@ def state_of(addr, aid):
         return "UNKNOWN"
 
 
-def run_case(i, case, addr):
-    au = REC["auctions"][case["key"]]
-    aid, role = au["id"], f"reader{i}"
+def setup_case(i, case):
+    """Deploy this case's contract, open its auction and lodge both deposits. Returns the address or None."""
+    k = case["key"]
+    cr, b1, b2 = f"c{i}", f"b{i}a", f"b{i}b"
+    try:
+        tx, addr, res = S._backoff(lambda: S.deploy(cr, CODE.read_text(), [json.dumps([HOST]), 60, json.dumps([HOST])]), "deploy")
+    except Exception as e:
+        tx, addr, res = None, None, {"status": "SEND_FAILED", "execution": None, "error": str(e)[:200]}
+    REC["contracts"][k] = {"address": addr, "deploy_tx": tx, "status": res.get("status"), "execution": res.get("execution"),
+                           "at_utc": utc(), "at_dubai": dubai()}
+    save()
+    log(f"[{k}] contract {addr} ({tx}) {res.get('status')} {res.get('execution')}")
+    if res.get("execution") != "SUCCESS":
+        return None
+    t, v2 = L.terms(next(c for c in L.CASES if c["key"] == k), D)
+    url = SITE + case["record_path"]
+    if i == 0:
+        step("refused open", cr, addr, "open_auction", [t["auction_id"], t["property_ref"], url, t["deposit"], C, D, t["balance_seconds"],
+             t["refund_by"], "2507318051/0/1", 100, v2[2], v2[3], "registration"], why="refused: a malformed land-registry code")
+    e = step(k, cr, addr, "open_auction", [t["auction_id"], t["property_ref"], url, t["deposit"], C, D, t["balance_seconds"], t["refund_by"], *v2],
+             why="auction opened")
+    if e["execution"] != "SUCCESS":
+        return None
+    a = S.view(addr, "get_auction", ["1"])
+    REC["auctions"][k] = {"id": "1", "digest": a["digest"], "deposit": str(t["deposit"]), "url": url, "title": case["title"], "contract": addr,
+                          "ruling_url": SITE + case["ruling"]["path"] if case.get("ruling") else ""}
+    save()
+    th = [threading.Thread(target=step, args=(k, who, addr, "deposit", ["1", case["bidders"][j], a["digest"]]),
+                           kwargs={"value": int(t["deposit"]), "why": "deposit lodged"}) for j, who in enumerate((b1, b2))]
+    [x.start() for x in th]
+    [x.join() for x in th]
+    got = S.view(addr, "get_auction", ["1"])["bidders"]
+    if any(c not in got for c in case["bidders"]):
+        log(f"[{k}] STOP: deposits missing")
+        REC["auctions"][k]["stopped"] = "deposits missing"
+        save()
+        return None
+    return addr
+
+
+def run_case(i, case):
+    addr = setup_case(i, case)
+    if not addr:
+        return
+    until(D - 30)
+    aid, role = "1", f"r{i}"
     last = {"record": 0.0, "ruling": 0.0}
     prev = [None]
 
@@ -132,88 +186,50 @@ def run_case(i, case, addr):
                 if st == want or st == "SETTLED":
                     break
                 read(kind, minute, f"spare {kind} reading {spare}: not yet {want} ({st})")
+    if state_of(addr, aid) != "SETTLED":
+        until(D + 125 * 60)
+        step(case["key"], f"c{i}", addr, "settle", [aid], why="final settle")
+    for who in (f"c{i}", f"b{i}a", f"b{i}b"):
+        if int(S.view(addr, "get_claimable", [REC["accounts"][who]])) > 0:
+            step(case["key"], who, addr, "withdraw", [0], why="withdraw everything credited")
 
 
-def check(addr):
+def check():
     out, ok = {}, True
     for case in PLAN["cases"]:
-        a = S.view(addr, "get_auction", [REC["auctions"][case["key"]]["id"]])
+        k = case["key"]
+        addr = (REC["contracts"].get(k) or {}).get("address")
+        if not addr or k not in REC["auctions"] or REC["auctions"][k].get("stopped"):
+            out[k] = {"pass": False, "got": {"state": "NOT RUN"}, "want": {}}
+            ok = False
+            continue
+        a = S.view(addr, "get_auction", ["1"])
         dep = int(a["terms"]["deposit"])
         x = case["expect"]
         want = {"state": "SETTLED", "reason": x["reason"], "to_creditor": dep * len(x["to_creditor"]),
                 "refunded": dep * (2 - len(x["to_creditor"])), "held": 0}
         got = {"state": a["state"], "reason": a["settled_reason"], "to_creditor": int(a["money"]["to_creditor"]),
                "refunded": int(a["money"]["refunded"]), "held": int(a["money"]["held"])}
-        out[case["key"]] = {"pass": got == want, "got": got, "want": want, "winner": a["winner"], "readings": a["readings"], "hold": a.get("hold")}
+        money = {"totals": S.view(addr, "totals", []), "balance": str(S.balance(addr))}
+        out[k] = {"pass": got == want, "got": got, "want": want, "winner": a["winner"], "readings": a["readings"], "hold": a.get("hold"),
+                  "log": a["log"], "contract": addr, **money}
         ok &= got == want
-        log(f"[{case['key']}] {'PASS' if got == want else 'FAIL'} {got['state']} '{got['reason']}'")
+        log(f"[{k}] {'PASS' if got == want else 'FAIL'} {got['state']} '{got['reason']}' balance {money['balance']}")
     return ok, out
 
 
 def main():
-    roles = ["creditor", "bidder1", "bidder2"] + [f"reader{i}" for i in range(len(PLAN["cases"]))]
-    REC["accounts"] = S.make_accounts(f"ad-v2-{TAG}", roles, fund=60)
+    roles = [r for i in range(len(PLAN["cases"])) for r in (f"c{i}", f"b{i}a", f"b{i}b", f"r{i}")]
+    REC["accounts"] = S.make_accounts(f"ad-v2-{TAG}", roles, fund=40)
     REC["started_utc"], REC["started_dubai"] = utc(), dubai()
     save()
-    tx, addr, res = S._backoff(lambda: S.deploy("creditor", CODE.read_text(), [json.dumps([HOST]), 60, json.dumps([HOST])]), "deploy")
-    REC["contract"] = {"address": addr, "deploy_tx": tx, "status": res.get("status"), "execution": res.get("execution"),
-                       "at_utc": utc(), "at_dubai": dubai()}
+    th = [threading.Thread(target=run_case, args=(i, case)) for i, case in enumerate(PLAN["cases"])]
+    [x.start() for x in th]
+    [x.join() for x in th]
+    ok, cases = check()
+    REC["final"] = {"all_pass": ok, "cases": cases, "finished_utc": utc(), "finished_dubai": dubai()}
     save()
-    log(f"AuctionDeposit v2 deployed at {addr} ({tx}) {res.get('status')} {res.get('execution')}")
-    if res.get("execution") != "SUCCESS":
-        sys.exit(2)
-    c0 = PLAN["cases"][0]
-    t0, v20 = L.terms(next(c for c in L.CASES if c["key"] == c0["key"]), D)
-    step("refused open", "creditor", addr, "open_auction", [t0["auction_id"], t0["property_ref"], SITE + c0["record_path"], t0["deposit"], C, D,
-         t0["balance_seconds"], t0["refund_by"], "2507318051/0/1", 100, v20[2], v20[3], "registration"], why="refused: a malformed land-registry code")
-    for case in PLAN["cases"]:
-        t, v2 = L.terms(next(c for c in L.CASES if c["key"] == case["key"]), D)
-        url = SITE + case["record_path"]
-        step(case["key"], "creditor", addr, "open_auction", [t["auction_id"], t["property_ref"], url, t["deposit"], C, D, t["balance_seconds"],
-             t["refund_by"], *v2], why="auction opened")
-        ids = S.view(addr, "get_auctions_of", [REC["accounts"]["creditor"]])
-        a = next(b for b in (S.view(addr, "get_auction", [x]) for x in reversed(ids)) if b["terms"]["auction_id"] == case["auction_id"])
-        REC["auctions"][case["key"]] = {"id": a["id"], "digest": a["digest"], "deposit": str(t["deposit"]), "url": url, "title": case["title"],
-                                        "ruling_url": SITE + case["ruling"]["path"] if case.get("ruling") else ""}
-        save()
-
-    def lodge(b):
-        role = f"bidder{b + 1}"
-        for case in PLAN["cases"]:
-            au = REC["auctions"][case["key"]]
-            step(case["key"], role, addr, "deposit", [au["id"], case["bidders"][b], au["digest"]], value=int(au["deposit"]), why="deposit lodged")
-
-    th = [threading.Thread(target=lodge, args=(b,)) for b in range(2)]
-    [t.start() for t in th]
-    [t.join() for t in th]
-    missing = []
-    for case in PLAN["cases"]:
-        a = S.view(addr, "get_auction", [REC["auctions"][case["key"]]["id"]])
-        missing += [f"{case['key']}:{c}" for c in case["bidders"] if c not in a["bidders"]]
-    if missing:
-        REC["stopped"] = f"deposits missing {missing}"
-        save()
-        log(f"STOP: deposits missing {missing}")
-        sys.exit(2)
-    log(f"all 14 deposits registered; {int(D - time.time())} s before deposits close")
-    th = [threading.Thread(target=run_case, args=(i, case, addr)) for i, case in enumerate(PLAN["cases"])]
-    [t.start() for t in th]
-    [t.join() for t in th]
-    still = [c for c in PLAN["cases"] if state_of(addr, REC["auctions"][c["key"]]["id"]) != "SETTLED"]
-    if still:
-        log(f"still open: {[c['key'] for c in still]}; final settle at D + 125 min")
-        until(D + 125 * 60)
-        for c in still:
-            step(c["key"], "creditor", addr, "settle", [REC["auctions"][c["key"]]["id"]], why="final settle")
-    for role in ("creditor", "bidder1", "bidder2"):
-        if int(S.view(addr, "get_claimable", [REC["accounts"][role]])) > 0:
-            step("withdraw", role, addr, "withdraw", [0], why="withdraw everything credited")
-    ok, cases = check(addr)
-    REC["final"] = {"all_pass": ok, "cases": cases, "totals": S.view(addr, "totals", []), "balance": str(S.balance(addr)),
-                    "claimable": {r: S.view(addr, "get_claimable", [REC["accounts"][r]]) for r in ("creditor", "bidder1", "bidder2")},
-                    "finished_utc": utc(), "finished_dubai": dubai()}
-    save()
-    log(f"{'ALL CASES PASS' if ok else 'SOME CASES FAIL'}; balance {REC['final']['balance']} totals {REC['final']['totals']}")
+    log(f"{'ALL CASES PASS' if ok else 'SOME CASES FAIL'}")
 
 
 if __name__ == "__main__":

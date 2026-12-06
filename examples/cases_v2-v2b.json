@@ -1,6 +1,6 @@
 {
- "tag": "v2a",
- "deposits_close": 1796584200,
+ "tag": "v2b",
+ "deposits_close": 1796584680,
  "confirm_seconds": 300,
  "hold_seconds": 900,
  "longstop_seconds": 2400,
@@ -52,7 +52,7 @@
     ]
    },
    "plain": "The unsuccessful bidder is refunded at the win; the winner's deposit waits through the objection period, then goes to the creditor.",
-   "record_path": "live/v2a/ea-25101.html"
+   "record_path": "live/v2b/ea-25101.html"
   },
   {
    "key": "objection-annulled",
@@ -103,10 +103,10 @@
     "to_creditor": []
    },
    "plain": "The objection keeps the winner's deposit held; the confirmed annulment refunds everyone, the winner too.",
-   "record_path": "live/v2a/ea-25102.html",
+   "record_path": "live/v2b/ea-25102.html",
    "ruling": {
     "from_set": "r15",
-    "path": "live/v2a/objection-annulled-r15.html",
+    "path": "live/v2b/objection-annulled-r15.html",
     "expect": {
      "outcome": "GRANTS",
      "type": "ANNULMENT",
@@ -174,10 +174,10 @@
     ]
    },
    "plain": "The rejected objection ends the extension; the deposit goes to the creditor when the objection period ends.",
-   "record_path": "live/v2a/ea-25103.html",
+   "record_path": "live/v2b/ea-25103.html",
    "ruling": {
     "from_set": "r16",
-    "path": "live/v2a/objection-rejected-r16.html",
+    "path": "live/v2b/objection-rejected-r16.html",
     "expect": {
      "outcome": "REJECTS",
      "type": "ANNULMENT",
@@ -228,10 +228,10 @@
     "to_creditor": []
    },
    "plain": "The conditional order moves nothing; once the platform shows the auction suspended, everyone is refunded.",
-   "record_path": "live/v2a/ea-25104.html",
+   "record_path": "live/v2b/ea-25104.html",
    "ruling": {
     "from_set": "r02",
-    "path": "live/v2a/conditional-then-record-r02.html",
+    "path": "live/v2b/conditional-then-record-r02.html",
     "expect": {
      "outcome": "GRANTS",
      "type": "SUSPENSION",
@@ -277,10 +277,10 @@
     "to_creditor": []
    },
    "plain": "The confirmed suspension refunds everyone at once, although the platform's status lags.",
-   "record_path": "live/v2a/ea-25105.html",
+   "record_path": "live/v2b/ea-25105.html",
    "ruling": {
     "from_set": "r01",
-    "path": "live/v2a/suspension-lag-r01.html",
+    "path": "live/v2b/suspension-lag-r01.html",
     "expect": {
      "outcome": "GRANTS",
      "type": "SUSPENSION",
@@ -348,10 +348,10 @@
     ]
    },
    "plain": "Code refuses an annulment for another land-registry code; with the objection still pending, the long stop releases the deposit to the creditor.",
-   "record_path": "live/v2a/ea-25106.html",
+   "record_path": "live/v2b/ea-25106.html",
    "ruling": {
     "from_set": "r20",
-    "path": "live/v2a/other-property-r20.html",
+    "path": "live/v2b/other-property-r20.html",
     "expect": {
      "outcome": "GRANTS",
      "type": "ANNULMENT",
@@ -404,7 +404,7 @@
     ]
    },
    "plain": "As in v1.1: the winner's deposit goes to the creditor as soon as the payment is confirmed.",
-   "record_path": "live/v2a/ea-25107.html"
+   "record_path": "live/v2b/ea-25107.html"
   }
  ]
 }

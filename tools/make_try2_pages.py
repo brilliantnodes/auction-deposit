@@ -85,6 +85,10 @@ def ruling(story: str, day: str) -> dict:
         return x.replace("25 Νοεμβρίου 2026", day_words(day)).replace(MR.K, s["kaek"]).replace("B-1102", WINNER)
 
     r["body"], r["op"] = [sub(x) for x in r["body"]], [sub(x) for x in r["op"]]
+    # name the auction by its date in the operative part too, as real orders usually do: on 7 Dec 2026 validators read
+    # a date given only in the reasons one way, then the other, so "seen twice" never held (examples/try/e2e-v2d-conditional/)
+    r["op"] = [x.replace("τον αναγκαστικό πλειστηριασμό αυτού,", f"τον αναγκαστικό πλειστηριασμό αυτού που έχει οριστεί για τις {day_words(day)},")
+               for x in r["op"]]
     text = MR.text_of(r)
     assert MR.A not in text and MR.K not in text and day_words(day) in text, story
     r["id"] = f"try2-{story}-{day}"

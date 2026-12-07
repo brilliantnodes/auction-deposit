@@ -333,13 +333,16 @@ def terms(case, d):
 
 def main():
     tag, d = sys.argv[1], int(sys.argv[2])
-    out = Path(sys.argv[3]) if len(sys.argv) > 3 else ROOT / "docs"
+    out = Path(sys.argv[3]) if len(sys.argv) > 3 and not sys.argv[3].startswith("--") else ROOT / "docs"
     base = out / "live" / tag
     base.mkdir(parents=True, exist_ok=True)
     plan = {"tag": tag, "deposits_close": d, "confirm_seconds": C, "hold_seconds": HOLD, "longstop_seconds": LONGSTOP,
             "note": "Fictional platform, creditor, properties, KAEKs, bidders and court decisions. Times are minutes after D. Not legal advice.",
             "cases": []}
     cases = CASES + (NEW_CASES if tag not in ("v2a", "v2b", "v2c") else [])
+    if "--only" in sys.argv:  # a repeat of one case (run v2d-old repeats "old-ruling", whose decision run v2d never read)
+        keep = sys.argv[sys.argv.index("--only") + 1].split(",")
+        cases = [c for c in cases if c["key"] in keep]
     for case in cases:
         (base / f"{case['auction_id'].lower()}.html").write_text(record_html(case, d))
         entry = {k: case[k] for k in ("key", "title", "auction_id", "kaek", "property", "bidders", "lang", "hold", "plan", "expect", "plain")}

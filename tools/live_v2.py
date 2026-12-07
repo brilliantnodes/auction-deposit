@@ -199,7 +199,7 @@ def setup_case(i, case):
             return None
     t, v2 = L.terms(next(c for c in L.CASES + L.NEW_CASES if c["key"] == k), D)
     url = SITE + case["record_path"]
-    if i == 0:
+    if i == 0 and len(PLAN["cases"]) > 1:
         step("refused open", cr, addr, "open_auction", [t["auction_id"], t["property_ref"], url, t["deposit"], C, D, t["balance_seconds"],
              t["refund_by"], "0099918051/0/1", 100, v2[2], v2[3], "registration"], why="refused: a malformed land-registry code", sid="refused-open")
     e = step(k, cr, addr, "open_auction", [t["auction_id"], t["property_ref"], url, t["deposit"], C, D, t["balance_seconds"], t["refund_by"], *v2],

@@ -1,0 +1,95 @@
+{
+ "tag": "v2d-old",
+ "deposits_close": 1796685600,
+ "confirm_seconds": 300,
+ "hold_seconds": 900,
+ "longstop_seconds": 2400,
+ "note": "Fictional platform, creditor, properties, KAEKs, bidders and court decisions. Times are minutes after D. Not legal advice.",
+ "cases": [
+  {
+   "key": "old-ruling",
+   "title": "Winner confirmed; an old 2025 suspension of the same flat (no auction code) is read; nothing moves",
+   "auction_id": "EA-25108",
+   "kaek": "009991805108/0/8",
+   "property": "Διαμέρισμα Η8, οδός Λαρκσπέρ 28, Βελμόρα",
+   "bidders": [
+    "B-5801",
+    "B-5802"
+   ],
+   "lang": "el",
+   "hold": false,
+   "plan": [
+    [
+     "record",
+     5,
+     null
+    ],
+    [
+     "record",
+     10,
+     "WON_PENDING"
+    ],
+    [
+     "ruling",
+     11,
+     null
+    ],
+    [
+     "ruling",
+     16,
+     "WON_PENDING"
+    ],
+    [
+     "record",
+     19,
+     null
+    ],
+    [
+     "record",
+     24,
+     "SETTLED"
+    ]
+   ],
+   "expect": {
+    "reason": "won by B-5802, balance paid in full",
+    "to_creditor": [
+     "B-5802"
+    ]
+   },
+   "plain": "The audit's case: a suspension of an earlier auction of the same flat (set for 12-03-2025, no auction code) moves nothing; the winner pays and its deposit goes to the creditor.",
+   "record_path": "live/v2d-old/ea-25108.html",
+   "rulings": {
+    "main": {
+     "from_set": "h07",
+     "path": "live/v2d-old/old-ruling-h07.html",
+     "expect": {
+      "outcome": "GRANTS",
+      "type": "SUSPENSION",
+      "conditional": false,
+      "scope": "WHOLE",
+      "share": 100,
+      "kaek": "009991805108/0/8",
+      "auction": "",
+      "date": "2025-03-12"
+     },
+     "read": true
+    }
+   },
+   "ruling": {
+    "from_set": "h07",
+    "path": "live/v2d-old/old-ruling-h07.html",
+    "expect": {
+     "outcome": "GRANTS",
+     "type": "SUSPENSION",
+     "conditional": false,
+     "scope": "WHOLE",
+     "share": 100,
+     "kaek": "009991805108/0/8",
+     "auction": "",
+     "date": "2025-03-12"
+    },
+    "read": true
+   }
+  }
+ ]
+}

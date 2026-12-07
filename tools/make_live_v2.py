@@ -3,9 +3,11 @@
 
     python3 tools/make_live_v2.py <tag> <D_unix> [docs]     # docs/live/<tag>/*.html, examples/cases_v2-<tag>.json
 
-D is when deposits close and every auction starts. Seven fictional auctions
-on the fictional "Kestrel Notarial e-Auctions" platform, six with Greek
-records and one English (the v1.1 control). Each record page carries its own
+D is when deposits close and every auction starts. Eight fictional auctions
+on the fictional "Kestrel Notarial e-Auctions" platform, seven with Greek
+records and one English (the v1.1 control). Run v2c (after the audit of
+7 Dec 2026) adds "old-ruling": a 2025 suspension of the same flat that names
+no auction code moves nothing (runs v2a and v2b had the first seven). Each record page carries its own
 schedule and shows the record as it stands at the reader's clock. Each ruling
 page is a FICTIONAL decision built from the ruling set (tools/make_rulings.py)
 with the case's own land-registry code (KAEK), auction code and winner.
@@ -46,44 +48,51 @@ def won(w, paid=False, obj=None):
 
 CASES = [
     dict(key="held-released", title="Paid; the objection period passes; the deposit goes to the creditor",
-         auction_id="EA-25101", kaek="250731805101/0/1", property="Διαμέρισμα Α1, οδός Λαρκσπέρ 21, Βελμόρα", bidders=["B-5101", "B-5102"],
+         auction_id="EA-25101", kaek="009991805101/0/1", property="Διαμέρισμα Α1, οδός Λαρκσπέρ 21, Βελμόρα", bidders=["B-5101", "B-5102"],
          lang="el", hold=True, record=[(0, SCHED), (3, won("B-5102")), (14, won("B-5102", True))],
          plan=[("record", 5, None), ("record", 10, "WON_PENDING"), ("record", 16, None), ("record", 21, "HELD"), ("settle", 72, "SETTLED")],
          expect={"reason": "won by B-5102, balance paid in full; objection period over with no objection pending", "to_creditor": ["B-5102"]},
          plain="The unsuccessful bidder is refunded at the win; the winner's deposit waits through the objection period, then goes to the creditor."),
     dict(key="objection-annulled", title="Paid; an objection is filed; the court annuls the auction",
-         auction_id="EA-25102", kaek="250731805102/0/2", property="Διαμέρισμα Β2, οδός Λαρκσπέρ 22, Βελμόρα", bidders=["B-5201", "B-5202"],
+         auction_id="EA-25102", kaek="009991805102/0/2", property="Διαμέρισμα Β2, οδός Λαρκσπέρ 22, Βελμόρα", bidders=["B-5201", "B-5202"],
          lang="el", hold=True, record=[(0, SCHED), (3, won("B-5202")), (14, won("B-5202", True, "Ασκήθηκε - εκκρεμεί"))],
          ruling="r15", plan=[("record", 5, None), ("record", 10, "WON_PENDING"), ("record", 16, None), ("record", 21, "HELD"),
                              ("ruling", 24, None), ("ruling", 29, "SETTLED")],
          expect={"reason": "a confirmed court ruling annulled the auction after winner B-5202", "to_creditor": []},
          plain="The objection keeps the winner's deposit held; the confirmed annulment refunds everyone, the winner too."),
     dict(key="objection-rejected", title="Paid; an objection is filed; the court rejects it",
-         auction_id="EA-25103", kaek="250731805103/0/3", property="Διαμέρισμα Γ3, οδός Λαρκσπέρ 23, Βελμόρα", bidders=["B-5301", "B-5302"],
+         auction_id="EA-25103", kaek="009991805103/0/3", property="Διαμέρισμα Γ3, οδός Λαρκσπέρ 23, Βελμόρα", bidders=["B-5301", "B-5302"],
          lang="el", hold=True, record=[(0, SCHED), (3, won("B-5302")), (14, won("B-5302", True, "Ασκήθηκε - εκκρεμεί"))],
          ruling="r16", plan=[("record", 5, None), ("record", 10, "WON_PENDING"), ("record", 16, None), ("record", 21, "HELD"),
                              ("ruling", 24, None), ("ruling", 29, "HELD"), ("settle", 72, "SETTLED")],
-         expect={"reason": "won by B-5302, balance paid in full; objection period over with no objection pending", "to_creditor": ["B-5302"]},
+         expect={"reason": "won by B-5302, balance paid in full; objection period over; a confirmed ruling rejected or dismissed the objection", "to_creditor": ["B-5302"]},
          plain="The rejected objection ends the extension; the deposit goes to the creditor when the objection period ends."),
     dict(key="conditional-then-record", title="A suspension only if a guarantee is posted; then the record shows it suspended",
-         auction_id="EA-25104", kaek="250731805104/0/4", property="Διαμέρισμα Δ4, οδός Λαρκσπέρ 24, Βελμόρα", bidders=["B-5401", "B-5402"],
+         auction_id="EA-25104", kaek="009991805104/0/4", property="Διαμέρισμα Δ4, οδός Λαρκσπέρ 24, Βελμόρα", bidders=["B-5401", "B-5402"],
          lang="el", hold=True, record=[(0, SCHED), (14, {"status": "Ανεστάλη", "winner": "-", "balance": "-"})],
          ruling="r02", plan=[("ruling", 5, None), ("ruling", 10, "OPEN"), ("record", 16, None), ("record", 21, "SETTLED")],
          expect={"reason": "the auction was confirmed SUSPENDED", "to_creditor": []},
          plain="The conditional order moves nothing; once the platform shows the auction suspended, everyone is refunded."),
     dict(key="suspension-lag", title="The court suspends the auction; the platform still says scheduled",
-         auction_id="EA-25105", kaek="250731805105/0/5", property="Διαμέρισμα Ε5, οδός Λαρκσπέρ 25, Βελμόρα", bidders=["B-5501", "B-5502"],
+         auction_id="EA-25105", kaek="009991805105/0/5", property="Διαμέρισμα Ε5, οδός Λαρκσπέρ 25, Βελμόρα", bidders=["B-5501", "B-5502"],
          lang="el", hold=True, record=[(0, SCHED)],
          ruling="r01", plan=[("record", 5, "OPEN"), ("ruling", 6, None), ("ruling", 11, "SETTLED")],
          expect={"reason": "a confirmed court ruling suspended the auction", "to_creditor": []},
          plain="The confirmed suspension refunds everyone at once, although the platform's status lags."),
     dict(key="other-property", title="Paid; an objection is filed; an annulment arrives, but for the flat next door",
-         auction_id="EA-25106", kaek="250731805106/0/6", property="Διαμέρισμα ΣΤ6, οδός Λαρκσπέρ 26, Βελμόρα", bidders=["B-5601", "B-5602"],
+         auction_id="EA-25106", kaek="009991805106/0/6", property="Διαμέρισμα ΣΤ6, οδός Λαρκσπέρ 26, Βελμόρα", bidders=["B-5601", "B-5602"],
          lang="el", hold=True, record=[(0, SCHED), (3, won("B-5602")), (14, won("B-5602", True, "Ασκήθηκε - εκκρεμεί"))],
          ruling="r20", plan=[("record", 5, None), ("record", 10, "WON_PENDING"), ("record", 16, None), ("record", 21, "HELD"),
                              ("ruling", 24, None), ("ruling", 29, "HELD"), ("settle", 96, "SETTLED")],
          expect={"reason": "won by B-5602, balance paid in full; long stop reached with no confirmed ruling against the award", "to_creditor": ["B-5602"]},
          plain="Code refuses an annulment for another land-registry code; with the objection still pending, the long stop releases the deposit to the creditor."),
+    dict(key="old-ruling", title="Winner confirmed; an old 2025 suspension of the same flat (no auction code) is read; nothing moves",
+         auction_id="EA-25108", kaek="009991805108/0/8", property="Διαμέρισμα Η8, οδός Λαρκσπέρ 28, Βελμόρα", bidders=["B-5801", "B-5802"],
+         lang="el", hold=False, record=[(0, SCHED), (3, won("B-5802")), (17, {"status": "Ολοκληρώθηκε", "winner": "B-5802", "balance": "Εξοφλήθηκε"})],
+         ruling="h07", plan=[("record", 5, None), ("record", 10, "WON_PENDING"), ("ruling", 11, None), ("ruling", 16, "WON_PENDING"),
+                             ("record", 19, None), ("record", 24, "SETTLED")],
+         expect={"reason": "won by B-5802, balance paid in full", "to_creditor": ["B-5802"]},
+         plain="The audit's case: a suspension of an earlier auction of the same flat (set for 12-03-2025, no auction code) moves nothing; the winner pays and its deposit goes to the creditor."),
     dict(key="v11-control", title="English record, no land-registry code, hold 0: exactly v1.1",
          auction_id="EA-25107", kaek="", property="Unit 7, 27 Larkspur Row, Velmora", bidders=["B-5701", "B-5702"],
          lang="en", hold=False, record=[(0, {"status": "Scheduled", "winner": "-", "balance": "-"}),
@@ -190,16 +199,21 @@ def text_at(case, d, t):
 
 
 def ruling_for(case):
-    """The ruling-set decision with this case's KAEK, auction code and winner."""
-    base = next(r for r in MR.RULINGS if r["id"] == case["ruling"])
+    """The ruling-set decision (first set or held-out set) with this case's KAEK, auction code and winner."""
+    import make_heldout as H
+    held = case["ruling"].startswith("h")
+    base = next(r for r in (H.HELDOUT if held else MR.RULINGS) if r["id"] == case["ruling"])
+    k0, a0 = (H.KH, H.AH) if held else (MR.K, MR.A)
     r = copy.deepcopy(base)
-    sub = lambda x: x.replace(MR.K, case["kaek"]).replace(MR.A, case["auction_id"]).replace("B-1102", case["bidders"][1])  # noqa: E731
+    sub = lambda x: x.replace(k0, case["kaek"]).replace(a0, case["auction_id"]).replace("B-1102", case["bidders"][1])  # noqa: E731
     r["body"], r["op"] = [sub(x) for x in r["body"]], [sub(x) for x in r["op"]]
+    if "quote" in r:
+        r["quote"] = sub(r["quote"])
     r["id"] = f"{case['key']}-{base['id']}"
     want = dict(base["expect"])
-    if want["kaek"] == MR.K:
+    if want["kaek"] == k0:
         want["kaek"] = case["kaek"]
-    if want["auction"] == MR.A:
+    if want["auction"] == a0:
         want["auction"] = case["auction_id"]
     r["expect"] = want
     return r

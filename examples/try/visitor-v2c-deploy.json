@@ -1,0 +1,17 @@
+{
+ "address": "0xE7195Fd35181Cd5AECb9950Ad31C2F882e2fb2BA",
+ "deploy_tx": "0x5aeab7bad838d3c7596fd534bef6b75c18269eaf522cba9e047a52aeb43ce17d",
+ "status": "ACCEPTED",
+ "execution": "SUCCESS",
+ "code_sha256": "117c8a0b4bb408cac8d7d77516c2eaee33fca29a4b2248718367285680350fba",
+ "record_hosts": [
+  "brilliantnodes.github.io"
+ ],
+ "ruling_hosts": [
+  "brilliantnodes.github.io"
+ ],
+ "min_confirm_seconds": 60,
+ "deployed_utc": "2026-12-07 06:15:33",
+ "deployed_dubai": "2026-12-07 10:15:33",
+ "note": "v2 visitor contract after the audit of 7 Dec 2026 (replaces 0xDA9A315AAb9e4C39629f378624d42Ae68a6C2835 on the Try it page)"
+}

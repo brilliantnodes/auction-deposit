@@ -1,7 +1,7 @@
 """v2: the live run's plan (tools/make_live_v2.py), rehearsed in direct mode
 on the exact page text at each planned reading time, with a model answer that
 copies the page faithfully. Every case must end as the plan expects, all
-seven in one contract, with the money reconciled. Every name and ruling is
+eight in one contract, with the money reconciled. Every name and ruling is
 FICTIONAL.
 """
 import json
@@ -41,9 +41,10 @@ def ruling_answer(case):
     text = MR.text_of(r)
     op = text[text.rfind("ΓΙΑ ΤΟΥΣ ΛΟΓΟΥΣ ΑΥΤΟΥΣ"):].split("\n")
     e = r["expect"]
-    a = {"page_kind": "court_ruling", "operative_quote": next(x for x in op if x.startswith(("ΔΕΧΕΤΑΙ", "ΑΠΟΡΡΙΠΤΕΙ"))),
+    a = {"page_kind": "court_ruling", "operative_quote": r.get("quote") or next(x for x in op if x.startswith(("ΔΕΧΕΤΑΙ", "ΑΠΟΡΡΙΠΤΕΙ"))),
          "outcome": e["outcome"].lower(), "type": e["type"].lower(), "conditional": "yes" if e["conditional"] else "no",
-         "scope": e["scope"].lower(), "share_percent": e["share"], "kaek": e["kaek"], "auction_id": e["auction"]}
+         "scope": e["scope"].lower(), "share_percent": e["share"], "kaek": e["kaek"], "auction_id": e["auction"],
+         "auction_date": r.get("date_text", "")}
     return text, json.dumps(a, ensure_ascii=False)
 
 
@@ -108,14 +109,16 @@ def test_all_cases_in_one_contract(live):
     alice, bob, charlie = parties
     expected_creditor = sum(int(L.terms(cs, D)[0]["deposit"]) * len(cs["expect"]["to_creditor"]) for cs in L.CASES)
     assert int(c.get_claimable(to_hex(alice))) == expected_creditor
-    assert int(c.get_claimable(to_hex(alice))) + int(c.get_claimable(to_hex(bob))) + int(c.get_claimable(to_hex(charlie))) == 14 * 8400 * 10**18 // 1000
+    assert int(c.get_claimable(to_hex(alice))) + int(c.get_claimable(to_hex(bob))) + int(c.get_claimable(to_hex(charlie))) == 2 * len(L.CASES) * 8400 * 10**18 // 1000
 
 
 def test_plan_has_v2_on_show():
     keys = {c["key"] for c in L.CASES}
-    assert len(L.CASES) == 7 and "v11-control" in keys
-    assert sum(1 for c in L.CASES if c["lang"] == "el") == 6 and {c.get("ruling") for c in L.CASES} >= {"r01", "r02", "r15", "r16", "r20"}
+    assert len(L.CASES) == 8 and {"v11-control", "old-ruling"} <= keys
+    assert sum(1 for c in L.CASES if c["lang"] == "el") == 7 and {c.get("ruling") for c in L.CASES} >= {"r01", "r02", "r15", "r16", "r20", "h07"}
     for c in L.CASES:
         if c.get("ruling"):
             r = L.ruling_for(c)
             assert "ΦΑΝΤΑΣΤΙΚΗ ΑΠΟΦΑΣΗ" in MR.text_of(r) and (r["expect"]["kaek"] == c["kaek"]) == (c["ruling"] != "r20")
+    old = L.ruling_for(next(c for c in L.CASES if c["key"] == "old-ruling"))
+    assert old["expect"]["auction"] == "" and old["expect"]["date"] == "2025-03-12"

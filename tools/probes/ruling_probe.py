@@ -4,14 +4,16 @@ AuctionDeposit v2: the ruling moves the deposit.
 
 v2 keeps every rule of v1.1 below and adds three things (see "v2" after the
 v1.1 description). An auction opened with the v1.1 arguments only (no
-land-registry code, hold 0) behaves exactly as v1.1: same terms, same digest,
-same readings, same payouts.
+land-registry code, hold 0) behaves exactly as v1.1 on every record v1.1 can
+read (English): same terms, same digest, same readings, same payouts. A Greek
+record, which v1.1 reads as UNCLEAR, now reads. With a land-registry code and
+hold 0, a confirmed ruling can still refund everyone before the payment.
 
 AuctionDeposit: a safe way to put down a bid deposit at a distressed-property
 auction, settled on GenLayer from the official auction record.
 
 When a bank or loan servicer auctions a repossessed property, every bidder
-first lodges a deposit. Losing bidders wait for their money back, auctions are
+first lodges a deposit. Unsuccessful bidders wait for their money back, auctions are
 often cancelled or suspended, and some winners walk away without paying the
 rest of the price. The facts that decide the money are public: the official
 auction record shows the auction's status, the winning bidder's code and
@@ -47,7 +49,7 @@ read on that page, with code deciding every amount.
                   winner's too if a winner was already confirmed (an award
                   annulled or suspended);
        COMPLETED, winner not registered here: every deposit is refunded;
-       COMPLETED, balance PENDING: losing deposits are refunded, the winner's
+       COMPLETED, balance PENDING: the other deposits are refunded, the winner's
                   is held;
        COMPLETED, PAID_IN_FULL: the winner's deposit goes to the creditor as
                   part of the price (the rest was paid off-chain);
@@ -85,29 +87,39 @@ v2
      frozen at deployment. Every validator fetches it and its model fills a
      fixed form: outcome (grants, rejects, partial, inadmissible), type
      (suspension, annulment objection, other), conditional or not, scope
-     (whole property or a share, in percent), the KAEK and the auction code
-     the decision names, and one sentence copied from the operative part.
-     Code checks that the sentence and the KAEK stand in the operative part
-     (after the last "ΓΙΑ ΤΟΥΣ ΛΟΓΟΥΣ ΑΥΤΟΥΣ" / "FOR THESE REASONS") of its
-     own copy, that the KAEK has the form of 12 digits (optionally /n/n for a
-     flat), and validators must agree exactly on every field. Code alone
+     (whole property or a share, in percent), the KAEK, the auction code and
+     the auction date the decision names, and one sentence copied from the
+     operative part. Code checks that the sentence and the KAEK stand in the
+     operative part (after the last "ΓΙΑ ΤΟΥΣ ΛΟΓΟΥΣ ΑΥΤΟΥΣ" / "FOR THESE
+     REASONS") of its own copy, that the KAEK has the form of 12 digits
+     (optionally /n/n for a flat), that the auction code and the date stand
+     on the page, reads the date itself (18/12/2026, «18 Δεκεμβρίου 2026»,
+     ...), and validators must agree exactly on every field. Code alone
      derives the effect: the decision moves money only if its KAEK equals the
-     terms' KAEK exactly, any auction code it names is this auction's, it
-     covers this auction's scope, and it is unconditional:
+     terms' KAEK exactly, it identifies THIS auction (it names this auction's
+     code, or, if it names no code, an auction date equal to the day deposits
+     close in Greek time), it covers this auction's scope, and it is
+     unconditional. A decision about another auction of the same property (an
+     earlier or later date, another code) or one that identifies no auction
+     moves nothing:
        grants a suspension  -> before the balance is paid, every deposit back
        grants an annulment  -> every deposit back, the winner's too, until the
                                winner's deposit is final
        rejects or dismisses an annulment objection -> a pending objection ends
        anything else (conditional, partial, a share only, another property,
-       another auction, a rejected suspension) -> nothing moves.
+       another auction, no auction identified, a rejected suspension) ->
+       nothing moves.
      Like a record state, a ruling counts once the same reading of the same
      address is seen twice, in readings stamped confirm_seconds apart.
   C. THE OBJECTION HOLD (hold_seconds > 0). When "Paid in full" is confirmed
      the winner's deposit is not credited at once: it is HELD. The objection
      period (hold_seconds) runs from the confirmed registration of the award
      summary on the record (or from the confirmed payment, hold_from
-     "payment"). If the record shows an objection pending, the hold runs
-     until a confirmed ruling ends it or until the long stop
+     "payment"). The period starts when the registration line is confirmed
+     (seen twice), not on the date the line prints: a printed date only says
+     that the summary is registered. If the record shows an objection
+     pending, the hold runs until a confirmed ruling ends it (a later record
+     still showing it pending does not re-open it) or until the long stop
      (longstop_seconds after the confirmed payment). At the end of the hold
      the deposit goes to the creditor as part of the price; at the long stop
      too (the award stands until a court annuls it). Precedence, highest
@@ -124,15 +136,17 @@ v2
        5. the record: v1.1's rules; while HELD, a confirmed "Cancelled"
           refunds everyone, "Suspended" and "No bidders" move nothing, an
           objection pending extends the hold, an objection dismissed ends it;
-       6. rulings that move nothing never block a later one; among rulings,
-          the first confirmed one that moves money decides.
+       6. rulings that move nothing never block a later one (at most
+          MAX_RULING_RUNS rulings wait for their second reading; one that
+          would move nothing gives way to a new one); among rulings, the
+          first confirmed one that moves money decides.
      The demo compresses months into minutes.
 """
 
 import hashlib
 import json
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from genlayer import *
 
 # ----------------------------------------------------------------- rules
@@ -185,20 +199,26 @@ EMPTY_VALUES = ("", "-", "--", "n/a", "none", "not applicable")
 QUALIFIERS = ("subject to", "provisional", "provisionally", "under appeal", "pending objection", "disputed", "partial", "partially")
 
 # ---- v2: Greek wording. Written here with accents for people; every key is
-# folded (see _fold) before use, so accents and final sigma never matter.
+# folded (see _fold) before use, so Greek accents (monotonic or polytonic,
+# precomposed or combining) and the final sigma do not matter.
 # Simplified for a demo: real platform wording should be checked before use.
 GREEK_FOLD = {"ά": "α", "έ": "ε", "ή": "η", "ί": "ι", "ό": "ο", "ύ": "υ", "ώ": "ω", "ϊ": "ι", "ϋ": "υ", "ΐ": "ι", "ΰ": "υ",
-              "ς": "σ", ";": ";", "·": "·"}
-GREEK_MARKS = ("́", "̈", "̈́", "΄", "΅", "͂", "̓", "̔", "ͅ")
+              "ς": "σ", "\u037e": ";", "\u0387": "\u00b7"}
+# polytonic letters (oxia, breathings, iota subscript; generated from Unicode's decompositions): each letter, then its base letter
+POLYTONIC = "ΆαΈεΉηΊιΌοΎυΏωΪιΫυἀαἁαἂαἃαἄαἅαἆαἇαἈαἉαἊαἋαἌαἍαἎαἏαἐεἑεἒεἓεἔεἕεἘεἙεἚεἛεἜεἝεἠηἡηἢηἣηἤηἥηἦηἧηἨηἩηἪηἫηἬηἭηἮηἯηἰιἱιἲιἳιἴιἵιἶιἷιἸιἹιἺιἻιἼιἽιἾιἿιὀοὁοὂοὃοὄοὅοὈοὉοὊοὋοὌοὍοὐυὑυὒυὓυὔυὕυὖυὗυὙυὛυὝυὟυὠωὡωὢωὣωὤωὥωὦωὧωὨωὩωὪωὫωὬωὭωὮωὯωὰαάαὲεέεὴηήηὶιίιὸοόοὺυύυὼωώωᾀαᾁαᾂαᾃαᾄαᾅαᾆαᾇαᾈαᾉαᾊαᾋαᾌαᾍαᾎαᾏαᾐηᾑηᾒηᾓηᾔηᾕηᾖηᾗηᾘηᾙηᾚηᾛηᾜηᾝηᾞηᾟηᾠωᾡωᾢωᾣωᾤωᾥωᾦωᾧωᾨωᾩωᾪωᾫωᾬωᾭωᾮωᾯωᾰαᾱαᾲαᾳαᾴαᾶαᾷαᾸαᾹαᾺαΆαᾼαῂηῃηῄηῆηῇηῈεΈεῊηΉηῌηῐιῑιῒιΐιῖιῗιῘιῙιῚιΊιῠυῡυῢυΰυῤρῥρῦυῧυῨυῩυῪυΎυῬρῲωῳωῴωῶωῷωῸοΌοῺωΏωῼω"
+GREEK_FOLD.update({POLYTONIC[i]: POLYTONIC[i + 1] for i in range(0, len(POLYTONIC), 2)})
+GREEK_SPACING_MARKS = "\u0384\u0385\u1fbd\u1fbf\u1fc0\u1fc1\u1fcd\u1fce\u1fcf\u1fdd\u1fde\u1fdf\u1fed\u1fee\u1fef\u1ffd\u1ffe"
 
 
 def _fold(s: str) -> str:
     """Greek text compared without accents and with one sigma: 'Ανεστάλη',
-    'ΑΝΕΣΤΑΛΗ' and 'ανεσταλη' fold alike (after lower case). Latin text is
-    unchanged."""
-    for m in GREEK_MARKS:
-        s = s.replace(m, "")
-    return "".join(GREEK_FOLD.get(c, c) for c in s)
+    'ΑΝΕΣΤΑΛΗ', 'ανεσταλη' and the polytonic 'ἀνεστάλη' fold alike (after
+    lower case). Every combining mark (U+0300 to U+036F) is dropped, whatever
+    the script, so a Latin letter typed as letter + combining accent loses its
+    accent; a precomposed Latin letter (é) is kept as it is. Look-alike
+    letters from another script (a Latin A inside a Greek word) are not
+    mapped: such a word matches no phrase and reads UNCLEAR."""
+    return "".join("" if "\u0300" <= c <= "\u036f" or c in GREEK_SPACING_MARKS else GREEK_FOLD.get(c, c) for c in s)
 
 
 def _folded(items):
@@ -254,9 +274,17 @@ HOLD_FROM = ("registration", "payment")
 RULING_OUTCOMES = ("GRANTS", "REJECTS", "PARTIAL", "INADMISSIBLE")
 RULING_TYPES = ("SUSPENSION", "ANNULMENT", "OTHER")
 RULING_SCOPES = ("WHOLE", "SHARE")
+RULING_FIELDS = ("outcome", "type", "conditional", "scope", "share", "kaek", "auction", "date")
 RULING_NO_READING = ("R1_PAGE_DARK", "R1_NOT_A_RULING", "R2_NO_OPERATIVE_PART", "R2_NOT_ANCHORED", "R2_FORMAT")
 OPERATIVE_HEADINGS = _folded(("ΓΙΑ ΤΟΥΣ ΛΟΓΟΥΣ ΑΥΤΟΥΣ", "for these reasons"))
 EFFECTS = ("SUSPENDS", "ANNULS", "CLEARS_OBJECTION", "NONE")
+# month names a ruling may print in a date (Greek genitive, folded; English)
+MONTHS = {**{m: i + 1 for i, m in enumerate(_folded(("Ιανουαρίου", "Φεβρουαρίου", "Μαρτίου", "Απριλίου", "Μαΐου", "Ιουνίου", "Ιουλίου",
+                                                    "Αυγούστου", "Σεπτεμβρίου", "Οκτωβρίου", "Νοεμβρίου", "Δεκεμβρίου")))},
+          **{m: i + 1 for i, m in enumerate(("january", "february", "march", "april", "may", "june", "july", "august", "september",
+                                             "october", "november", "december"))}}
+ORDINAL_ENDINGS = _folded(("ης", "η", "ην", "th", "st", "nd", "rd"))
+MAX_DATE_TEXT = 60
 MIN_QUOTE = 12
 MAX_RULING_RUNS = 8
 KAEK_DIGITS = 12
@@ -723,6 +751,60 @@ def _read(t: dict) -> dict:
 # ------------------------------------------------- v2: reading a ruling (pure)
 
 
+def _greek_day(ts: int) -> str:
+    """The calendar date (YYYY-MM-DD) in Greece of a unix time: UTC+2, or
+    UTC+3 from the last Sunday of March to the last Sunday of October, at
+    01:00 UTC (the EU rule)."""
+    utc = datetime.fromtimestamp(ts, timezone.utc)
+    marks = []
+    for month in (3, 10):
+        last = datetime(utc.year, month, 31, 1, 0, tzinfo=timezone.utc)
+        marks.append(int((last - timedelta(days=(last.weekday() + 1) % 7)).timestamp()))
+    offset = 3 if marks[0] <= ts < marks[1] else 2
+    return datetime.fromtimestamp(ts + offset * 3600, timezone.utc).strftime("%Y-%m-%d")
+
+
+def _auction_day(t: dict) -> str:
+    """This auction's date: the day deposits close (the auction's start), in Greek time."""
+    return _greek_day(t["deposits_close"])
+
+
+def _ymd(y: str, m: int, d: str) -> str:
+    """'YYYY-MM-DD' for a real calendar date, else ''."""
+    if len(y) != 4 or not 1 <= len(d) <= 2 or any(c not in DIGITS for c in y + d):
+        return ""
+    try:
+        return datetime(int(y), m, int(d)).strftime("%Y-%m-%d")
+    except ValueError:
+        return ""
+
+
+def _dates_in(text: str) -> list:
+    """Every date written in the text (already normalised): 18/12/2026,
+    18.12.2026, 18-12-2026, 2026-12-18, «18 Δεκεμβρίου 2026», «18ης
+    Δεκεμβρίου 2026» or "18 December 2026"."""
+    words = [w.strip(",;()«»\"'") for w in text.replace(",", " ").split()]
+    out = []
+    for i, w in enumerate(words):
+        for sep in ("/", ".", "-"):
+            parts = w.rstrip(".").split(sep)
+            if len(parts) == 3 and all(p != "" and all(c in DIGITS for c in p) for p in parts):
+                y, m, d = (parts[0], parts[1], parts[2]) if len(parts[0]) == 4 else (parts[2], parts[1], parts[0])
+                if 1 <= len(m) <= 2 and _ymd(y, int(m), d):
+                    out.append(_ymd(y, int(m), d))
+                break
+        if i + 2 < len(words) and words[i + 1] in MONTHS:
+            d = w
+            for end in ORDINAL_ENDINGS:
+                if d.endswith(end) and d[: -len(end)] != "":
+                    d = d[: -len(end)]
+                    break
+            y = words[i + 2].rstrip(".")
+            if _ymd(y, MONTHS[words[i + 1]], d):
+                out.append(_ymd(y, MONTHS[words[i + 1]], d))
+    return out
+
+
 def _kaek(v) -> str:
     """A land-registry code (KAEK) as stored: spaces removed, 12 digits,
     optionally /n/n for a flat (each n 1 to 4 digits). '' if it is not one.
@@ -753,17 +835,18 @@ The operative part is the text after the last heading "ΓΙΑ ΤΟΥΣ ΛΟΓΟ�
 
 Fill in:
 - "page_kind": "court_ruling" if the page is the text of a court decision; otherwise "other".
-- "operative_quote": the first sentence of the operative part that says what the court does with the application or objection (for example "ΔΕΧΕΤΑΙ την αίτηση."), copied exactly as printed.
-- "outcome": "grants" if the court accepts the application or objection; "rejects" if it rejects it as unfounded; "partial" only if the operative part itself says it accepts it in part (for example "εν μέρει") and rejects the rest; "inadmissible" if it rejects it as inadmissible, out of time or for lack of standing (for example "ως απαράδεκτη", "ως εκπρόθεσμη") without judging the merits.
-- "type": "suspension" if the application asks the court to suspend the enforcement or the auction; "annulment" if it is an objection (ανακοπή) asking the court to annul the auction, the award or the enforcement; "other" for anything else, including an application to revoke or lift an earlier suspension.
-- "conditional": "yes" if what the court grants takes effect only if something is done first (for example a guarantee is paid or posted); "no" otherwise, and "no" when the court grants nothing.
-- "scope": "share" if what the court decides covers only a share of the property (for example 50% or 1/2 undivided, εξ αδιαιρέτου); "whole" otherwise.
-- "share_percent": that share as a whole number of percent (1/2 is 50); 100 when scope is "whole".
+- "operative_quote": the first sentence of the operative part that says what the court does with the application or objection, copied exactly as printed.
+- "outcome": "grants" if the court accepts the application or objection in full; "rejects" if it rejects it on the merits; "partial" if the operative part accepts it only in part and rejects the rest; "inadmissible" if the court rejects or dismisses it for a procedural reason, without judging the merits.
+- "type": "suspension" if the application asks the court to suspend the enforcement or the auction; "annulment" if it is an objection asking the court to annul the auction, the award or the enforcement; "other" for anything else.
+- "conditional": "yes" if what the court grants takes effect only once a party has first done something the operative part requires; "no" otherwise, and "no" when the court grants nothing.
+- "scope": "share" if what the court decides covers only part of the ownership of the property; "whole" otherwise.
+- "share_percent": that part as a whole number of percent; 100 when scope is "whole".
 - "kaek": the land-registry code (ΚΑΕΚ) of the property the operative part decides about, copied exactly as the operative part prints it; "" if the operative part prints none.
 - "auction_id": the e-auction code the decision gives for the auction it concerns, copied exactly as printed; "" if it gives none.
+- "auction_date": the date on which the auction the decision concerns was held or is to be held, copied exactly as the decision prints it; "" if it gives none.
 
 Respond with JSON only:
-{{"page_kind": "court_ruling" | "other", "operative_quote": "...", "outcome": "grants" | "rejects" | "partial" | "inadmissible", "type": "suspension" | "annulment" | "other", "conditional": "yes" | "no", "scope": "whole" | "share", "share_percent": 100, "kaek": "...", "auction_id": "..."}}"""
+{{"page_kind": "court_ruling" | "other", "operative_quote": "...", "outcome": "grants" | "rejects" | "partial" | "inadmissible", "type": "suspension" | "annulment" | "other", "conditional": "yes" | "no", "scope": "whole" | "share", "share_percent": 100, "kaek": "...", "auction_id": "...", "auction_date": "..."}}"""
 
 
 def _interpret_ruling(ans: dict, page: str) -> dict:
@@ -803,8 +886,18 @@ def _interpret_ruling(ans: dict, page: str) -> dict:
             return {"kind": "NO_READING", "reason": "R2_FORMAT"}
         if not _token_on_page(page_n, a_raw):
             return {"kind": "NO_READING", "reason": "R2_NOT_ANCHORED"}
+    date = ""
+    d_raw = _norm(ans.get("auction_date"))
+    if auction == "" and d_raw != "":
+        # only a decision that prints no auction code is matched by its date
+        if len(d_raw) > MAX_DATE_TEXT or d_raw not in page_n:
+            return {"kind": "NO_READING", "reason": "R2_NOT_ANCHORED"}
+        found = _dates_in(d_raw)
+        if len(found) != 1:
+            return {"kind": "NO_READING", "reason": "R2_FORMAT"}
+        date = found[0]
     return {"kind": "READ", "outcome": outcome, "type": kind, "conditional": cond == "yes", "scope": scope, "share": share,
-            "kaek": kaek, "auction": auction}
+            "kaek": kaek, "auction": auction, "date": date}
 
 
 def _check_ruling(r) -> dict:
@@ -815,7 +908,7 @@ def _check_ruling(r) -> dict:
         if r.get("reason") not in RULING_NO_READING:
             raise ValueError("bad reason")
         return {"kind": "NO_READING", "reason": r["reason"]}
-    out = {k: r.get(k) for k in ("outcome", "type", "conditional", "scope", "share", "kaek", "auction")}
+    out = {k: r.get(k) for k in RULING_FIELDS}
     if out["outcome"] not in RULING_OUTCOMES or out["type"] not in RULING_TYPES or out["scope"] not in RULING_SCOPES:
         raise ValueError("bad ruling reading")
     if not isinstance(out["conditional"], bool) or _int_in(out["share"], 1, 100) is None or (out["scope"] == "WHOLE") != (out["share"] == 100):
@@ -824,6 +917,8 @@ def _check_ruling(r) -> dict:
         raise ValueError("bad kaek")
     if not isinstance(out["auction"], str) or (out["auction"] != "" and _code(out["auction"]) != out["auction"]):
         raise ValueError("bad auction code")
+    if not isinstance(out["date"], str) or (out["date"] != "" and (out["auction"] != "" or _dates_in(out["date"]) != [out["date"]])):
+        raise ValueError("bad auction date")
     return {"kind": "READ", **out}
 
 
@@ -832,7 +927,7 @@ def _same_ruling(a: dict, b: dict) -> bool:
         return False
     if a["kind"] == "NO_READING":
         return True  # nothing moves on any no-reading
-    return all(a[k] == b[k] for k in ("outcome", "type", "conditional", "scope", "share", "kaek", "auction"))
+    return all(a[k] == b[k] for k in ("outcome", "type", "conditional", "scope", "share", "kaek", "auction", "date"))
 
 
 def _ruling_effect(t: dict, r: dict) -> tuple:
@@ -846,6 +941,10 @@ def _ruling_effect(t: dict, r: dict) -> tuple:
         return "NONE", f"another property (KAEK {r['kaek']})"
     if r["auction"] != "" and r["auction"] != t["auction_id"].upper():
         return "NONE", f"another auction ({r['auction']})"
+    if r["auction"] == "" and r["date"] == "":
+        return "NONE", "the decision names neither this auction's code nor its date"
+    if r["auction"] == "" and r["date"] != _auction_day(t):
+        return "NONE", f"another auction of this property (the decision's auction date is {r['date']}, this auction's is {_auction_day(t)})"
     if r["type"] == "ANNULMENT" and r["outcome"] in ("REJECTS", "INADMISSIBLE"):
         return "CLEARS_OBJECTION", f"the objection is {'rejected' if r['outcome'] == 'REJECTS' else 'dismissed as inadmissible'}"
     if r["outcome"] != "GRANTS":
@@ -1001,6 +1100,10 @@ def _apply_deadlines(t: dict, s: dict, now: int, pays: list) -> None:
     elif s["state"] == "HELD" and now >= _hold_end(t, s) + GRACE_SECONDS:
         if s["objection"] == "PENDING" or s["hold_start"] == 0 or _hold_end(t, s) == _longstop(t, s):
             _release(t, s, now, pays, "long stop reached with no confirmed ruling against the award")
+        elif s["objection"] == "RULED":
+            _release(t, s, now, pays, "objection period over; a confirmed ruling rejected or dismissed the objection")
+        elif s["objection"] == "DISMISSED":
+            _release(t, s, now, pays, "objection period over; the record shows the objection dismissed")
         else:
             _release(t, s, now, pays, "objection period over with no objection pending")
 
@@ -1113,7 +1216,9 @@ def _hold(t: dict, s: dict, key: list, at: int, pays: list) -> None:
     if reg == "REGISTERED" and s["hold_start"] == 0:
         s["hold_start"] = at
         _log(s, at, "REGISTERED", "registration of the award summary confirmed: the objection period runs")
-    if obj == "PENDING" and s["objection"] != "PENDING":
+    if obj == "PENDING" and s["objection"] == "RULED":
+        _log(s, at, "IGNORED", "the record still shows an objection pending, but a confirmed ruling has ended it")
+    elif obj == "PENDING" and s["objection"] != "PENDING":
         s["objection"] = "PENDING"
         _log(s, at, "OBJECTION", "an objection is pending: the hold runs until a confirmed ruling or the long stop")
     elif obj == "DISMISSED" and s["objection"] == "PENDING":
@@ -1154,7 +1259,7 @@ def _confirm_ruling(t: dict, s: dict, effect: str, why: str, at: int, pays: list
 
 
 def _ruling_key(url: str, r: dict) -> list:
-    return [url, r["outcome"], r["type"], r["conditional"], r["scope"], r["share"], r["kaek"], r["auction"]]
+    return [url, r["outcome"], r["type"], r["conditional"], r["scope"], r["share"], r["kaek"], r["auction"], r["date"]]
 
 
 def _apply_ruling(t: dict, s: dict, url: str, r: dict, at: int, pays: list) -> None:
@@ -1171,18 +1276,24 @@ def _apply_ruling(t: dict, s: dict, url: str, r: dict, at: int, pays: list) -> N
         _log(s, at, "IGNORED", "a ruling stamped at or after the deadline")
         return
     key = _ruling_key(url, r)
+    effect, why = _ruling_effect(t, r)
     runs = s["rulings"]
     run = runs.get(url)
     if run is not None and run["key"] == key:
         if at - run["at"] >= t["confirm_seconds"]:
             del runs[url]
-            effect, why = _ruling_effect(t, r)
             _log(s, at, "RULING", f"confirmed: {effect} ({why})")
             _confirm_ruling(t, s, effect, why, at, pays)
-    elif run is not None or len(runs) < MAX_RULING_RUNS:
-        runs[url] = {"key": key, "at": at}
-    else:
-        _log(s, at, "IGNORED", f"already {MAX_RULING_RUNS} rulings waiting for a second reading")
+        return
+    if run is None and len(runs) >= MAX_RULING_RUNS:
+        # a waiting ruling that moves nothing gives way (the oldest first), so it never blocks a later one
+        idle = sorted((x["at"], u) for u, x in runs.items() if x["effect"] == "NONE")
+        if not idle:
+            _log(s, at, "IGNORED", f"already {MAX_RULING_RUNS} rulings that would move money waiting for a second reading")
+            return
+        del runs[idle[0][1]]
+        _log(s, at, "RULING", "a waiting ruling that moves nothing gave way to a new one")
+    runs[url] = {"key": key, "at": at, "effect": effect}
 
 
 def _apply_reading(t: dict, s: dict, r: dict, at: int, pays: list) -> None:
@@ -1215,7 +1326,7 @@ def _apply_reading(t: dict, s: dict, r: dict, at: int, pays: list) -> None:
 
 # ---------------------------------------------------------- the ruling probe
 # Generated by tools/probes/make_ruling_probe.py from contracts/auction_deposit_v2.py
-# (sha256 a7f0e0ad55a7dc30bbe166828ca77e5bc015f03521e18e7fe65ee6de2fe5371e). Everything above this line is v2's source, unchanged.
+# (sha256 117c8a0b4bb408cac8d7d77516c2eaee33fca29a4b2248718367285680350fba). Everything above this line is v2's source, unchanged.
 
 
 class RulingProbe(gl.Contract):
@@ -1233,13 +1344,13 @@ class RulingProbe(gl.Contract):
         self.count = u256(0)
 
     @gl.public.write
-    def probe(self, key: str, ruling_url: str, kaek: str, auction_id: str, share_percent: int) -> dict:
+    def probe(self, key: str, ruling_url: str, kaek: str, auction_id: str, share_percent: int, deposits_close: int = 0) -> dict:
         """Read one ruling exactly as read_ruling() does; store and return the
         agreed reading and the effect code derives for these terms."""
         p = _url_problem(ruling_url, json.loads(self.hosts_json))
         if p:
             raise gl.vm.UserError(p)
-        t = {"kaek": kaek, "auction_id": auction_id, "share_percent": share_percent}
+        t = {"kaek": kaek, "auction_id": auction_id, "share_percent": share_percent, "deposits_close": deposits_close}
         url = ruling_url
 
         def leader_fn() -> dict:

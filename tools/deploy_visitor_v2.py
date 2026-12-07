@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """Deploy the AuctionDeposit v2 contract used by the "Try it yourself" page's v2 stories on GenLayer Studio.
 
-    LIVE_KEY_DIR=/home/claude/ic-keys-auctiondeposit /home/claude/live-venv/bin/python tools/deploy_visitor_v2.py
+    LIVE_KEY_DIR=/home/claude/ic-keys-auctiondeposit /home/claude/live-venv/bin/python tools/deploy_visitor_v2.py [key file tag] > examples/try/<record>.json
+
+The first v2 visitor contract (0xDA9A…2835, 6 Dec 2026) used the tag ad-visitor-v2; the one deployed after the audit of
+7 Dec 2026 uses ad-visitor-v2c (record: examples/try/visitor-v2c-deploy.json).
 
 The v2 source as committed, deployed with the GitHub Pages host as its only record and ruling host and a
 60-second minimum confirmation (the v1.1 visitor contract is tools/deploy_visitor.py). Since late
@@ -22,7 +25,7 @@ CODE = ROOT / "contracts" / "auction_deposit_v2.py"
 
 
 def main():
-    S.make_accounts("ad-visitor-v2", ["deployer"], fund=10)
+    S.make_accounts(sys.argv[1] if len(sys.argv) > 1 else "ad-visitor-v2", ["deployer"], fund=10)
     tx, addr, res = S.deploy("deployer", CODE.read_text(), [json.dumps(HOSTS), 60, json.dumps(HOSTS)])
     rules = S.view(addr, "get_rules", [])
     print(json.dumps({"address": addr, "deploy_tx": tx, "status": res.get("status"), "execution": res.get("execution"),

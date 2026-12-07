@@ -38,13 +38,13 @@ class RulingProbe(gl.Contract):
         self.count = u256(0)
 
     @gl.public.write
-    def probe(self, key: str, ruling_url: str, kaek: str, auction_id: str, share_percent: int) -> dict:
+    def probe(self, key: str, ruling_url: str, kaek: str, auction_id: str, share_percent: int, deposits_close: int = 0) -> dict:
         """Read one ruling exactly as read_ruling() does; store and return the
         agreed reading and the effect code derives for these terms."""
         p = _url_problem(ruling_url, json.loads(self.hosts_json))
         if p:
             raise gl.vm.UserError(p)
-        t = {{"kaek": kaek, "auction_id": auction_id, "share_percent": share_percent}}
+        t = {{"kaek": kaek, "auction_id": auction_id, "share_percent": share_percent, "deposits_close": deposits_close}}
         url = ruling_url
 
         def leader_fn() -> dict:

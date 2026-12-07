@@ -13,7 +13,7 @@ const studioFees = async (w) => { const f = await w.estimateTransactionFees(); r
 // confirmation 60 s. Record pages: tools/make_try_pages.py.
 // Two visitor contracts: v1.1 (English record) and v2 (Greek record, court ruling, objection hold;
 // tools/deploy_visitor_v2.py, record and ruling host brilliantnodes.github.io; pages: tools/make_try2_pages.py).
-const CONTRACTS = { v11: "0x01bdF97620fFdAe7391df6f98ba8889604d852F0", v2: "0xDA9A315AAb9e4C39629f378624d42Ae68a6C2835" }; // v1 visitor contract: 0xf19d1C798A3D6DBd5D73F60F001A41C630cf15c0
+const CONTRACTS = { v11: "0x01bdF97620fFdAe7391df6f98ba8889604d852F0", v2: "0xE7195Fd35181Cd5AECb9950Ad31C2F882e2fb2BA" }; // earlier: v1 0xf19d1C798A3D6DBd5D73F60F001A41C630cf15c0; v2 before the audit of 7 Dec 2026 0xDA9A315AAb9e4C39629f378624d42Ae68a6C2835
 let ver = (typeof localStorage !== "undefined" && localStorage.getItem("ad.ver")) === "v2" ? "v2" : "v11";
 const contract = () => CONTRACTS[ver];
 const EXPLORER = "https://explorer-studio.genlayer.com";
@@ -26,7 +26,7 @@ const BALANCE_SECONDS = 15 * 60;
 const REFUND_AFTER = 40 * 60;
 const LEAD = 12 * 60; // at least this long to set up deposits before the auction starts (Studio can take minutes per transaction when busy)
 const PAGES_FROM = 1795239900; // first and last slot with a published record page
-const PAGES_TO = 1798695000;
+const PAGES_TO = 1801439100; // 31 Jan 2027, 23:45 UTC
 const G = 10n ** 18n;
 const STORIES = {
   paid: { letter: "P", title: "Won, balance paid", property: "Flat 2, 7 Marigold Lane, Velmora",
@@ -40,11 +40,11 @@ const CODES = { bidder1: "B-201", bidder2: "B-202" };
 // v2 stories (Greek record pages and one fictional court decision each; every name and code invented)
 const HOLD = 300, LONGSTOP = 1200; // the objection period and the long stop, compressed to minutes
 const STORIES2 = {
-  suspension: { letter: "S", kaek: "250731809101/0/1", property: "Διαμέρισμα Α1, οδός Μαργαρίτας 7, Βελμόρα", title: "The court suspends the auction; the platform lags",
+  suspension: { letter: "S", kaek: "009991809101/0/1", property: "Διαμέρισμα Α1, οδός Μαργαρίτας 7, Βελμόρα", title: "The court suspends the auction; the platform lags",
     text: "The record keeps saying «Προγραμματισμένος» (scheduled). The court's decision suspends the auction with no condition. Read the decision twice: everyone is refunded.", first: "ruling" },
-  conditional: { letter: "K", kaek: "250731809102/0/2", property: "Κατάστημα 1, οδός Γαϊδουράγκαθου 30, Βελμόρα", title: "A suspension only if a guarantee is posted",
+  conditional: { letter: "K", kaek: "009991809102/0/2", property: "Κατάστημα 1, οδός Γαϊδουράγκαθου 30, Βελμόρα", title: "A suspension only if a guarantee is posted",
     text: "The decision suspends only if the debtor posts a guarantee: read it twice and nothing moves. From 3 minutes after the start the record shows «Ανεστάλη» (suspended): read the record twice and everyone is refunded.", first: "ruling" },
-  annulled: { letter: "A", kaek: "250731809103/0/3", property: "Μονοκατοικία, οδός Οπωρώνα 4, Βελμόρα", title: "Paid, an objection is filed, the court annuls the sale",
+  annulled: { letter: "A", kaek: "009991809103/0/3", property: "Μονοκατοικία, οδός Οπωρώνα 4, Βελμόρα", title: "Paid, an objection is filed, the court annuls the sale",
     text: "From 3 minutes after the start the record shows B-201 the winner, the price paid and an objection pending: read it twice and B-201's deposit is held (B-202 refunded). Then read the court's decision twice: it annuls the auction and B-201 is refunded too.", first: "record" },
 };
 const storySet = () => (ver === "v2" ? STORIES2 : STORIES);
@@ -155,8 +155,11 @@ function drawVersions() {
 function nextSlot() { return (Math.floor((nowS() + LEAD) / SLOT) + 1) * SLOT; }
 const auctionId = (st, d) => { const x = new Date(d * 1000); return `${ver === "v2" ? "TRY2" : "TRY"}-${storySet()[st].letter}-${String(x.getUTCFullYear()).slice(2)}${pad(x.getUTCMonth() + 1)}${pad(x.getUTCDate())}${pad(x.getUTCHours())}${pad(x.getUTCMinutes())}`; };
 const recordUrl = (st, id) => `${SITE}/record/${ver === "v2" ? "try2" : "try"}/${st}/${id.toLowerCase()}.html`;
-const rulingUrl = (st) => `${SITE}/rulings/try2/${st}.html`;
-const PAGES2_FROM = 1796593500, PAGES2_TO = 1797456600; // v2 record pages
+// A court decision moves money only if it names the auction's code or its date (Greek time). The demo's decisions name the
+// date, so there is one decision per story and day (tools/make_try2_pages.py).
+const greekDay = (t) => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Athens", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(t * 1000));
+const rulingUrl = (st, d) => `${SITE}/rulings/try2/${st}-${greekDay(d)}.html`;
+const PAGES2_FROM = 1796624100, PAGES2_TO = 1801439100; // v2 record pages, to 31 Jan 2027, 23:45 UTC
 function drawSlot() {
   const d = nextSlot();
   const ok = ver === "v2" ? d >= PAGES2_FROM && d <= PAGES2_TO : d >= PAGES_FROM && d <= PAGES_TO;
@@ -164,7 +167,7 @@ function drawSlot() {
   if (!ok) { $("slot-note").innerHTML = 'No record page is published for the next slot. The finished live runs are on the <a href="../">main page</a>.'; $("btn-open").disabled = true; return; }
   const id = auctionId(story, d);
   $("slot-note").append(`Auction ${id} starts at ${hhmm(d)} UTC (your time ${local(d)}, in ${inWords(d - nowS())}); deposits close then. `, link(recordUrl(story, id), "See its record page"));
-  if (ver === "v2") $("slot-note").append(" · ", link(rulingUrl(story), "the court's decision (fictional)"));
+  if (ver === "v2") $("slot-note").append(" · ", link(rulingUrl(story, d), "the court's decision (fictional)"));
   $("slot-note").append(".");
   $("btn-open").disabled = false;
 }
@@ -215,7 +218,7 @@ function render() {
 
 function nextStep2() {
   const a = current.a, t = a.terms, d = t.deposits_close, now = nowS();
-  const st = storyOf(a), url = st ? rulingUrl(st) : "";
+  const st = storyOf(a), url = st ? rulingUrl(st, d) : "";
   const missing = Object.entries(CODES).filter(([, c]) => !(a.bidders || {})[c]).map(([r]) => r);
   if (a.state === "SETTLED" || a.state === "CANCELLED") return { text: `Done: ${a.settled_reason || a.state}. Each party withdraws what was credited to it (buttons under Accounts).`, can: [] };
   if (a.state === "OPEN" && now < d) return { text: missing.length ? `Lodge the deposits before ${hhmmss(d)} (in ${inWords(d - now)}).` : `Both deposits are in. The auction starts at ${hhmmss(d)} (in ${inWords(d - now)}).`, can: missing.map((r) => `deposit:${r}`) };
@@ -252,7 +255,7 @@ function nextStep() {
 const HELP = {
   read: ["Read the record", "Every validator opens the record page and copies three lines; code checks them; validators must agree exactly. One to three minutes."],
   settle: ["Apply deadlines", "Applies any deadline that has passed, without reading the page."],
-  ruling: ["Read the court's decision", "Every validator opens the (fictional) decision and fills a fixed form: grants or rejects, suspension or annulment, any condition, the whole property or a share, the land-registry code. Code checks the form; validators must agree exactly. One to three minutes."],
+  ruling: ["Read the court's decision", "Every validator opens the (fictional) decision and fills a fixed form: grants or rejects, suspension or annulment, any condition, the whole property or a share, the land-registry code and which auction (its code or its date). Code checks the form; validators must agree exactly. One to three minutes."],
 };
 function drawActions() {
   const box = $("a-actions"); box.replaceChildren();
@@ -269,7 +272,7 @@ function drawActions() {
   const autoKind = ns.can.includes("ruling") ? "ruling" : ns.can.includes("read") ? "read" : "";
   if (auto && !busy && autoKind && autoCount < AUTO_MAX && Date.now() - lastEnd > 20000) {
     const who = roles.bidder2 ? "bidder2" : roles.creditor ? "creditor" : null;
-    if (who) { autoCount += 1; setTimeout(() => (autoKind === "ruling" ? send(who, "read_ruling", [current.id, rulingUrl(storyOf(current.a))], 0n, `Read the court's decision (automatic reading ${autoCount} of at most ${AUTO_MAX})`) : send(who, "read_record", [current.id], 0n, `Read the record (automatic reading ${autoCount} of at most ${AUTO_MAX})`)), 0); }
+    if (who) { autoCount += 1; setTimeout(() => (autoKind === "ruling" ? send(who, "read_ruling", [current.id, rulingUrl(storyOf(current.a), current.a.terms.deposits_close)], 0n, `Read the court's decision (automatic reading ${autoCount} of at most ${AUTO_MAX})`) : send(who, "read_record", [current.id], 0n, `Read the record (automatic reading ${autoCount} of at most ${AUTO_MAX})`)), 0); }
   }
   if (done) auto = false;
   for (const c of ns.can) {
@@ -283,7 +286,7 @@ function drawActions() {
     } else {
       [label, help] = HELP[c];
       const who = roles.bidder2 ? "bidder2" : roles.creditor ? "creditor" : null;
-      fn = () => !who ? acctError("Set up the accounts first.") : c === "ruling" ? send(who, "read_ruling", [current.id, rulingUrl(storyOf(current.a))], 0n, "Read the court's decision") : send(who, c === "read" ? "read_record" : "settle", [current.id], 0n, c === "read" ? "Read the record" : "Apply deadlines");
+      fn = () => !who ? acctError("Set up the accounts first.") : c === "ruling" ? send(who, "read_ruling", [current.id, rulingUrl(storyOf(current.a), current.a.terms.deposits_close)], 0n, "Read the court's decision") : send(who, c === "read" ? "read_record" : "settle", [current.id], 0n, c === "read" ? "Read the record" : "Apply deadlines");
     }
     const b = el("button", c === "settle" ? "ghost" : null, label); b.type = "button"; b.addEventListener("click", fn);
     row.append(b, el("p", "small", help));
@@ -348,7 +351,7 @@ async function send(role, fn, args, value, what) {
       if (ans && ans.reverted) { drawSteps("REVEALING", true); $("life-note").textContent = `The contract refused this step: ${ans.reverted}`; }
       else if (ans && ans.ok === false) { drawSteps("REVEALING", true); $("life-note").textContent = `Refused and credited straight back: ${ans.error}`; }
       else if (ans && ans.reading) { const r = ans.reading; $("life-note").textContent = r.kind === "READ" ? `Validators agreed on: status ${r.status}${r.winner ? ", winner " + r.winner : ""}${r.balance ? ", balance " + r.balance : ""}.` : `No reading (${r.reason}); nothing moved. Read again.`; }
-      else if (ans && ans.ruling) { const r = ans.ruling; $("life-note").textContent = r.kind === "READ" ? `Validators agreed: the court ${r.outcome.toLowerCase()} ${r.type === "ANNULMENT" ? "an annulment objection" : r.type === "SUSPENSION" ? "a suspension application" : "an application"}${r.conditional ? ", on a condition" : ""}, ${r.scope === "WHOLE" ? "whole property" : r.share + "% share"}, KAEK ${r.kaek || "none"}. Effect once seen twice: ${ans.effect} (${ans.why}).` : `No reading (${r.reason}); nothing moved. Read again.`; }
+      else if (ans && ans.ruling) { const r = ans.ruling; $("life-note").textContent = r.kind === "READ" ? `Validators agreed: the court ${r.outcome.toLowerCase()} ${r.type === "ANNULMENT" ? "an annulment objection" : r.type === "SUSPENSION" ? "a suspension application" : "an application"}${r.conditional ? ", on a condition" : ""}, ${r.scope === "WHOLE" ? "whole property" : r.share + "% share"}, KAEK ${r.kaek || "none"}, auction ${r.auction || r.date || "not named"}. Effect once seen twice: ${ans.effect} (${ans.why}).` : `No reading (${r.reason}); nothing moved. Read again.`; }
       else if (ans && ans.amount) $("life-note").textContent = `Accepted: ${gen(ans.amount)} is on its way; it reaches the wallet when the transaction is finalized.`;
       else $("life-note").textContent = "Accepted by a majority of validators.";
       out = { hash, answer: ans };

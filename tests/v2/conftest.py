@@ -33,7 +33,7 @@ LONGSTOP = 10 * 3600     # from the confirmed payment
 AID = "EA-24117"
 PROP = "Διαμέρισμα Γ3, οδός Λαρκσπέρ 12, Βελμόρα"
 PROP_EN = "Unit 4B, 12 Larkspur Row, Velmora"
-KAEK = "250731804017/0/3"
+KAEK = "009991804017/0/3"
 
 
 def iso(t: int) -> str:
@@ -159,9 +159,9 @@ REJECT_OBJ_OP = [f"ΑΠΟΡΡΙΠΤΕΙ την ανακοπή κατά του π
 
 
 def ranswer(quote="ΔΕΧΕΤΑΙ την αίτηση.", outcome="grants", kind="suspension", cond="no", scope="whole", share=100, kaek=KAEK,
-            auction=AID, **over):
+            auction=AID, date="", **over):
     body = {"page_kind": "court_ruling", "operative_quote": quote, "outcome": outcome, "type": kind, "conditional": cond,
-            "scope": scope, "share_percent": share, "kaek": kaek, "auction_id": auction}
+            "scope": scope, "share_percent": share, "kaek": kaek, "auction_id": auction, "auction_date": date}
     body.update(over)
     return json.dumps(body, ensure_ascii=False)
 

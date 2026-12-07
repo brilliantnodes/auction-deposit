@@ -1,8 +1,9 @@
-"""v2: the published fictional ruling set (examples/rulings/rulings.json,
-docs/rulings/). For every ruling, a model answer equal to the expected
-structured reading passes code's checks on the page's own text and gives the
-published effect; the two rule baselines give the published results (so the
-comparison in the README can be re-run). Every ruling is FICTIONAL.
+"""v2: the published fictional ruling sets (examples/rulings/rulings.json and
+heldout.json, docs/rulings/ and docs/rulings/heldout/). For every ruling, a
+model answer equal to the expected structured reading passes code's checks on
+the page's own text and gives the published effect; the rule baselines give
+the published results (so the comparison in the README can be re-run). Every
+ruling is FICTIONAL.
 """
 import json
 from pathlib import Path
@@ -15,24 +16,30 @@ ROOT = Path(__file__).resolve().parents[2]
 SET = json.loads((ROOT / "examples" / "rulings" / "rulings.json").read_text())
 RULINGS = SET["rulings"]
 TERMS = SET["terms"]
+HSET = json.loads((ROOT / "examples" / "rulings" / "heldout.json").read_text())
+HELDOUT = HSET["rulings"]
+HTERMS = HSET["terms"]
 
 
 def ideal(r):
     """The answer a careful reader gives: the expected reading, with the first
-    sentence of the operative part that disposes of the application and the
-    KAEK exactly as the operative part prints it."""
+    sentence of the operative part that disposes of the application, the
+    KAEK exactly as the operative part prints it and the auction date as the
+    decision prints it."""
     op = r["text"][r["text"].rfind("ΓΙΑ ΤΟΥΣ ΛΟΓΟΥΣ ΑΥΤΟΥΣ"):].split("\n")
-    quote = next(x for x in op if x.startswith(("ΔΕΧΕΤΑΙ", "ΑΠΟΡΡΙΠΤΕΙ")))
+    quote = r.get("quote") or next(x for x in op if x.startswith(("ΔΕΧΕΤΑΙ", "ΑΠΟΡΡΙΠΤΕΙ")))
     e = r["expect"]
-    printed = "2507 3180 4017/0/3" if r["id"] == "r14" else e["kaek"]
+    printed = r.get("kaek_text") or ("0099 9180 4017/0/3" if r["id"] == "r14" else e["kaek"])
     return {"page_kind": "court_ruling", "operative_quote": quote, "outcome": e["outcome"].lower(), "type": e["type"].lower(),
             "conditional": "yes" if e["conditional"] else "no", "scope": e["scope"].lower(), "share_percent": e["share"],
-            "kaek": printed, "auction_id": e["auction"]}
+            "kaek": printed, "auction_id": e["auction"], "auction_date": r.get("date_text", "")}
 
 
 def test_the_set_is_big_enough_and_fictional():
-    assert len(RULINGS) >= 24 and TERMS == {"auction_id": AID, "kaek": KAEK, "share_percent": 100}
-    for r in RULINGS:
+    assert len(RULINGS) >= 24 and {k: TERMS[k] for k in ("auction_id", "kaek", "share_percent")} == {"auction_id": AID, "kaek": KAEK, "share_percent": 100}
+    assert len(HELDOUT) >= 20
+    for r in RULINGS + HELDOUT:
+        assert r["expect"]["kaek"] in ("",) or r["expect"]["kaek"].startswith("0099")  # an impossible-looking prefix (audit L8)
         assert "ΦΑΝΤΑΣΤΙΚΗ ΑΠΟΦΑΣΗ / FICTIONAL" in r["text"] and "Not legal advice" in r["text"]
         assert "1000" not in r["text"].replace("1000)", "")  # no article 1000 cited
         assert "Καστροχώρι" not in r["text"]
@@ -61,12 +68,39 @@ def test_ideal_reading_passes_code_and_gives_the_effect(mod, r):
 def test_kaek_from_the_reasons_only_is_refused(mod, r):
     # copying a code the operative part does not print is not anchored
     op = r["text"][r["text"].rfind("ΓΙΑ ΤΟΥΣ ΛΟΓΟΥΣ ΑΥΤΟΥΣ"):]
-    other = "250731809999/0/9"
+    other = "009991809999/0/9"
     assert other not in r["text"]
     a = {**ideal(r), "kaek": other}
     assert mod._interpret_ruling(a, r["text"]) == {"kind": "NO_READING", "reason": "R2_NOT_ANCHORED"}
     if KAEK not in op and KAEK in r["text"]:  # this flat named only in the reasons (r06, r20, r23)
         assert mod._interpret_ruling({**ideal(r), "kaek": KAEK}, r["text"])["reason"] == "R2_NOT_ANCHORED"
+
+
+@pytest.mark.parametrize("r", HELDOUT, ids=[r["id"] for r in HELDOUT])
+def test_heldout_ideal_reading_passes_code_and_gives_the_effect(mod, r):
+    got = mod._interpret_ruling(ideal(r), r["text"])
+    assert got == {"kind": "READ", **r["expect"]}
+    assert mod._check_ruling(got) == got
+    assert mod._ruling_effect(HTERMS, got)[0] == r["effect"]
+
+
+def test_heldout_set_is_held_out():
+    """Fresh wording: none of the phrases the AI prompt used as examples before
+    the audit, and the prompt carries no Greek cue words (only the operative
+    heading and the word ΚΑΕΚ)."""
+    import importlib.util
+    old_cues = ("εν μέρει", "εξ αδιαιρέτου", "ως απαράδεκτη", "ως εκπρόθεσμη", "εγγυοδοσία", "ανάκληση", "ΑΝΑΚΑΛΕΙ")
+    for r in HELDOUT:
+        assert not any(c in r["text"] for c in old_cues), r["id"]
+        assert "ΦΑΝΤΑΣΤΙΚΗ ΑΠΟΦΑΣΗ / FICTIONAL" in r["text"] and "Not legal advice" in r["text"]
+        page = (ROOT / "docs" / r["path"]).read_text()
+        assert "FICTIONAL" in page and 'name="robots" content="noindex"' in page
+    src = (ROOT / "contracts" / "auction_deposit_v2.py").read_text()
+    prompt = src[src.index("def _ruling_prompt"):src.index("def _interpret_ruling")]
+    greek = {w for w in prompt.replace('"', " ").split() if any("\u0370" <= c <= "\u03ff" for c in w)}
+    assert greek <= {"ΓΙΑ", "ΤΟΥΣ", "ΛΟΓΟΥΣ", "ΑΥΤΟΥΣ", "(ΚΑΕΚ)"}, greek
+    for cue in ("guarantee", "revoke", "lift", "1/2", "50%"):
+        assert cue not in prompt
 
 
 def test_baselines_give_the_published_numbers():
@@ -80,3 +114,7 @@ def test_baselines_give_the_published_numbers():
     assert out["word_list_right"] < out["verb_table_right"] < out["n"]
     wrong = {x["id"] for x in out["rows"] if x["word_list"] != x["expected"]}
     assert {"r02", "r03", "r04", "r06"} <= wrong  # the four cases the milestone names
+    # the fair versions (the contract's own code checks) and the tuned ones (seven phrases written after seeing the first set)
+    assert (out["word_list_fair_right"], out["verb_table_fair_right"], out["verb_table_tuned_right"]) == (15, 19, 26)
+    h = out["heldout"]
+    assert h["n"] == len(HELDOUT) and h["verb_table_tuned_right"] < h["n"]

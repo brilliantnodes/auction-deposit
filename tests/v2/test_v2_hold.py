@@ -154,7 +154,7 @@ def test_objection_rejected_before_the_period_ends_resumes_it(env):
     paid(env, DATE, PEND)
     a = rtwice(env, *OBJ_REJECTED, PAY + C + 600)["auction"]
     assert a["state"] == "HELD" and a["hold"]["objection"] == "RULED" and a["hold"]["ends"] == PAY + C + HOLD
-    assert settle(env, PAY + C + HOLD + GRACE)["settled_reason"].endswith("objection period over with no objection pending")
+    assert settle(env, PAY + C + HOLD + GRACE)["settled_reason"].endswith("objection period over; a confirmed ruling rejected or dismissed the objection")
 
 
 def test_objection_rejected_after_the_period_releases_at_once(env):
@@ -364,7 +364,7 @@ def test_key_carries_the_lines_only_when_paid(mod):
 
 
 @pytest.mark.parametrize("kw,msg", [
-    (dict(kaek="2507318040/0/3"), "kaek must be"), (dict(kaek="250731804017/0/3/1"), "kaek must be"),
+    (dict(kaek="0099918040/0/3"), "kaek must be"), (dict(kaek="009991804017/0/3/1"), "kaek must be"),
     (dict(share=0), "share_percent must be"), (dict(share=101), "share_percent must be"), (dict(kaek="", share=50), "needs a kaek"),
     (dict(hold=2 * C - 1), "hold_seconds must be"), (dict(hold=-1), "hold_seconds must be"), (dict(hold=10**9), "hold_seconds must be"),
     (dict(longstop=HOLD + 2 * C - 1), "longstop_seconds must be"), (dict(hold=0, longstop=LONGSTOP), "goes with hold_seconds"),
@@ -376,7 +376,7 @@ def test_terms_refused(env, kw, msg):
 
 
 def test_terms_accepted_edges(env):
-    a = open_(env, kaek="2507 3180 4017/0/3", share=50, hold=2 * C, longstop=4 * C, hold_from="payment")
+    a = open_(env, kaek="0099 9180 4017/0/3", share=50, hold=2 * C, longstop=4 * C, hold_from="payment")
     assert a["terms"]["kaek"] == KAEK and a["terms"]["share_percent"] == 50 and a["terms"]["hold_seconds"] == 2 * C
     b = open_(env, kaek="", share=100, hold=2 * C, longstop=4 * C)   # a hold with no KAEK: no rulings, the record alone
     assert b["terms"]["kaek"] == "" and b["hold"]["objection"] == ""

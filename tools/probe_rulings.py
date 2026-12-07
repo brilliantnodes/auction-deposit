@@ -3,7 +3,13 @@
 validators with the ruling probe (v2's own reading code), and score the agreed
 readings against the expected structured readings.
 
-    LIVE_KEY_DIR=/home/claude/ic-keys-auctiondeposit /home/claude/live-venv/bin/python tools/probe_rulings.py <tag> [--rounds 2] [--group 7]
+    LIVE_KEY_DIR=/home/claude/ic-keys-auctiondeposit /home/claude/live-venv/bin/python tools/probe_rulings.py <tag> [--rounds 2] [--group 7] [--set heldout]
+
+--set heldout reads the 25 held-out rulings (examples/rulings/heldout.json,
+written after the audit of 7 Dec 2026) instead of the first 26. From run g3
+on, the reading has one more field, the auction date (read only when the
+decision names no auction code), and the probe is given the escrow's
+deposits_close so that code can match that date.
 
 Pre-registered before the run (README, "The day-1 gate"): the gate passes if
 at least 90% of the readings Studio returns are exactly the expected reading
@@ -31,9 +37,8 @@ from studio import log, utc  # noqa: E402
 ROOT = Path(__file__).resolve().parents[1]
 PROBE = ROOT / "tools" / "probes" / "ruling_probe.py"
 SITE = "https://brilliantnodes.github.io/auction-deposit/"
-SET = json.loads((ROOT / "examples" / "rulings" / "rulings.json").read_text())
 LOCK = threading.Lock()
-FIELDS = ("outcome", "type", "conditional", "scope", "share", "kaek", "auction")
+FIELDS = ("outcome", "type", "conditional", "scope", "share", "kaek", "auction", "date")
 
 
 def dubai(ts=None):
@@ -54,11 +59,13 @@ def main():
     tag = args[0]
     rounds = int(args[args.index("--rounds") + 1]) if "--rounds" in args else 1
     group = int(args[args.index("--group") + 1]) if "--group" in args else 7
+    set_name = "heldout.json" if "--set" in args and args[args.index("--set") + 1] == "heldout" else "rulings.json"
+    SET = json.loads((ROOT / "examples" / "rulings" / set_name).read_text())
     rulings = SET["rulings"]
     rec_path = ROOT / "examples" / "probes" / f"ruling-probe-{tag}.json"
     rec = {"tag": tag, "net": "studio", "probe_sha256": hashlib.sha256(PROBE.read_bytes()).hexdigest(),
            "v2_sha256": hashlib.sha256((ROOT / "contracts" / "auction_deposit_v2.py").read_bytes()).hexdigest(),
-           "set_sha256": hashlib.sha256((ROOT / "examples" / "rulings" / "rulings.json").read_bytes()).hexdigest(),
+           "set": set_name, "set_sha256": hashlib.sha256((ROOT / "examples" / "rulings" / set_name).read_bytes()).hexdigest(),
            "terms": SET["terms"], "started_utc": utc(), "started_dubai": dubai(), "contracts": [], "rows": []}
 
     def flush():
@@ -85,7 +92,7 @@ def main():
                 key = f"{r['id']}-{rnd}"
                 t0 = time.time()
                 try:
-                    tx, res = S.send(role, addr, "probe", [key, SITE + r["path"], SET["terms"]["kaek"], SET["terms"]["auction_id"], SET["terms"]["share_percent"]])
+                    tx, res = S.send(role, addr, "probe", [key, SITE + r["path"], SET["terms"]["kaek"], SET["terms"]["auction_id"], SET["terms"]["share_percent"], SET["terms"]["deposits_close"]])
                 except Exception as e:
                     tx, res = None, {"status": "SEND_FAILED", "error": str(e)[:200]}
                 out = res.get("result") if isinstance(res.get("result"), dict) else {}

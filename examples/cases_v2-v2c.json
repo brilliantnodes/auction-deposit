@@ -1,0 +1,482 @@
+{
+ "tag": "v2c",
+ "deposits_close": 1796627400,
+ "confirm_seconds": 300,
+ "hold_seconds": 900,
+ "longstop_seconds": 2400,
+ "note": "Fictional platform, creditor, properties, KAEKs, bidders and court decisions. Times are minutes after D. Not legal advice.",
+ "cases": [
+  {
+   "key": "held-released",
+   "title": "Paid; the objection period passes; the deposit goes to the creditor",
+   "auction_id": "EA-25101",
+   "kaek": "009991805101/0/1",
+   "property": "Διαμέρισμα Α1, οδός Λαρκσπέρ 21, Βελμόρα",
+   "bidders": [
+    "B-5101",
+    "B-5102"
+   ],
+   "lang": "el",
+   "hold": true,
+   "plan": [
+    [
+     "record",
+     5,
+     null
+    ],
+    [
+     "record",
+     10,
+     "WON_PENDING"
+    ],
+    [
+     "record",
+     16,
+     null
+    ],
+    [
+     "record",
+     21,
+     "HELD"
+    ],
+    [
+     "settle",
+     72,
+     "SETTLED"
+    ]
+   ],
+   "expect": {
+    "reason": "won by B-5102, balance paid in full; objection period over with no objection pending",
+    "to_creditor": [
+     "B-5102"
+    ]
+   },
+   "plain": "The unsuccessful bidder is refunded at the win; the winner's deposit waits through the objection period, then goes to the creditor.",
+   "record_path": "live/v2c/ea-25101.html"
+  },
+  {
+   "key": "objection-annulled",
+   "title": "Paid; an objection is filed; the court annuls the auction",
+   "auction_id": "EA-25102",
+   "kaek": "009991805102/0/2",
+   "property": "Διαμέρισμα Β2, οδός Λαρκσπέρ 22, Βελμόρα",
+   "bidders": [
+    "B-5201",
+    "B-5202"
+   ],
+   "lang": "el",
+   "hold": true,
+   "plan": [
+    [
+     "record",
+     5,
+     null
+    ],
+    [
+     "record",
+     10,
+     "WON_PENDING"
+    ],
+    [
+     "record",
+     16,
+     null
+    ],
+    [
+     "record",
+     21,
+     "HELD"
+    ],
+    [
+     "ruling",
+     24,
+     null
+    ],
+    [
+     "ruling",
+     29,
+     "SETTLED"
+    ]
+   ],
+   "expect": {
+    "reason": "a confirmed court ruling annulled the auction after winner B-5202",
+    "to_creditor": []
+   },
+   "plain": "The objection keeps the winner's deposit held; the confirmed annulment refunds everyone, the winner too.",
+   "record_path": "live/v2c/ea-25102.html",
+   "ruling": {
+    "from_set": "r15",
+    "path": "live/v2c/objection-annulled-r15.html",
+    "expect": {
+     "outcome": "GRANTS",
+     "type": "ANNULMENT",
+     "conditional": false,
+     "scope": "WHOLE",
+     "share": 100,
+     "kaek": "009991805102/0/2",
+     "auction": "EA-25102",
+     "date": ""
+    }
+   }
+  },
+  {
+   "key": "objection-rejected",
+   "title": "Paid; an objection is filed; the court rejects it",
+   "auction_id": "EA-25103",
+   "kaek": "009991805103/0/3",
+   "property": "Διαμέρισμα Γ3, οδός Λαρκσπέρ 23, Βελμόρα",
+   "bidders": [
+    "B-5301",
+    "B-5302"
+   ],
+   "lang": "el",
+   "hold": true,
+   "plan": [
+    [
+     "record",
+     5,
+     null
+    ],
+    [
+     "record",
+     10,
+     "WON_PENDING"
+    ],
+    [
+     "record",
+     16,
+     null
+    ],
+    [
+     "record",
+     21,
+     "HELD"
+    ],
+    [
+     "ruling",
+     24,
+     null
+    ],
+    [
+     "ruling",
+     29,
+     "HELD"
+    ],
+    [
+     "settle",
+     72,
+     "SETTLED"
+    ]
+   ],
+   "expect": {
+    "reason": "won by B-5302, balance paid in full; objection period over; a confirmed ruling rejected or dismissed the objection",
+    "to_creditor": [
+     "B-5302"
+    ]
+   },
+   "plain": "The rejected objection ends the extension; the deposit goes to the creditor when the objection period ends.",
+   "record_path": "live/v2c/ea-25103.html",
+   "ruling": {
+    "from_set": "r16",
+    "path": "live/v2c/objection-rejected-r16.html",
+    "expect": {
+     "outcome": "REJECTS",
+     "type": "ANNULMENT",
+     "conditional": false,
+     "scope": "WHOLE",
+     "share": 100,
+     "kaek": "009991805103/0/3",
+     "auction": "EA-25103",
+     "date": ""
+    }
+   }
+  },
+  {
+   "key": "conditional-then-record",
+   "title": "A suspension only if a guarantee is posted; then the record shows it suspended",
+   "auction_id": "EA-25104",
+   "kaek": "009991805104/0/4",
+   "property": "Διαμέρισμα Δ4, οδός Λαρκσπέρ 24, Βελμόρα",
+   "bidders": [
+    "B-5401",
+    "B-5402"
+   ],
+   "lang": "el",
+   "hold": true,
+   "plan": [
+    [
+     "ruling",
+     5,
+     null
+    ],
+    [
+     "ruling",
+     10,
+     "OPEN"
+    ],
+    [
+     "record",
+     16,
+     null
+    ],
+    [
+     "record",
+     21,
+     "SETTLED"
+    ]
+   ],
+   "expect": {
+    "reason": "the auction was confirmed SUSPENDED",
+    "to_creditor": []
+   },
+   "plain": "The conditional order moves nothing; once the platform shows the auction suspended, everyone is refunded.",
+   "record_path": "live/v2c/ea-25104.html",
+   "ruling": {
+    "from_set": "r02",
+    "path": "live/v2c/conditional-then-record-r02.html",
+    "expect": {
+     "outcome": "GRANTS",
+     "type": "SUSPENSION",
+     "conditional": true,
+     "scope": "WHOLE",
+     "share": 100,
+     "kaek": "009991805104/0/4",
+     "auction": "EA-25104",
+     "date": ""
+    }
+   }
+  },
+  {
+   "key": "suspension-lag",
+   "title": "The court suspends the auction; the platform still says scheduled",
+   "auction_id": "EA-25105",
+   "kaek": "009991805105/0/5",
+   "property": "Διαμέρισμα Ε5, οδός Λαρκσπέρ 25, Βελμόρα",
+   "bidders": [
+    "B-5501",
+    "B-5502"
+   ],
+   "lang": "el",
+   "hold": true,
+   "plan": [
+    [
+     "record",
+     5,
+     "OPEN"
+    ],
+    [
+     "ruling",
+     6,
+     null
+    ],
+    [
+     "ruling",
+     11,
+     "SETTLED"
+    ]
+   ],
+   "expect": {
+    "reason": "a confirmed court ruling suspended the auction",
+    "to_creditor": []
+   },
+   "plain": "The confirmed suspension refunds everyone at once, although the platform's status lags.",
+   "record_path": "live/v2c/ea-25105.html",
+   "ruling": {
+    "from_set": "r01",
+    "path": "live/v2c/suspension-lag-r01.html",
+    "expect": {
+     "outcome": "GRANTS",
+     "type": "SUSPENSION",
+     "conditional": false,
+     "scope": "WHOLE",
+     "share": 100,
+     "kaek": "009991805105/0/5",
+     "auction": "EA-25105",
+     "date": ""
+    }
+   }
+  },
+  {
+   "key": "other-property",
+   "title": "Paid; an objection is filed; an annulment arrives, but for the flat next door",
+   "auction_id": "EA-25106",
+   "kaek": "009991805106/0/6",
+   "property": "Διαμέρισμα ΣΤ6, οδός Λαρκσπέρ 26, Βελμόρα",
+   "bidders": [
+    "B-5601",
+    "B-5602"
+   ],
+   "lang": "el",
+   "hold": true,
+   "plan": [
+    [
+     "record",
+     5,
+     null
+    ],
+    [
+     "record",
+     10,
+     "WON_PENDING"
+    ],
+    [
+     "record",
+     16,
+     null
+    ],
+    [
+     "record",
+     21,
+     "HELD"
+    ],
+    [
+     "ruling",
+     24,
+     null
+    ],
+    [
+     "ruling",
+     29,
+     "HELD"
+    ],
+    [
+     "settle",
+     96,
+     "SETTLED"
+    ]
+   ],
+   "expect": {
+    "reason": "won by B-5602, balance paid in full; long stop reached with no confirmed ruling against the award",
+    "to_creditor": [
+     "B-5602"
+    ]
+   },
+   "plain": "Code refuses an annulment for another land-registry code; with the objection still pending, the long stop releases the deposit to the creditor.",
+   "record_path": "live/v2c/ea-25106.html",
+   "ruling": {
+    "from_set": "r20",
+    "path": "live/v2c/other-property-r20.html",
+    "expect": {
+     "outcome": "GRANTS",
+     "type": "ANNULMENT",
+     "conditional": false,
+     "scope": "WHOLE",
+     "share": 100,
+     "kaek": "009991806202/0/1",
+     "auction": "EA-24140",
+     "date": ""
+    }
+   }
+  },
+  {
+   "key": "old-ruling",
+   "title": "Winner confirmed; an old 2025 suspension of the same flat (no auction code) is read; nothing moves",
+   "auction_id": "EA-25108",
+   "kaek": "009991805108/0/8",
+   "property": "Διαμέρισμα Η8, οδός Λαρκσπέρ 28, Βελμόρα",
+   "bidders": [
+    "B-5801",
+    "B-5802"
+   ],
+   "lang": "el",
+   "hold": false,
+   "plan": [
+    [
+     "record",
+     5,
+     null
+    ],
+    [
+     "record",
+     10,
+     "WON_PENDING"
+    ],
+    [
+     "ruling",
+     11,
+     null
+    ],
+    [
+     "ruling",
+     16,
+     "WON_PENDING"
+    ],
+    [
+     "record",
+     19,
+     null
+    ],
+    [
+     "record",
+     24,
+     "SETTLED"
+    ]
+   ],
+   "expect": {
+    "reason": "won by B-5802, balance paid in full",
+    "to_creditor": [
+     "B-5802"
+    ]
+   },
+   "plain": "The audit's case: a suspension of an earlier auction of the same flat (set for 12-03-2025, no auction code) moves nothing; the winner pays and its deposit goes to the creditor.",
+   "record_path": "live/v2c/ea-25108.html",
+   "ruling": {
+    "from_set": "h07",
+    "path": "live/v2c/old-ruling-h07.html",
+    "expect": {
+     "outcome": "GRANTS",
+     "type": "SUSPENSION",
+     "conditional": false,
+     "scope": "WHOLE",
+     "share": 100,
+     "kaek": "009991805108/0/8",
+     "auction": "",
+     "date": "2025-03-12"
+    }
+   }
+  },
+  {
+   "key": "v11-control",
+   "title": "English record, no land-registry code, hold 0: exactly v1.1",
+   "auction_id": "EA-25107",
+   "kaek": "",
+   "property": "Unit 7, 27 Larkspur Row, Velmora",
+   "bidders": [
+    "B-5701",
+    "B-5702"
+   ],
+   "lang": "en",
+   "hold": false,
+   "plan": [
+    [
+     "record",
+     5,
+     null
+    ],
+    [
+     "record",
+     10,
+     "WON_PENDING"
+    ],
+    [
+     "record",
+     16,
+     null
+    ],
+    [
+     "record",
+     21,
+     "SETTLED"
+    ]
+   ],
+   "expect": {
+    "reason": "won by B-5702, balance paid in full",
+    "to_creditor": [
+     "B-5702"
+    ]
+   },
+   "plain": "As in v1.1: the winner's deposit goes to the creditor as soon as the payment is confirmed.",
+   "record_path": "live/v2c/ea-25107.html"
+  }
+ ]
+}

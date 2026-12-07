@@ -13,7 +13,7 @@ from tests.v2.conftest import (  # noqa: F401  (env and mod are fixtures)
     SUSP_OP, SUSPENSION, T0, claim, env, grec, iso, mod, open_, ranswer, read, ready, reconciled, rpage, rread, rtwice, twice,
 )
 
-TERMS = {"auction_id": AID, "kaek": KAEK, "share_percent": 100}
+TERMS = {"auction_id": AID, "kaek": KAEK, "share_percent": 100, "deposits_close": CLOSE}
 
 
 def interp(mod, page, ans):
@@ -24,9 +24,9 @@ def interp(mod, page, ans):
 
 
 @pytest.mark.parametrize("v,want", [
-    (KAEK, KAEK), ("250731804017", "250731804017"), ("2507 3180 4017/0/3", KAEK), (" 250731804017 / 0 / 3 ", KAEK),
-    ("25073180401/0/3", ""), ("2507318040170/0/3", ""), ("25073180401A/0/3", ""), ("250731804017/0", ""),
-    ("250731804017/0/3/1", ""), ("250731804017/0/", ""), ("250731804017/00000/1", ""), ("ΚΑΕΚ 250731804017", ""), ("", ""), (None, ""),
+    (KAEK, KAEK), ("009991804017", "009991804017"), ("0099 9180 4017/0/3", KAEK), (" 009991804017 / 0 / 3 ", KAEK),
+    ("00999180401/0/3", ""), ("0099918040170/0/3", ""), ("00999180401A/0/3", ""), ("009991804017/0", ""),
+    ("009991804017/0/3/1", ""), ("009991804017/0/", ""), ("009991804017/00000/1", ""), ("ΚΑΕΚ 009991804017", ""), ("", ""), (None, ""),
 ])
 def test_kaek_form(mod, v, want):
     assert mod._kaek(v) == want
@@ -38,7 +38,7 @@ def test_kaek_form(mod, v, want):
 def test_plain_suspension_reads(mod):
     r = interp(mod, *SUSPENSION)
     assert r == {"kind": "READ", "outcome": "GRANTS", "type": "SUSPENSION", "conditional": False, "scope": "WHOLE", "share": 100,
-                 "kaek": KAEK, "auction": AID}
+                 "kaek": KAEK, "auction": AID, "date": ""}
     assert mod._ruling_effect(TERMS, r) == ("SUSPENDS", "the court suspends the auction")
 
 
@@ -51,7 +51,7 @@ def test_plain_suspension_reads(mod):
     (dict(scope="half"), "R2_FORMAT"), (dict(share_percent=0), "R2_FORMAT"), (dict(share_percent=101), "R2_FORMAT"),
     (dict(share_percent="50"), "R2_FORMAT"), (dict(share_percent=True), "R2_FORMAT"),
     (dict(scope="share", share_percent=100), "R2_FORMAT"), (dict(scope="whole", share_percent=50), "R2_FORMAT"),
-    (dict(kaek="250731804017/0/9"), "R2_NOT_ANCHORED"),                        # a code the page does not print
+    (dict(kaek="009991804017/0/9"), "R2_NOT_ANCHORED"),                        # a code the page does not print
     (dict(kaek="με κωδικό"), "R2_FORMAT"),                                     # printed, but not a KAEK
     (dict(auction_id="EA 24117"), "R2_FORMAT"), (dict(auction_id="EA-24118"), "R2_NOT_ANCHORED"),
 ])
@@ -79,7 +79,7 @@ def test_last_operative_heading_counts(mod):
 
 def test_kaek_must_be_in_the_operative_part(mod):
     # this flat named in the reasons, another flat in the order: copying this flat's code is refused
-    other = "250731804017/0/4"
+    other = "009991804017/0/4"
     op = ["ΔΕΧΕΤΑΙ την αίτηση.", f"ΑΝΑΣΤΕΛΛΕΙ τον πλειστηριασμό του ακινήτου με ΚΑΕΚ {other} με κωδικό EA-24118."]
     pg = rpage(op, recitals=f"Η καθ' ης επισπεύδει και τον πλειστηριασμό του ακινήτου με ΚΑΕΚ {KAEK} με κωδικό {AID}.")
     assert interp(mod, pg, ranswer(kaek=KAEK, auction=AID))["reason"] == "R2_NOT_ANCHORED"
@@ -91,7 +91,7 @@ def test_kaek_is_a_whole_token(mod):
     # the flat's code is not read inside a longer code (another flat of the same building)
     op = ["ΔΕΧΕΤΑΙ την αίτηση.", f"ΑΝΑΣΤΕΛΛΕΙ τον πλειστηριασμό του ακινήτου με ΚΑΕΚ {KAEK}1 με κωδικό {AID}."]
     assert interp(mod, rpage(op), ranswer())["reason"] == "R2_NOT_ANCHORED"
-    op2 = ["ΔΕΧΕΤΑΙ την αίτηση.", f"ΑΝΑΣΤΕΛΛΕΙ τον πλειστηριασμό του ακινήτου με ΚΑΕΚ 250731804017/0/3/2 με κωδικό {AID}."]
+    op2 = ["ΔΕΧΕΤΑΙ την αίτηση.", f"ΑΝΑΣΤΕΛΛΕΙ τον πλειστηριασμό του ακινήτου με ΚΑΕΚ 009991804017/0/3/2 με κωδικό {AID}."]
     assert interp(mod, rpage(op2), ranswer())["reason"] == "R2_NOT_ANCHORED"
 
 
@@ -111,20 +111,24 @@ def test_the_prompt_does_not_tell_the_model_the_expected_property(mod):
 
 
 def R(**kw):
-    base = {"kind": "READ", "outcome": "GRANTS", "type": "SUSPENSION", "conditional": False, "scope": "WHOLE", "share": 100, "kaek": KAEK, "auction": AID}
+    base = {"kind": "READ", "outcome": "GRANTS", "type": "SUSPENSION", "conditional": False, "scope": "WHOLE", "share": 100, "kaek": KAEK, "auction": AID,
+            "date": ""}
     return {**base, **kw}
 
 
 @pytest.mark.parametrize("r,effect", [
-    (R(), "SUSPENDS"), (R(type="ANNULMENT"), "ANNULS"), (R(auction=""), "SUSPENDS"),
+    (R(), "SUSPENDS"), (R(type="ANNULMENT"), "ANNULS"), (R(auction=""), "NONE"), (R(auction="", date="2026-11-23"), "SUSPENDS"),
+    (R(auction="", date="2025-03-12"), "NONE"), (R(auction="", date="2026-11-24"), "NONE"),
+    (R(auction="", date="2026-11-23", type="ANNULMENT", outcome="REJECTS"), "CLEARS_OBJECTION"),
+    (R(auction="", type="ANNULMENT", outcome="REJECTS"), "NONE"), (R(auction="", date="2026-10-01", type="ANNULMENT"), "NONE"),
     (R(conditional=True), "NONE"), (R(type="ANNULMENT", conditional=True), "NONE"),
     (R(scope="SHARE", share=50), "NONE"), (R(type="ANNULMENT", scope="SHARE", share=50), "NONE"),
     (R(outcome="REJECTS"), "NONE"), (R(outcome="INADMISSIBLE"), "NONE"), (R(outcome="PARTIAL"), "NONE"),
     (R(outcome="PARTIAL", type="ANNULMENT"), "NONE"),
     (R(outcome="REJECTS", type="ANNULMENT"), "CLEARS_OBJECTION"), (R(outcome="INADMISSIBLE", type="ANNULMENT"), "CLEARS_OBJECTION"),
     (R(type="OTHER"), "NONE"), (R(outcome="REJECTS", type="OTHER"), "NONE"),
-    (R(kaek="250731804017/0/4"), "NONE"), (R(kaek="250731804011/0/3"), "NONE"), (R(kaek="250731804017"), "NONE"), (R(kaek=""), "NONE"),
-    (R(auction="EA-23988"), "NONE"), (R(type="ANNULMENT", outcome="REJECTS", kaek="250731804017/0/4"), "NONE"),
+    (R(kaek="009991804017/0/4"), "NONE"), (R(kaek="009991804011/0/3"), "NONE"), (R(kaek="009991804017"), "NONE"), (R(kaek=""), "NONE"),
+    (R(auction="EA-23988"), "NONE"), (R(type="ANNULMENT", outcome="REJECTS", kaek="009991804017/0/4"), "NONE"),
     ({"kind": "NO_READING", "reason": "R2_FORMAT"}, "NONE"),
 ])
 def test_effect(mod, r, effect):
@@ -146,6 +150,7 @@ def test_check_ruling(mod):
     assert mod._check_ruling(good) == good
     for bad in (R(outcome="MAYBE"), R(type="APPEAL"), R(scope="HALF"), R(conditional="no"), R(share=0), R(scope="SHARE", share=100),
                 R(scope="WHOLE", share=50), R(kaek="12345"), R(kaek=5), R(auction="ea 1"), R(auction=None), {"kind": "MAYBE"},
+                R(date="2026-11-23"), R(auction="", date="23/11/2026"), R(auction="", date="2026-02-30"), R(auction="", date=None),
                 {"kind": "NO_READING", "reason": "N2_FORMAT"}, "text"):
         with pytest.raises(Exception):
             mod._check_ruling(bad)
@@ -153,9 +158,9 @@ def test_check_ruling(mod):
 
 
 @pytest.mark.parametrize("field,value", [("outcome", "REJECTS"), ("type", "ANNULMENT"), ("conditional", True), ("scope", "SHARE"),
-                                         ("share", 50), ("kaek", "250731804017/0/4"), ("auction", "EA-23988")])
+                                         ("share", 50), ("kaek", "009991804017/0/4"), ("auction", "EA-23988"), ("date", "2026-11-24")])
 def test_same_ruling_compares_every_field(mod, field, value):
-    a = R()
+    a = R(auction="", date="2026-11-23") if field == "date" else R()
     b = {**a, field: value}
     if field == "scope":
         b["share"] = 50
@@ -226,8 +231,8 @@ def test_suspension_ruling_refunds_everyone_before_the_record_shows_it(env):
     (SUSPENSION[0], ranswer(outcome="partial")),
     (rpage([f"ΑΠΟΡΡΙΠΤΕΙ την αίτηση αναστολής του πλειστηριασμού του ακινήτου με ΚΑΕΚ {KAEK} με κωδικό {AID}."]),
      ranswer(f"ΑΠΟΡΡΙΠΤΕΙ την αίτηση αναστολής του πλειστηριασμού του ακινήτου με ΚΑΕΚ {KAEK} με κωδικό {AID}.", outcome="rejects")),
-    (rpage(["ΔΕΧΕΤΑΙ την αίτηση.", f"ΑΝΑΣΤΕΛΛΕΙ τον πλειστηριασμό του ακινήτου με ΚΑΕΚ 250731804017/0/4 με κωδικό EA-24118."]),
-     ranswer(kaek="250731804017/0/4", auction="EA-24118")),
+    (rpage(["ΔΕΧΕΤΑΙ την αίτηση.", f"ΑΝΑΣΤΕΛΛΕΙ τον πλειστηριασμό του ακινήτου με ΚΑΕΚ 009991804017/0/4 με κωδικό EA-24118."]),
+     ranswer(kaek="009991804017/0/4", auction="EA-24118")),
     (rpage(["ΔΕΧΕΤΑΙ την αίτηση.", f"ΑΝΑΣΤΕΛΛΕΙ τον πλειστηριασμό του ακινήτου με ΚΑΕΚ {KAEK} με κωδικό EA-23988."]), ranswer(auction="EA-23988")),
 ], ids=["conditional", "half share", "partial", "rejected", "other flat", "other auction"])
 def test_rulings_that_move_nothing(env, ruling):
@@ -391,7 +396,7 @@ def test_a_ruling_reading_moves_the_reading_clock(env):
 # ------------------------------------------------- added after the v2 mutation check
 
 
-@pytest.mark.parametrize("v", ["250731804017/a/3", "250731804017/0/x", "250731804017/0/ 3x"])
+@pytest.mark.parametrize("v", ["009991804017/a/3", "009991804017/0/x", "009991804017/0/ 3x"])
 def test_kaek_suffix_digits_only(mod, v):
     assert mod._kaek(v) == ""
 

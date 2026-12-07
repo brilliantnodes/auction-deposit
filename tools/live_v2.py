@@ -129,7 +129,7 @@ def setup_case(i, case):
     url = SITE + case["record_path"]
     if i == 0:
         step("refused open", cr, addr, "open_auction", [t["auction_id"], t["property_ref"], url, t["deposit"], C, D, t["balance_seconds"],
-             t["refund_by"], "2507318051/0/1", 100, v2[2], v2[3], "registration"], why="refused: a malformed land-registry code")
+             t["refund_by"], "0099918051/0/1", 100, v2[2], v2[3], "registration"], why="refused: a malformed land-registry code")
     e = step(k, cr, addr, "open_auction", [t["auction_id"], t["property_ref"], url, t["deposit"], C, D, t["balance_seconds"], t["refund_by"], *v2],
              why="auction opened")
     if e["execution"] != "SUCCESS":

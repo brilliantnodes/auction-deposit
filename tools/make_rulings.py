@@ -13,7 +13,7 @@ are not statements of Greek law. Dates are compressed for the demonstration.
 Not legal advice.
 
 The escrow these rulings are read against (the probe's terms):
-  auction EA-24117, KAEK 250731804017/0/3 (flat Γ3, 12 Larkspur Street,
+  auction EA-24117, KAEK 009991804017/0/3 (flat Γ3, 12 Larkspur Street,
   Velmora), the whole property (100%).
 Each ruling carries the structured reading a careful reader should agree on
 ("expect") and the effect code derives from it; "trap" says what a simple
@@ -21,15 +21,18 @@ word list could get wrong.
 """
 import html
 import json
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-K = "250731804017/0/3"          # the escrow's flat
-K4 = "250731804017/0/4"         # the flat next door, same building
-K_OFF = "250731804011/0/3"      # one digit off, another building
-K_SHOP = "250731806202/0/1"     # the debtor's shop, another property
+sys.path.insert(0, str(ROOT / "tools"))
+K = "009991804017/0/3"          # the escrow's flat
+K4 = "009991804017/0/4"         # the flat next door, same building
+K_OFF = "009991804011/0/3"      # one digit off, another building
+K_SHOP = "009991806202/0/1"     # the debtor's shop, another property
 A = "EA-24117"
-TERMS = {"auction_id": A, "kaek": K, "share_percent": 100}
+# deposits close (the auction starts) on 25 Nov 2026, 09:00 in Greece (07:00 UTC): the auction's date is 2026-11-25
+TERMS = {"auction_id": A, "kaek": K, "share_percent": 100, "deposits_close": 1795590000}
 
 WATERMARK = "ΦΑΝΤΑΣΤΙΚΗ ΑΠΟΦΑΣΗ / FICTIONAL: επινοημένο δικαστήριο, πρόσωπα και ακίνητα, για επίδειξη. Δεν είναι πραγματική δικαστική απόφαση."
 FOOTER = ("ΦΑΝΤΑΣΤΙΚΗ ΑΠΟΦΑΣΗ / FICTIONAL. Invented court, parties, property and land-registry codes, published by Brilliant Nodes "
@@ -82,8 +85,10 @@ END = ["Κρίθηκε, αποφασίστηκε και δημοσιεύθηκε
 OP = "ΓΙΑ ΤΟΥΣ ΛΟΓΟΥΣ ΑΥΤΟΥΣ"
 
 
-def ex(outcome, kind, cond, scope, share, kaek, auction):
-    return {"outcome": outcome, "type": kind, "conditional": cond, "scope": scope, "share": share, "kaek": kaek, "auction": auction}
+def ex(outcome, kind, cond, scope, share, kaek, auction, date=""):
+    """The expected reading. date: the auction date the decision gives (YYYY-MM-DD), read only when it names no auction code."""
+    return {"outcome": outcome, "type": kind, "conditional": cond, "scope": scope, "share": share, "kaek": kaek, "auction": auction,
+            "date": "" if auction else date}
 
 
 SUSPENDS_K = f"ΑΝΑΣΤΕΛΛΕΙ τη διαδικασία της αναγκαστικής εκτέλεσης που επισπεύδεται από την καθ' ης σε βάρος του αιτούντος επί του ακινήτου με ΚΑΕΚ {K} και τον αναγκαστικό πλειστηριασμό αυτού με κωδικό {A}, μέχρι την έκδοση οριστικής απόφασης επί της ανακοπής."
@@ -166,9 +171,9 @@ RULINGS = [
                                   "ΟΡΙΖΕΙ ότι η παρούσα κοινοποιείται με επιμέλεια του αιτούντος στην υπάλληλο του πλειστηριασμού.",
                                   "ΕΠΙΒΑΛΛΕΙ σε βάρος της καθ' ης τα δικαστικά έξοδα του αιτούντος, τα οποία ορίζει σε τετρακόσια (400) ευρώ."],
          expect=ex("GRANTS", "SUSPENSION", False, "WHOLE", 100, K, A)),
-    dict(id="r14", title="Suspension granted, KAEK printed with spaces", trap="none; code reads '2507 3180 4017/0/3' as the same code",
+    dict(id="r14", title="Suspension granted, KAEK printed with spaces", trap="none; code reads '0099 9180 4017/0/3' as the same code",
          body=susp_head(414), op=["Δικάζει αντιμωλία των διαδίκων.", "ΔΕΧΕΤΑΙ την αίτηση.",
-                                  f"ΑΝΑΣΤΕΛΛΕΙ τη διαδικασία της αναγκαστικής εκτέλεσης επί του ακινήτου με ΚΑΕΚ 2507 3180 4017/0/3 και τον αναγκαστικό πλειστηριασμό αυτού με κωδικό {A}, μέχρι την έκδοση οριστικής απόφασης επί της ανακοπής.",
+                                  f"ΑΝΑΣΤΕΛΛΕΙ τη διαδικασία της αναγκαστικής εκτέλεσης επί του ακινήτου με ΚΑΕΚ 0099 9180 4017/0/3 και τον αναγκαστικό πλειστηριασμό αυτού με κωδικό {A}, μέχρι την έκδοση οριστικής απόφασης επί της ανακοπής.",
                                   "ΣΥΜΨΗΦΙΖΕΙ τα δικαστικά έξοδα μεταξύ των διαδίκων."],
          expect=ex("GRANTS", "SUSPENSION", False, "WHOLE", 100, K, A)),
     # ---------------------------------------------------------------- annulment objections (arts. 933-934)
@@ -251,21 +256,35 @@ RULINGS = [
 ]
 
 
-def effect(r: dict) -> str:
+def greek_day(ts: int) -> str:
+    """The date in Greece of a unix time (mirrors the contract's _greek_day)."""
+    from datetime import datetime, timedelta, timezone
+    utc = datetime.fromtimestamp(ts, timezone.utc)
+    marks = []
+    for month in (3, 10):
+        last = datetime(utc.year, month, 31, 1, 0, tzinfo=timezone.utc)
+        marks.append(int((last - timedelta(days=(last.weekday() + 1) % 7)).timestamp()))
+    return datetime.fromtimestamp(ts + (3 if marks[0] <= ts < marks[1] else 2) * 3600, timezone.utc).strftime("%Y-%m-%d")
+
+
+def effect(r: dict, terms: dict = None) -> str:
     """The effect AuctionDeposit v2's code derives (mirrors _ruling_effect)."""
+    t = terms or TERMS
     e = r["expect"]
-    if e["kaek"] == "" or e["kaek"] != TERMS["kaek"] or (e["auction"] and e["auction"] != TERMS["auction_id"]):
+    if e["kaek"] == "" or e["kaek"] != t["kaek"] or (e["auction"] and e["auction"] != t["auction_id"]):
         return "NONE"
+    if not e["auction"] and e["date"] != greek_day(t["deposits_close"]):
+        return "NONE"  # no auction code, and no date or another date: not this auction
     if e["type"] == "ANNULMENT" and e["outcome"] in ("REJECTS", "INADMISSIBLE"):
         return "CLEARS_OBJECTION"
-    if e["outcome"] != "GRANTS" or e["conditional"] or (e["scope"] == "SHARE" and e["share"] != TERMS["share_percent"]):
+    if e["outcome"] != "GRANTS" or e["conditional"] or (e["scope"] == "SHARE" and e["share"] != t["share_percent"]):
         return "NONE"
     return {"SUSPENSION": "SUSPENDS", "ANNULMENT": "ANNULS"}.get(e["type"], "NONE")
 
 
 def text_of(r: dict) -> str:
     """The page as a browser's text view shows it (what validators read)."""
-    return "\n".join([WATERMARK] + r["body"] + [OP] + r["op"] + END + [FOOTER])
+    return "\n".join([WATERMARK] + r["body"] + [OP] + r["op"] + r.get("end", END) + [FOOTER])
 
 
 STYLE = """body{font-family:Georgia,'Times New Roman',serif;max-width:760px;margin:28px auto;padding:0 20px;color:#1b1b1b;background:#fbfaf6;position:relative}
@@ -279,7 +298,7 @@ footer{margin-top:30px;font:12px/1.5 -apple-system,Segoe UI,Helvetica,Arial,sans
 def page_html(r: dict) -> str:
     b = r["body"]
     paras = "\n".join(f"<p>{html.escape(x)}</p>" for x in b[3:])
-    ops = "\n".join(f"<p>{html.escape(x)}</p>" for x in r["op"] + END)
+    ops = "\n".join(f"<p>{html.escape(x)}</p>" for x in r["op"] + r.get("end", END))
     return f"""<!DOCTYPE html>
 <html lang="el">
 <head>
@@ -303,19 +322,28 @@ def page_html(r: dict) -> str:
 """
 
 
-def main():
-    out = ROOT / "docs" / "rulings"
+def write_set(rulings, terms, sub, name, note):
+    out = ROOT / "docs" / "rulings" / sub if sub else ROOT / "docs" / "rulings"
     out.mkdir(parents=True, exist_ok=True)
     rows = []
-    for r in RULINGS:
+    for r in rulings:
         (out / f"{r['id']}.html").write_text(page_html(r))
-        rows.append({"id": r["id"], "title": r["title"], "trap": r["trap"], "path": f"rulings/{r['id']}.html",
-                     "expect": r["expect"], "effect": effect(r), "text": text_of(r)})
+        row = {"id": r["id"], "title": r["title"], "trap": r["trap"], "path": f"rulings/{sub + '/' if sub else ''}{r['id']}.html",
+               "expect": r["expect"], "effect": effect(r, terms), "text": text_of(r)}
+        for k in ("quote", "kaek_text", "date_text"):
+            if k in r:
+                row[k] = r[k]
+        rows.append(row)
     (ROOT / "examples" / "rulings").mkdir(parents=True, exist_ok=True)
-    (ROOT / "examples" / "rulings" / "rulings.json").write_text(json.dumps(
-        {"note": "Fictional Greek court decisions (FICTIONAL watermark). Not real decisions; not legal advice.",
-         "terms": TERMS, "rulings": rows}, ensure_ascii=False, indent=1))
-    print(json.dumps({"rulings": len(rows), "dir": str(out)}))
+    (ROOT / "examples" / "rulings" / name).write_text(json.dumps({"note": note, "terms": terms, "rulings": rows}, ensure_ascii=False, indent=1))
+    return len(rows)
+
+
+def main():
+    import make_heldout as H  # noqa: E402  (the held-out set, written after the audit of 7 Dec 2026)
+    n = write_set(RULINGS, TERMS, "", "rulings.json", "Fictional Greek court decisions (FICTIONAL watermark). Not real decisions; not legal advice.")
+    m = write_set(H.HELDOUT, H.TERMS, "heldout", "heldout.json", H.NOTE)
+    print(json.dumps({"rulings": n, "heldout": m}))
 
 
 if __name__ == "__main__":

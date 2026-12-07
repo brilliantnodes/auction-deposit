@@ -16,7 +16,7 @@ Status: **work in progress**. Contract v2 (`contracts/auction_deposit_v2.py`) is
 
 ## What changed in v2
 
-v2 is the milestone "AuctionDeposit v2: the ruling moves the deposit". It is a new contract file, `contracts/auction_deposit_v2.py`; the accepted `contracts/auction_deposit.py` (v1.1) is not touched. A plain-words page with a visible before/after table: https://brilliantnodes.github.io/auction-deposit/v2/. Code diff, line by line: https://brilliantnodes.github.io/auction-deposit/v2/diff.html; what changed in the tests: https://brilliantnodes.github.io/auction-deposit/v2/tests.html; code only (contracts, tests, tools, no generated pages) [on GitHub](https://github.com/brilliantnodes/auction-deposit/compare/v1.1-accepted...v2-code).
+v2 is the milestone "AuctionDeposit v2: the ruling moves the deposit". It is a new contract file, `contracts/auction_deposit_v2.py`; the accepted `contracts/auction_deposit.py` (v1.1) is not touched. A plain-words page with a visible before/after table: https://brilliantnodes.github.io/auction-deposit/v2/. Code diff, line by line: https://brilliantnodes.github.io/auction-deposit/v2/diff.html; what changed in the tests: https://brilliantnodes.github.io/auction-deposit/v2/tests.html; code only (contracts, tests, tools, no generated pages) [on GitHub](https://github.com/brilliantnodes/auction-deposit/compare/717ab88...v2-code).
 
 | | v1.1 (accepted) | v2 |
 |---|---|---|
@@ -84,7 +84,7 @@ An independent audit of the milestone (verdict "ready after fixes") listed 2 hig
 | **High 2.** Weak baseline; the AI prompt contained the trap words | Fair and tuned baselines published; prompt rewritten with no Greek cue words; 25 new held-out decisions, results above as they came out |
 | **Medium 1.** A stale record re-opened an objection a ruling had ended | Once a confirmed ruling ends an objection, a record still showing it pending is logged and ignored |
 | **Medium 2.** Eight harmless rulings could block a real one (precedence rule 6) | A waiting ruling that moves nothing gives way to a new one; the list still holds at most 8 that would move money |
-| **Medium 3.** The GitHub compare link showed no tests (2,989 files) | A tests page (https://brilliantnodes.github.io/auction-deposit/v2/tests.html) with the diffs, and a code-only compare between tags `v1.1-accepted` and `v2-code` |
+| **Medium 3.** The GitHub compare link showed no tests (2,989 files) | A tests page (https://brilliantnodes.github.io/auction-deposit/v2/tests.html) with the diffs, and a code-only compare between the accepted v1.1 commit (717ab88) and the review branch `v2-code` (contracts, tests, tools and docs text; no generated pages) |
 | **Medium 4.** Try it v2 stopped working on 16 Dec | New v2 visitor contract; record pages and decisions published to 31 Jan 2027 (v1.1 pages too). The first new contract (`0xE719…b2BA`) stalled on Studio after an internal GenVM error; the page uses a second one with the same source, `0xB945…0d5E` |
 | **Medium 5.** Phone layout: chart bars 0 px, v2 column off-screen | Stacked layout under 600 px for the chart and every table, checked at 390 px |
 | **Medium 6.** 5 of the auditor's 13 extra mutants survived | Tests added for each; all 5 are in the mutation check, with mutants for every fix |

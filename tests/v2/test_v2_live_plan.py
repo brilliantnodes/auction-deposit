@@ -1,0 +1,124 @@
+"""v2: the live run's plan (tools/make_live_v2.py), rehearsed in direct mode
+on the exact page text at each planned reading time, with a model answer that
+copies the page faithfully. Every case must end as the plan expects, all
+eight in one contract, with the money reconciled. Every name and ruling is
+FICTIONAL.
+"""
+import json
+import re
+import sys
+from pathlib import Path
+
+import pytest
+
+from tests.v2.conftest import iso, to_hex
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "tools"))
+import make_live_v2 as L  # noqa: E402
+import make_rulings as MR  # noqa: E402
+
+CONTRACT = __import__("os").environ.get("AD2_CONTRACT", "contracts/auction_deposit_v2.py")
+D = 1_800_000_000
+HOST = "brilliantnodes.github.io"
+SITE = f"https://{HOST}/auction-deposit/"
+
+
+def record_answer(case, t):
+    lines, cur = L.text_at(case, D, t)
+    lab = L.LABELS[case["lang"]]
+    f = lambda k: {"label": lab[k], "value": cur[k]} if k in cur and cur[k] != "-" else {"label": "", "value": ""}  # noqa: E731
+    a = {"page_kind": "auction_record", "auction_id_on_page": case["auction_id"], "property_on_page": case["property"],
+         "other_auctions_shown": "no", "status": {"label": lab["status"], "value": cur["status"]},
+         "winning_bidder": f("winner"), "balance": f("balance")}
+    if case["hold"]:
+        a["registration"], a["objection"] = f("registration"), f("objection")
+    return "\n".join(lines), json.dumps(a, ensure_ascii=False)
+
+
+def ruling_answer(case):
+    r = L.ruling_for(case)
+    text = MR.text_of(r)
+    op = text[text.rfind("ΓΙΑ ΤΟΥΣ ΛΟΓΟΥΣ ΑΥΤΟΥΣ"):].split("\n")
+    e = r["expect"]
+    a = {"page_kind": "court_ruling", "operative_quote": r.get("quote") or next(x for x in op if x.startswith(("ΔΕΧΕΤΑΙ", "ΑΠΟΡΡΙΠΤΕΙ"))),
+         "outcome": e["outcome"].lower(), "type": e["type"].lower(), "conditional": "yes" if e["conditional"] else "no",
+         "scope": e["scope"].lower(), "share_percent": e["share"], "kaek": e["kaek"], "auction_id": e["auction"],
+         "auction_date": r.get("date_text", "")}
+    return text, json.dumps(a, ensure_ascii=False)
+
+
+@pytest.fixture
+def live(direct_vm, direct_deploy, direct_alice, direct_bob, direct_charlie):
+    direct_vm.warp(iso(D - 1800))
+    c = direct_deploy(CONTRACT, json.dumps([HOST]), 60)
+    ids = {}
+    for case in L.CASES:
+        t, v2 = L.terms(case, D)
+        direct_vm.sender = direct_alice
+        url = SITE + f"live/rehearse/{case['auction_id'].lower()}.html"
+        a = c.open_auction(t["auction_id"], t["property_ref"], url, t["deposit"], t["confirm_seconds"], t["deposits_close"],
+                           t["balance_seconds"], t["refund_by"], *v2)
+        ids[case["key"]] = (a["id"], url)
+        for who, code in ((direct_bob, case["bidders"][0]), (direct_charlie, case["bidders"][1])):
+            direct_vm.sender, direct_vm.value = who, t["deposit"]
+            assert c.deposit(a["id"], code, a["digest"])["ok"]
+            direct_vm.value = 0
+    return direct_vm, c, ids, (direct_alice, direct_bob, direct_charlie)
+
+
+def step(vm, c, case, aid, url, kind, minute):
+    at = D + 60 * minute
+    vm.clear_mocks()
+    vm.warp(iso(at))
+    vm.sender = bytes.fromhex("55" * 20)
+    if kind == "settle":
+        return c.settle(aid)
+    if kind == "record":
+        pg, ans = record_answer(case, at)
+        vm.mock_web(re.escape(url), {"status": 200, "body": pg})
+        vm.mock_llm(r"(?s).*official record page.*", ans)
+        return c.read_record(aid)["auction"]
+    pg, ans = ruling_answer(case)
+    rurl = SITE + f"live/rehearse/{L.ruling_for(case)['id']}.html"
+    vm.mock_web(re.escape(rurl), {"status": 200, "body": pg})
+    vm.mock_llm(r"(?s).*court decision.*", ans)
+    return c.read_ruling(aid, rurl)["auction"]
+
+
+def check_end(c, case, aid, parties):
+    a = c.get_auction(aid)
+    dep = int(a["terms"]["deposit"])
+    assert a["state"] == "SETTLED" and a["settled_reason"] == case["expect"]["reason"], (case["key"], a["settled_reason"])
+    assert int(a["money"]["to_creditor"]) == dep * len(case["expect"]["to_creditor"])
+    assert int(a["money"]["refunded"]) == dep * (2 - len(case["expect"]["to_creditor"])) and a["money"]["held"] == "0"
+
+
+def test_all_cases_in_one_contract(live):
+    vm, c, ids, parties = live
+    steps = sorted((m, i, kind, want) for i, case in enumerate(L.CASES) for kind, m, want in case["plan"])
+    for m, i, kind, want in steps:
+        case = L.CASES[i]
+        a = step(vm, c, case, *ids[case["key"]], kind, m)
+        if want:
+            assert a["state"] == want, (case["key"], kind, m, a["state"], a["log"][-3:])
+    for case in L.CASES:
+        check_end(c, case, ids[case["key"]][0], parties)
+    tot = c.totals()
+    assert tot["locked"] == "0"
+    alice, bob, charlie = parties
+    expected_creditor = sum(int(L.terms(cs, D)[0]["deposit"]) * len(cs["expect"]["to_creditor"]) for cs in L.CASES)
+    assert int(c.get_claimable(to_hex(alice))) == expected_creditor
+    assert int(c.get_claimable(to_hex(alice))) + int(c.get_claimable(to_hex(bob))) + int(c.get_claimable(to_hex(charlie))) == 2 * len(L.CASES) * 8400 * 10**18 // 1000
+
+
+def test_plan_has_v2_on_show():
+    keys = {c["key"] for c in L.CASES}
+    assert len(L.CASES) == 8 and {"v11-control", "old-ruling"} <= keys
+    assert sum(1 for c in L.CASES if c["lang"] == "el") == 7 and {c.get("ruling") for c in L.CASES} >= {"r01", "r02", "r15", "r16", "r20", "h07"}
+    for c in L.CASES:
+        if c.get("ruling"):
+            r = L.ruling_for(c)
+            assert "ΦΑΝΤΑΣΤΙΚΗ ΑΠΟΦΑΣΗ" in MR.text_of(r) and (r["expect"]["kaek"] == c["kaek"]) == (c["ruling"] != "r20")
+    old = L.ruling_for(next(c for c in L.CASES if c["key"] == "old-ruling"))
+    assert old["expect"]["auction"] == "" and old["expect"]["date"] == "2025-03-12"

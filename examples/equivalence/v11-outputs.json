@@ -1,0 +1,3353 @@
+{
+ "cancelled": [
+  [
+   {
+    "bidders": {},
+    "clock": 1795424400,
+    "created_at": 1795424400,
+    "creditor": "0x2bd806c97F0e00aF1a1fC3328fA763a9269723C8",
+    "digest": "ddabcaa2a08c75984f52fa07a62e6646e75aaa77565e77436e8c984d404965dc",
+    "id": "1",
+    "log": [
+     {
+      "at": 1795424400,
+      "note": "deposit 300000000000000000 wei, deposits close at 1795428000",
+      "what": "OPENED"
+     }
+    ],
+    "money": {
+     "deposited": "0",
+     "held": "0",
+     "refunded": "0",
+     "to_creditor": "0"
+    },
+    "readings": 0,
+    "run": null,
+    "settled_reason": "",
+    "state": "OPEN",
+    "terms": {
+     "auction_id": "EA-24117",
+     "balance_seconds": 21600,
+     "confirm_seconds": 600,
+     "creditor": "0x2bd806c97F0e00aF1a1fC3328fA763a9269723C8",
+     "deposit": 300000000000000000,
+     "deposits_close": 1795428000,
+     "property_ref": "Unit 4B, 12 Larkspur Row, Velmora",
+     "record_url": "https://auctions.example.org/auction/EA-24117",
+     "refund_by": 1795471200
+    },
+    "winner": "",
+    "winner_at": 0
+   },
+   {
+    "auction": {
+     "bidders": {
+      "B-101": {
+       "addr": "0x81b637d8fCD2C6da6359E6963113a1170de795e4",
+       "at": 1795424700,
+       "held": "300000000000000000"
+      }
+     },
+     "clock": 1795424700,
+     "created_at": 1795424400,
+     "creditor": "0x2bd806c97F0e00aF1a1fC3328fA763a9269723C8",
+     "digest": "ddabcaa2a08c75984f52fa07a62e6646e75aaa77565e77436e8c984d404965dc",
+     "id": "1",
+     "log": [
+      {
+       "at": 1795424400,
+       "note": "deposit 300000000000000000 wei, deposits close at 1795428000",
+       "what": "OPENED"
+      },
+      {
+       "at": 1795424700,
+       "note": "B-101: 300000000000000000 wei",
+       "what": "DEPOSIT"
+      }
+     ],
+     "money": {
+      "deposited": "300000000000000000",
+      "held": "300000000000000000",
+      "refunded": "0",
+      "to_creditor": "0"
+     },
+     "readings": 0,
+     "run": null,
+     "settled_reason": "",
+     "state": "OPEN",
+     "terms": {
+      "auction_id": "EA-24117",
+      "balance_seconds": 21600,
+      "confirm_seconds": 600,
+      "creditor": "0x2bd806c97F0e00aF1a1fC3328fA763a9269723C8",
+      "deposit": 300000000000000000,
+      "deposits_close": 1795428000,
+      "property_ref": "Unit 4B, 12 Larkspur Row, Velmora",
+      "record_url": "https://auctions.example.org/auction/EA-24117",
+      "refund_by": 1795471200
+     },
+     "winner": "",
+     "winner_at": 0
+    },
+    "ok": true
+   },
+   {
+    "auction": {
+     "bidders": {
+      "B-101": {
+       "addr": "0x81b637d8fCD2C6da6359E6963113a1170de795e4",
+       "at": 1795424700,
+       "held": "300000000000000000"
+      },
+      "B-102": {
+       "addr": "0xb9DD960c1753459a78115D3cB845a57d924b6877",
+       "at": 1795424700,
+       "held": "300000000000000000"
+      }
+     },
+     "clock": 1795424700,
+     "created_at": 1795424400,
+     "creditor": "0x2bd806c97F0e00aF1a1fC3328fA763a9269723C8",
+     "digest": "ddabcaa2a08c75984f52fa07a62e6646e75aaa77565e77436e8c984d404965dc",
+     "id": "1",
+     "log": [
+      {
+       "at": 1795424400,
+       "note": "deposit 300000000000000000 wei, deposits close at 1795428000",
+       "what": "OPENED"
+      },
+      {
+       "at": 1795424700,
+       "note": "B-101: 300000000000000000 wei",
+       "what": "DEPOSIT"
+      },
+      {
+       "at": 1795424700,
+       "note": "B-102: 300000000000000000 wei",
+       "what": "DEPOSIT"
+      }
+     ],
+     "money": {
+      "deposited": "600000000000000000",
+      "held": "600000000000000000",
+      "refunded": "0",
+      "to_creditor": "0"
+     },
+     "readings": 0,
+     "run": null,
+     "settled_reason": "",
+     "state": "OPEN",
+     "terms": {
+      "auction_id": "EA-24117",
+      "balance_seconds": 21600,
+      "confirm_seconds": 600,
+      "creditor": "0x2bd806c97F0e00aF1a1fC3328fA763a9269723C8",
+      "deposit": 300000000000000000,
+      "deposits_close": 1795428000,
+      "property_ref": "Unit 4B, 12 Larkspur Row, Velmora",
+      "record_url": "https://auctions.example.org/auction/EA-24117",
+      "refund_by": 1795471200
+     },
+     "winner": "",
+     "winner_at": 0
+    },
+    "ok": true
+   },
+   {
+    "auction": {
+     "bidders": {
+      "B-101": {
+       "addr": "0x81b637d8fCD2C6da6359E6963113a1170de795e4",
+       "at": 1795424700,
+       "held": "300000000000000000"
+      },
+      "B-102": {
+       "addr": "0xb9DD960c1753459a78115D3cB845a57d924b6877",
+       "at": 1795424700,
+       "held": "300000000000000000"
+      },
+      "B-103": {
+       "addr": "0x4444444444444444444444444444444444444444",
+       "at": 1795424700,
+       "held": "300000000000000000"
+      }
+     },
+     "clock": 1795424700,
+     "created_at": 1795424400,
+     "creditor": "0x2bd806c97F0e00aF1a1fC3328fA763a9269723C8",
+     "digest": "ddabcaa2a08c75984f52fa07a62e6646e75aaa77565e77436e8c984d404965dc",
+     "id": "1",
+     "log": [
+      {
+       "at": 1795424400,
+       "note": "deposit 300000000000000000 wei, deposits close at 1795428000",
+       "what": "OPENED"
+      },
+      {
+       "at": 1795424700,
+       "note": "B-101: 300000000000000000 wei",
+       "what": "DEPOSIT"
+      },
+      {
+       "at": 1795424700,
+       "note": "B-102: 300000000000000000 wei",
+       "what": "DEPOSIT"
+      },
+      {
+       "at": 1795424700,
+       "note": "B-103: 300000000000000000 wei",
+       "what": "DEPOSIT"
+      }
+     ],
+     "money": {
+      "deposited": "900000000000000000",
+      "held": "900000000000000000",
+      "refunded": "0",
+      "to_creditor": "0"
+     },
+     "readings": 0,
+     "run": null,
+     "settled_reason": "",
+     "state": "OPEN",
+     "terms": {
+      "auction_id": "EA-24117",
+      "balance_seconds": 21600,
+      "confirm_seconds": 600,
+      "creditor": "0x2bd806c97F0e00aF1a1fC3328fA763a9269723C8",
+      "deposit": 300000000000000000,
+      "deposits_close": 1795428000,
+      "property_ref": "Unit 4B, 12 Larkspur Row, Velmora",
+      "record_url": "https://auctions.example.org/auction/EA-24117",
+      "refund_by": 1795471200
+     },
+     "winner": "",
+     "winner_at": 0
+    },
+    "ok": true
+   },
+   {
+    "auction": {
+     "bidders": {
+      "B-101": {
+       "addr": "0x81b637d8fCD2C6da6359E6963113a1170de795e4",
+       "at": 1795424700,
+       "held": "300000000000000000"
+      },
+      "B-102": {
+       "addr": "0xb9DD960c1753459a78115D3cB845a57d924b6877",
+       "at": 1795424700,
+       "held": "300000000000000000"
+      },
+      "B-103": {
+       "addr": "0x4444444444444444444444444444444444444444",
+       "at": 1795424700,
+       "held": "300000000000000000"
+      }
+     },
+     "clock": 1795428100,
+     "created_at": 1795424400,
+     "creditor": "0x2bd806c97F0e00aF1a1fC3328fA763a9269723C8",
+     "digest": "ddabcaa2a08c75984f52fa07a62e6646e75aaa77565e77436e8c984d404965dc",
+     "id": "1",
+     "log": [
+      {
+       "at": 1795424400,
+       "note": "deposit 300000000000000000 wei, deposits close at 1795428000",
+       "what": "OPENED"
+      },
+      {
+       "at": 1795424700,
+       "note": "B-101: 300000000000000000 wei",
+       "what": "DEPOSIT"
+      },
+      {
+       "at": 1795424700,
+       "note": "B-102: 300000000000000000 wei",
+       "what": "DEPOSIT"
+      },
+      {
+       "at": 1795424700,
+       "note": "B-103: 300000000000000000 wei",
+       "what": "DEPOSIT"
+      },
+      {
+       "at": 1795428100,
+       "note": "CANCELLED",
+       "what": "READING"
+      }
+     ],
+     "money": {
+      "deposited": "900000000000000000",
+      "held": "900000000000000000",
+      "refunded": "0",
+      "to_creditor": "0"
+     },
+     "readings": 1,
+     "run": {
+      "at": 1795428100,
+      "key": [
+       "CANCELLED"
+      ]
+     },
+     "settled_reason": "",
+     "state": "OPEN",
+     "terms": {
+      "auction_id": "EA-24117",
+      "balance_seconds": 21600,
+      "confirm_seconds": 600,
+      "creditor": "0x2bd806c97F0e00aF1a1fC3328fA763a9269723C8",
+      "deposit": 300000000000000000,
+      "deposits_close": 1795428000,
+      "property_ref": "Unit 4B, 12 Larkspur Row, Velmora",
+      "record_url": "https://auctions.example.org/auction/EA-24117",
+      "refund_by": 1795471200
+     },
+     "winner": "",
+     "winner_at": 0
+    },
+    "ok": true,
+    "read": true,
+    "reading": {
+     "balance": "",
+     "kind": "READ",
+     "status": "CANCELLED",
+     "winner": ""
+    }
+   },
+   {
+    "auction": {
+     "bidders": {
+      "B-101": {
+       "addr": "0x81b637d8fCD2C6da6359E6963113a1170de795e4",
+       "at": 1795424700,
+       "held": "0"
+      },
+      "B-102": {
+       "addr": "0xb9DD960c1753459a78115D3cB845a57d924b6877",
+       "at": 1795424700,
+       "held": "0"
+      },
+      "B-103": {
+       "addr": "0x4444444444444444444444444444444444444444",
+       "at": 1795424700,
+       "held": "0"
+      }
+     },
+     "clock": 1795428700,
+     "created_at": 1795424400,
+     "creditor": "0x2bd806c97F0e00aF1a1fC3328fA763a9269723C8",
+     "digest": "ddabcaa2a08c75984f52fa07a62e6646e75aaa77565e77436e8c984d404965dc",
+     "id": "1",
+     "log": [
+      {
+       "at": 1795424400,
+       "note": "deposit 300000000000000000 wei, deposits close at 1795428000",
+       "what": "OPENED"
+      },
+      {
+       "at": 1795424700,
+       "note": "B-101: 300000000000000000 wei",
+       "what": "DEPOSIT"
+      },
+      {
+       "at": 1795424700,
+       "note": "B-102: 300000000000000000 wei",
+       "what": "DEPOSIT"
+      },
+      {
+       "at": 1795424700,
+       "note": "B-103: 300000000000000000 wei",
+       "what": "DEPOSIT"
+      },
+      {
+       "at": 1795428100,
+       "note": "CANCELLED",
+       "what": "READING"
+      },
+      {
+       "at": 1795428700,
+       "note": "CANCELLED",
+       "what": "READING"
+      },
+      {
+       "at": 1795428700,
+       "note": "the auction was confirmed CANCELLED",
+       "what": "SETTLED"
+      },
+      {
+       "at": 1795428700,
+       "note": "0 wei to the creditor, 900000000000000000 wei back to 3 bidder(s) (auction CANCELLED: every deposit back); withdraw with withdraw()",
+       "what": "CREDIT"
+      }
+     ],
+     "money": {
+      "deposited": "900000000000000000",
+      "held": "0",
+      "refunded": "900000000000000000",
+      "to_creditor": "0"
+     },
+     "readings": 2,
+     "run": null,
+     "settled_reason": "the auction was confirmed CANCELLED",
+     "state": "SETTLED",
+     "terms": {
+      "auction_id": "EA-24117",
+      "balance_seconds": 21600,
+      "confirm_seconds": 600,
+      "creditor": "0x2bd806c97F0e00aF1a1fC3328fA763a9269723C8",
+      "deposit": 300000000000000000,
+      "deposits_close": 1795428000,
+      "property_ref": "Unit 4B, 12 Larkspur Row, Velmora",
+      "record_url": "https://auctions.example.org/auction/EA-24117",
+      "refund_by": 1795471200
+     },
+     "winner": "",
+     "winner_at": 0
+    },
+    "ok": true,
+    "read": true,
+    "reading": {
+     "balance": "",
+     "kind": "READ",
+     "status": "CANCELLED",
+     "winner": ""
+    }
+   }
+  ],
+  [
+   "0",
+   "300000000000000000",
+   "300000000000000000",
+   "300000000000000000"
+  ],
+  {
+   "auctions": 1,
+   "credited": "900000000000000000",
+   "locked": "0"
+  }
+ ],
+ "defaulted": [
+  [
+   {
+    "bidders": {},
+    "clock": 1795424400,
+    "created_at": 1795424400,
+    "creditor": "0x2bd806c97F0e00aF1a1fC3328fA763a9269723C8",
+    "digest": "ddabcaa2a08c75984f52fa07a62e6646e75aaa77565e77436e8c984d404965dc",
+    "id": "1",
+    "log": [
+     {
+      "at": 1795424400,
+      "note": "deposit 300000000000000000 wei, deposits close at 1795428000",
+      "what": "OPENED"
+     }
+    ],
+    "money": {
+     "deposited": "0",
+     "held": "0",
+     "refunded": "0",
+     "to_creditor": "0"
+    },
+    "readings": 0,
+    "run": null,
+    "settled_reason": "",
+    "state": "OPEN",
+    "terms": {
+     "auction_id": "EA-24117",
+     "balance_seconds": 21600,
+     "confirm_seconds": 600,
+     "creditor": "0x2bd806c97F0e00aF1a1fC3328fA763a9269723C8",
+     "deposit": 300000000000000000,
+     "deposits_close": 1795428000,
+     "property_ref": "Unit 4B, 12 Larkspur Row, Velmora",
+     "record_url": "https://auctions.example.org/auction/EA-24117",
+     "refund_by": 1795471200
+    },
+    "winner": "",
+    "winner_at": 0
+   },
+   {
+    "auction": {
+     "bidders": {
+      "B-101": {
+       "addr": "0x81b637d8fCD2C6da6359E6963113a1170de795e4",
+       "at": 1795424700,
+       "held": "300000000000000000"
+      }
+     },
+     "clock": 1795424700,
+     "created_at": 1795424400,
+     "creditor": "0x2bd806c97F0e00aF1a1fC3328fA763a9269723C8",
+     "digest": "ddabcaa2a08c75984f52fa07a62e6646e75aaa77565e77436e8c984d404965dc",
+     "id": "1",
+     "log": [
+      {
+       "at": 1795424400,
+       "note": "deposit 300000000000000000 wei, deposits close at 1795428000",
+       "what": "OPENED"
+      },
+      {
+       "at": 1795424700,
+       "note": "B-101: 300000000000000000 wei",
+       "what": "DEPOSIT"
+      }
+     ],
+     "money": {
+      "deposited": "300000000000000000",
+      "held": "300000000000000000",
+      "refunded": "0",
+      "to_creditor": "0"
+     },
+     "readings": 0,
+     "run": null,
+     "settled_reason": "",
+     "state": "OPEN",
+     "terms": {
+      "auction_id": "EA-24117",
+      "balance_seconds": 21600,
+      "confirm_seconds": 600,
+      "creditor": "0x2bd806c97F0e00aF1a1fC3328fA763a9269723C8",
+      "deposit": 300000000000000000,
+      "deposits_close": 1795428000,
+      "property_ref": "Unit 4B, 12 Larkspur Row, Velmora",
+      "record_url": "https://auctions.example.org/auction/EA-24117",
+      "refund_by": 1795471200
+     },
+     "winner": "",
+     "winner_at": 0
+    },
+    "ok": true
+   },
+   {
+    "auction": {
+     "bidders": {
+      "B-101": {
+       "addr": "0x81b637d8fCD2C6da6359E6963113a1170de795e4",
+       "at": 1795424700,
+       "held": "300000000000000000"
+      },
+      "B-102": {
+       "addr": "0xb9DD960c1753459a78115D3cB845a57d924b6877",
+       "at": 1795424700,
+       "held": "300000000000000000"
+      }
+     },
+     "clock": 1795424700,
+     "created_at": 1795424400,
+     "creditor": "0x2bd806c97F0e00aF1a1fC3328fA763a9269723C8",
+     "digest": "ddabcaa2a08c75984f52fa07a62e6646e75aaa77565e77436e8c984d404965dc",
+     "id": "1",
+     "log": [
+      {
+       "at": 1795424400,
+       "note": "deposit 300000000000000000 wei, deposits close at 1795428000",
+       "what": "OPENED"
+      },
+      {
+       "at": 1795424700,
+       "note": "B-101: 300000000000000000 wei",
+       "what": "DEPOSIT"
+      },
+      {
+       "at": 1795424700,
+       "note": "B-102: 300000000000000000 wei",
+       "what": "DEPOSIT"
+      }
+     ],
+     "money": {
+      "deposited": "600000000000000000",
+      "held": "600000000000000000",
+      "refunded": "0",
+      "to_creditor": "0"
+     },
+     "readings": 0,
+     "run": null,
+     "settled_reason": "",
+     "state": "OPEN",
+     "terms": {
+      "auction_id": "EA-24117",
+      "balance_seconds": 21600,
+      "confirm_seconds": 600,
+      "creditor": "0x2bd806c97F0e00aF1a1fC3328fA763a9269723C8",
+      "deposit": 300000000000000000,
+      "deposits_close": 1795428000,
+      "property_ref": "Unit 4B, 12 Larkspur Row, Velmora",
+      "record_url": "https://auctions.example.org/auction/EA-24117",
+      "refund_by": 1795471200
+     },
+     "winner": "",
+     "winner_at": 0
+    },
+    "ok": true
+   },
+   {
+    "auction": {
+     "bidders": {
+      "B-101": {
+       "addr": "0x81b637d8fCD2C6da6359E6963113a1170de795e4",
+       "at": 1795424700,
+       "held": "300000000000000000"
+      },
+      "B-102": {
+       "addr": "0xb9DD960c1753459a78115D3cB845a57d924b6877",
+       "at": 1795424700,
+       "held": "300000000000000000"
+      },
+      "B-103": {
+       "addr": "0x4444444444444444444444444444444444444444",
+       "at": 1795424700,
+       "held": "300000000000000000"
+      }
+     },
+     "clock": 1795424700,
+     "created_at": 1795424400,
+     "creditor": "0x2bd806c97F0e00aF1a1fC3328fA763a9269723C8",
+     "digest": "ddabcaa2a08c75984f52fa07a62e6646e75aaa77565e77436e8c984d404965dc",
+     "id": "1",
+     "log": [
+      {
+       "at": 1795424400,
+       "note": "deposit 300000000000000000 wei, deposits close at 1795428000",
+       "what": "OPENED"
+      },
+      {
+       "at": 1795424700,
+       "note": "B-101: 300000000000000000 wei",
+       "what": "DEPOSIT"
+      },
+      {
+       "at": 1795424700,
+       "note": "B-102: 300000000000000000 wei",
+       "what": "DEPOSIT"
+      },
+      {
+       "at": 1795424700,
+       "note": "B-103: 300000000000000000 wei",
+       "what": "DEPOSIT"
+      }
+     ],
+     "money": {
+      "deposited": "900000000000000000",
+      "held": "900000000000000000",
+      "refunded": "0",
+      "to_creditor": "0"
+     },
+     "readings": 0,
+     "run": null,
+     "settled_reason": "",
+     "state": "OPEN",
+     "terms": {
+      "auction_id": "EA-24117",
+      "balance_seconds": 21600,
+      "confirm_seconds": 600,
+      "creditor": "0x2bd806c97F0e00aF1a1fC3328fA763a9269723C8",
+      "deposit": 300000000000000000,
+      "deposits_close": 1795428000,
+      "property_ref": "Unit 4B, 12 Larkspur Row, Velmora",
+      "record_url": "https://auctions.example.org/auction/EA-24117",
+      "refund_by": 1795471200
+     },
+     "winner": "",
+     "winner_at": 0
+    },
+    "ok": true
+   },
+   {
+    "auction": {
+     "bidders": {
+      "B-101": {
+       "addr": "0x81b637d8fCD2C6da6359E6963113a1170de795e4",
+       "at": 1795424700,
+       "held": "300000000000000000"
+      },
+      "B-102": {
+       "addr": "0xb9DD960c1753459a78115D3cB845a57d924b6877",
+       "at": 1795424700,
+       "held": "300000000000000000"
+      },
+      "B-103": {
+       "addr": "0x4444444444444444444444444444444444444444",
+       "at": 1795424700,
+       "held": "300000000000000000"
+      }
+     },
+     "clock": 1795428100,
+     "created_at": 1795424400,
+     "creditor": "0x2bd806c97F0e00aF1a1fC3328fA763a9269723C8",
+     "digest": "ddabcaa2a08c75984f52fa07a62e6646e75aaa77565e77436e8c984d404965dc",
+     "id": "1",
+     "log": [
+      {
+       "at": 1795424400,
+       "note": "deposit 300000000000000000 wei, deposits close at 1795428000",
+       "what": "OPENED"
+      },
+      {
+       "at": 1795424700,
+       "note": "B-101: 300000000000000000 wei",
+       "what": "DEPOSIT"
+      },
+      {
+       "at": 1795424700,
+       "note": "B-102: 300000000000000000 wei",
+       "what": "DEPOSIT"
+      },
+      {
+       "at": 1795424700,
+       "note": "B-103: 300000000000000000 wei",
+       "what": "DEPOSIT"
+      },
+      {
+       "at": 1795428100,
+       "note": "COMPLETED B-101 PENDING",
+       "what": "READING"
+      }
+     ],
+     "money": {
+      "deposited": "900000000000000000",
+      "held": "900000000000000000",
+      "refunded": "0",
+      "to_creditor": "0"
+     },
+     "readings": 1,
+     "run": {
+      "at": 1795428100,
+      "key": [
+       "COMPLETED",
+       "B-101",
+       "PENDING"
+      ]
+     },
+     "settled_reason": "",
+     "state": "OPEN",
+     "terms": {
+      "auction_id": "EA-24117",
+      "balance_seconds": 21600,
+      "confirm_seconds": 600,
+      "creditor": "0x2bd806c97F0e00aF1a1fC3328fA763a9269723C8",
+      "deposit": 300000000000000000,
+      "deposits_close": 1795428000,
+      "property_ref": "Unit 4B, 12 Larkspur Row, Velmora",
+      "record_url": "https://auctions.example.org/auction/EA-24117",
+      "refund_by": 1795471200
+     },
+     "winner": "",
+     "winner_at": 0
+    },
+    "ok": true,
+    "read": true,
+    "reading": {
+     "balance": "PENDING",
+     "kind": "READ",
+     "status": "COMPLETED",
+     "winner": "B-101"
+    }
+   },
+   {
+    "auction": {
+     "bidders": {
+      "B-101": {
+       "addr": "0x81b637d8fCD2C6da6359E6963113a1170de795e4",
+       "at": 1795424700,
+       "held": "300000000000000000"
+      },
+      "B-102": {
+       "addr": "0xb9DD960c1753459a78115D3cB845a57d924b6877",
+       "at": 1795424700,
+       "held": "0"
+      },
+      "B-103": {
+       "addr": "0x4444444444444444444444444444444444444444",
+       "at": 1795424700,
+       "held": "0"
+      }
+     },
+     "clock": 1795428700,
+     "created_at": 1795424400,
+     "creditor": "0x2bd806c97F0e00aF1a1fC3328fA763a9269723C8",
+     "digest": "ddabcaa2a08c75984f52fa07a62e6646e75aaa77565e77436e8c984d404965dc",
+     "id": "1",
+     "log": [
+      {
+       "at": 1795424400,
+       "note": "deposit 300000000000000000 wei, deposits close at 1795428000",
+       "what": "OPENED"
+      },
+      {
+       "at": 1795424700,
+       "note": "B-101: 300000000000000000 wei",
+       "what": "DEPOSIT"
+      },
+      {
+       "at": 1795424700,
+       "note": "B-102: 300000000000000000 wei",
+       "what": "DEPOSIT"
+      },
+      {
+       "at": 1795424700,
+       "note": "B-103: 300000000000000000 wei",
+       "what": "DEPOSIT"
+      },
+      {
+       "at": 1795428100,
+       "note": "COMPLETED B-101 PENDING",
+       "what": "READING"
+      },
+      {
+       "at": 1795428700,
+       "note": "COMPLETED B-101 PENDING",
+       "what": "READING"
+      },
+      {
+       "at": 1795428700,
+       "note": "B-101 confirmed",
+       "what": "WINNER"
+      },
+      {
+       "at": 1795428700,
+       "note": "0 wei to the creditor, 600000000000000000 wei back to 2 bidder(s) (auction won by B-101: losing deposit back); withdraw with withdraw()",
+       "what": "CREDIT"
+      }
+     ],
+     "money": {
+      "deposited": "900000000000000000",
+      "held": "300000000000000000",
+      "refunded": "600000000000000000",
+      "to_creditor": "0"
+     },
+     "readings": 2,
+     "run": null,
+     "settled_reason": "",
+     "state": "WON_PENDING",
+     "terms": {
+      "auction_id": "EA-24117",
+      "balance_seconds": 21600,
+      "confirm_seconds": 600,
+      "creditor": "0x2bd806c97F0e00aF1a1fC3328fA763a9269723C8",
+      "deposit": 300000000000000000,
+      "deposits_close": 1795428000,
+      "property_ref": "Unit 4B, 12 Larkspur Row, Velmora",
+      "record_url": "https://auctions.example.org/auction/EA-24117",
+      "refund_by": 1795471200
+     },
+     "winner": "B-101",
+     "winner_at": 1795428700
+    },
+    "ok": true,
+    "read": true,
+    "reading": {
+     "balance": "PENDING",
+     "kind": "READ",
+     "status": "COMPLETED",
+     "winner": "B-101"
+    }
+   },
+   {
+    "auction": {
+     "bidders": {
+      "B-101": {
+       "addr": "0x81b637d8fCD2C6da6359E6963113a1170de795e4",
+       "at": 1795424700,
+       "held": "300000000000000000"
+      },
+      "B-102": {
+       "addr": "0xb9DD960c1753459a78115D3cB845a57d924b6877",
+       "at": 1795424700,
+       "held": "0"
+      },
+      "B-103": {
+       "addr": "0x4444444444444444444444444444444444444444",
+       "at": 1795424700,
+       "held": "0"
+      }
+     },
+     "clock": 1795431000,
+     "created_at": 1795424400,
+     "creditor": "0x2bd806c97F0e00aF1a1fC3328fA763a9269723C8",
+     "digest": "ddabcaa2a08c75984f52fa07a62e6646e75aaa77565e77436e8c984d404965dc",
+     "id": "1",
+     "log": [
+      {
+       "at": 1795424400,
+       "note": "deposit 300000000000000000 wei, deposits close at 1795428000",
+       "what": "OPENED"
+      },
+      {
+       "at": 1795424700,
+       "note": "B-101: 300000000000000000 wei",
+       "what": "DEPOSIT"
+      },
+      {
+       "at": 1795424700,
+       "note": "B-102: 300000000000000000 wei",
+       "what": "DEPOSIT"
+      },
+      {
+       "at": 1795424700,
+       "note": "B-103: 300000000000000000 wei",
+       "what": "DEPOSIT"
+      },
+      {
+       "at": 1795428100,
+       "note": "COMPLETED B-101 PENDING",
+       "what": "READING"
+      },
+      {
+       "at": 1795428700,
+       "note": "COMPLETED B-101 PENDING",
+       "what": "READING"
+      },
+      {
+       "at": 1795428700,
+       "note": "B-101 confirmed",
+       "what": "WINNER"
+      },
+      {
+       "at": 1795428700,
+       "note": "0 wei to the creditor, 600000000000000000 wei back to 2 bidder(s) (auction won by B-101: losing deposit back); withdraw with withdraw()",
+       "what": "CREDIT"
+      },
+      {
+       "at": 1795431000,
+       "note": "COMPLETED B-101 DEFAULTED",
+       "what": "READING"
+      }
+     ],
+     "money": {
+      "deposited": "900000000000000000",
+      "held": "300000000000000000",
+      "refunded": "600000000000000000",
+      "to_creditor": "0"
+     },
+     "readings": 3,
+     "run": {
+      "at": 1795431000,
+      "key": [
+       "COMPLETED",
+       "B-101",
+       "DEFAULTED"
+      ]
+     },
+     "settled_reason": "",
+     "state": "WON_PENDING",
+     "terms": {
+      "auction_id": "EA-24117",
+      "balance_seconds": 21600,
+      "confirm_seconds": 600,
+      "creditor": "0x2bd806c97F0e00aF1a1fC3328fA763a9269723C8",
+      "deposit": 300000000000000000,
+      "deposits_close": 1795428000,
+      "property_ref": "Unit 4B, 12 Larkspur Row, Velmora",
+      "record_url": "https://auctions.example.org/auction/EA-24117",
+      "refund_by": 1795471200
+     },
+     "winner": "B-101",
+     "winner_at": 1795428700
+    },
+    "ok": true,
+    "read": true,
+    "reading": {
+     "balance": "DEFAULTED",
+     "kind": "READ",
+     "status": "COMPLETED",
+     "winner": "B-101"
+    }
+   },
+   {
+    "auction": {
+     "bidders": {
+      "B-101": {
+       "addr": "0x81b637d8fCD2C6da6359E6963113a1170de795e4",
+       "at": 1795424700,
+       "held": "0"
+      },
+      "B-102": {
+       "addr": "0xb9DD960c1753459a78115D3cB845a57d924b6877",
+       "at": 1795424700,
+       "held": "0"
+      },
+      "B-103": {
+       "addr": "0x4444444444444444444444444444444444444444",
+       "at": 1795424700,
+       "held": "0"
+      }
+     },
+     "clock": 1795431600,
+     "created_at": 1795424400,
+     "creditor": "0x2bd806c97F0e00aF1a1fC3328fA763a9269723C8",
+     "digest": "ddabcaa2a08c75984f52fa07a62e6646e75aaa77565e77436e8c984d404965dc",
+     "id": "1",
+     "log": [
+      {
+       "at": 1795424400,
+       "note": "deposit 300000000000000000 wei, deposits close at 1795428000",
+       "what": "OPENED"
+      },
+      {
+       "at": 1795424700,
+       "note": "B-101: 300000000000000000 wei",
+       "what": "DEPOSIT"
+      },
+      {
+       "at": 1795424700,
+       "note": "B-102: 300000000000000000 wei",
+       "what": "DEPOSIT"
+      },
+      {
+       "at": 1795424700,
+       "note": "B-103: 300000000000000000 wei",
+       "what": "DEPOSIT"
+      },
+      {
+       "at": 1795428100,
+       "note": "COMPLETED B-101 PENDING",
+       "what": "READING"
+      },
+      {
+       "at": 1795428700,
+       "note": "COMPLETED B-101 PENDING",
+       "what": "READING"
+      },
+      {
+       "at": 1795428700,
+       "note": "B-101 confirmed",
+       "what": "WINNER"
+      },
+      {
+       "at": 1795428700,
+       "note": "0 wei to the creditor, 600000000000000000 wei back to 2 bidder(s) (auction won by B-101: losing deposit back); withdraw with withdraw()",
+       "what": "CREDIT"
+      },
+      {
+       "at": 1795431000,
+       "note": "COMPLETED B-101 DEFAULTED",
+       "what": "READING"
+      },
+      {
+       "at": 1795431600,
+       "note": "COMPLETED B-101 DEFAULTED",
+       "what": "READING"
+      },
+      {
+       "at": 1795431600,
+       "note": "won by B-101, the winner defaulted",
+       "what": "SETTLED"
+      },
+      {
+       "at": 1795431600,
+       "note": "300000000000000000 wei to the creditor, 0 wei back to 0 bidder(s) (the winner defaulted on the balance: the deposit is forfeited to the creditor); withdraw with withdraw()",
+       "what": "CREDIT"
+      }
+     ],
+     "money": {
+      "deposited": "900000000000000000",
+      "held": "0",
+      "refunded": "600000000000000000",
+      "to_creditor": "300000000000000000"
+     },
+     "readings": 4,
+     "run": null,
+     "settled_reason": "won by B-101, the winner defaulted",
+     "state": "SETTLED",
+     "terms": {
+      "auction_id": "EA-24117",
+      "balance_seconds": 21600,
+      "confirm_seconds": 600,
+      "creditor": "0x2bd806c97F0e00aF1a1fC3328fA763a9269723C8",
+      "deposit": 300000000000000000,
+      "deposits_close": 1795428000,
+      "property_ref": "Unit 4B, 12 Larkspur Row, Velmora",
+      "record_url": "https://auctions.example.org/auction/EA-24117",
+      "refund_by": 1795471200
+     },
+     "winner": "B-101",
+     "winner_at": 1795428700
+    },
+    "ok": true,
+    "read": true,
+    "reading": {
+     "balance": "DEFAULTED",
+     "kind": "READ",
+     "status": "COMPLETED",
+     "winner": "B-101"
+    }
+   }
+  ],
+  [
+   "300000000000000000",
+   "0",
+   "300000000000000000",
+   "300000000000000000"
+  ],
+  {
+   "auctions": 1,
+   "credited": "900000000000000000",
+   "locked": "0"
+  }
+ ],
+ "never confirmed": [
+  [
+   {
+    "bidders": {},
+    "clock": 1795424400,
+    "created_at": 1795424400,
+    "creditor": "0x2bd806c97F0e00aF1a1fC3328fA763a9269723C8",
+    "digest": "ddabcaa2a08c75984f52fa07a62e6646e75aaa77565e77436e8c984d404965dc",
+    "id": "1",
+    "log": [
+     {
+      "at": 1795424400,
+      "note": "deposit 300000000000000000 wei, deposits close at 1795428000",
+      "what": "OPENED"
+     }
+    ],
+    "money": {
+     "deposited": "0",
+     "held": "0",
+     "refunded": "0",
+     "to_creditor": "0"
+    },
+    "readings": 0,
+    "run": null,
+    "settled_reason": "",
+    "state": "OPEN",
+    "terms": {
+     "auction_id": "EA-24117",
+     "balance_seconds": 21600,
+     "confirm_seconds": 600,
+     "creditor": "0x2bd806c97F0e00aF1a1fC3328fA763a9269723C8",
+     "deposit": 300000000000000000,
+     "deposits_close": 1795428000,
+     "property_ref": "Unit 4B, 12 Larkspur Row, Velmora",
+     "record_url": "https://auctions.example.org/auction/EA-24117",
+     "refund_by": 1795471200
+    },
+    "winner": "",
+    "winner_at": 0
+   },
+   {
+    "auction": {
+     "bidders": {
+      "B-101": {
+       "addr": "0x81b637d8fCD2C6da6359E6963113a1170de795e4",
+       "at": 1795424700,
+       "held": "300000000000000000"
+      }
+     },
+     "clock": 1795424700,
+     "created_at": 1795424400,
+     "creditor": "0x2bd806c97F0e00aF1a1fC3328fA763a9269723C8",
+     "digest": "ddabcaa2a08c75984f52fa07a62e6646e75aaa77565e77436e8c984d404965dc",
+     "id": "1",
+     "log": [
+      {
+       "at": 1795424400,
+       "note": "deposit 300000000000000000 wei, deposits close at 1795428000",
+       "what": "OPENED"
+      },
+      {
+       "at": 1795424700,
+       "note": "B-101: 300000000000000000 wei",
+       "what": "DEPOSIT"
+      }
+     ],
+     "money": {
+      "deposited": "300000000000000000",
+      "held": "300000000000000000",
+      "refunded": "0",
+      "to_creditor": "0"
+     },
+     "readings": 0,
+     "run": null,
+     "settled_reason": "",
+     "state": "OPEN",
+     "terms": {
+      "auction_id": "EA-24117",
+      "balance_seconds": 21600,
+      "confirm_seconds": 600,
+      "creditor": "0x2bd806c97F0e00aF1a1fC3328fA763a9269723C8",
+      "deposit": 300000000000000000,
+      "deposits_close": 1795428000,
+      "property_ref": "Unit 4B, 12 Larkspur Row, Velmora",
+      "record_url": "https://auctions.example.org/auction/EA-24117",
+      "refund_by": 1795471200
+     },
+     "winner": "",
+     "winner_at": 0
+    },
+    "ok": true
+   },
+   {
+    "auction": {
+     "bidders": {
+      "B-101": {
+       "addr": "0x81b637d8fCD2C6da6359E6963113a1170de795e4",
+       "at": 1795424700,
+       "held": "300000000000000000"
+      },
+      "B-102": {
+       "addr": "0xb9DD960c1753459a78115D3cB845a57d924b6877",
+       "at": 1795424700,
+       "held": "300000000000000000"
+      }
+     },
+     "clock": 1795424700,
+     "created_at": 1795424400,
+     "creditor": "0x2bd806c97F0e00aF1a1fC3328fA763a9269723C8",
+     "digest": "ddabcaa2a08c75984f52fa07a62e6646e75aaa77565e77436e8c984d404965dc",
+     "id": "1",
+     "log": [
+      {
+       "at": 1795424400,
+       "note": "deposit 300000000000000000 wei, deposits close at 1795428000",
+       "what": "OPENED"
+      },
+      {
+       "at": 1795424700,
+       "note": "B-101: 300000000000000000 wei",
+       "what": "DEPOSIT"
+      },
+      {
+       "at": 1795424700,
+       "note": "B-102: 300000000000000000 wei",
+       "what": "DEPOSIT"
+      }
+     ],
+     "money": {
+      "deposited": "600000000000000000",
+      "held": "600000000000000000",
+      "refunded": "0",
+      "to_creditor": "0"
+     },
+     "readings": 0,
+     "run": null,
+     "settled_reason": "",
+     "state": "OPEN",
+     "terms": {
+      "auction_id": "EA-24117",
+      "balance_seconds": 21600,
+      "confirm_seconds": 600,
+      "creditor": "0x2bd806c97F0e00aF1a1fC3328fA763a9269723C8",
+      "deposit": 300000000000000000,
+      "deposits_close": 1795428000,
+      "property_ref": "Unit 4B, 12 Larkspur Row, Velmora",
+      "record_url": "https://auctions.example.org/auction/EA-24117",
+      "refund_by": 1795471200
+     },
+     "winner": "",
+     "winner_at": 0
+    },
+    "ok": true
+   },
+   {
+    "auction": {
+     "bidders": {
+      "B-101": {
+       "addr": "0x81b637d8fCD2C6da6359E6963113a1170de795e4",
+       "at": 1795424700,
+       "held": "300000000000000000"
+      },
+      "B-102": {
+       "addr": "0xb9DD960c1753459a78115D3cB845a57d924b6877",
+       "at": 1795424700,
+       "held": "300000000000000000"
+      },
+      "B-103": {
+       "addr": "0x4444444444444444444444444444444444444444",
+       "at": 1795424700,
+       "held": "300000000000000000"
+      }
+     },
+     "clock": 1795424700,
+     "created_at": 1795424400,
+     "creditor": "0x2bd806c97F0e00aF1a1fC3328fA763a9269723C8",
+     "digest": "ddabcaa2a08c75984f52fa07a62e6646e75aaa77565e77436e8c984d404965dc",
+     "id": "1",
+     "log": [
+      {
+       "at": 1795424400,
+       "note": "deposit 300000000000000000 wei, deposits close at 1795428000",
+       "what": "OPENED"
+      },
+      {
+       "at": 1795424700,
+       "note": "B-101: 300000000000000000 wei",
+       "what": "DEPOSIT"
+      },
+      {
+       "at": 1795424700,
+       "note": "B-102: 300000000000000000 wei",
+       "what": "DEPOSIT"
+      },
+      {
+       "at": 1795424700,
+       "note": "B-103: 300000000000000000 wei",
+       "what": "DEPOSIT"
+      }
+     ],
+     "money": {
+      "deposited": "900000000000000000",
+      "held": "900000000000000000",
+      "refunded": "0",
+      "to_creditor": "0"
+     },
+     "readings": 0,
+     "run": null,
+     "settled_reason": "",
+     "state": "OPEN",
+     "terms": {
+      "auction_id": "EA-24117",
+      "balance_seconds": 21600,
+      "confirm_seconds": 600,
+      "creditor": "0x2bd806c97F0e00aF1a1fC3328fA763a9269723C8",
+      "deposit": 300000000000000000,
+      "deposits_close": 1795428000,
+      "property_ref": "Unit 4B, 12 Larkspur Row, Velmora",
+      "record_url": "https://auctions.example.org/auction/EA-24117",
+      "refund_by": 1795471200
+     },
+     "winner": "",
+     "winner_at": 0
+    },
+    "ok": true
+   },
+   {
+    "auction": {
+     "bidders": {
+      "B-101": {
+       "addr": "0x81b637d8fCD2C6da6359E6963113a1170de795e4",
+       "at": 1795424700,
+       "held": "300000000000000000"
+      },
+      "B-102": {
+       "addr": "0xb9DD960c1753459a78115D3cB845a57d924b6877",
+       "at": 1795424700,
+       "held": "300000000000000000"
+      },
+      "B-103": {
+       "addr": "0x4444444444444444444444444444444444444444",
+       "at": 1795424700,
+       "held": "300000000000000000"
+      }
+     },
+     "clock": 1795428100,
+     "created_at": 1795424400,
+     "creditor": "0x2bd806c97F0e00aF1a1fC3328fA763a9269723C8",
+     "digest": "ddabcaa2a08c75984f52fa07a62e6646e75aaa77565e77436e8c984d404965dc",
+     "id": "1",
+     "log": [
+      {
+       "at": 1795424400,
+       "note": "deposit 300000000000000000 wei, deposits close at 1795428000",
+       "what": "OPENED"
+      },
+      {
+       "at": 1795424700,
+       "note": "B-101: 300000000000000000 wei",
+       "what": "DEPOSIT"
+      },
+      {
+       "at": 1795424700,
+       "note": "B-102: 300000000000000000 wei",
+       "what": "DEPOSIT"
+      },
+      {
+       "at": 1795424700,
+       "note": "B-103: 300000000000000000 wei",
+       "what": "DEPOSIT"
+      },
+      {
+       "at": 1795428100,
+       "note": "COMPLETED B-102 PENDING",
+       "what": "READING"
+      }
+     ],
+     "money": {
+      "deposited": "900000000000000000",
+      "held": "900000000000000000",
+      "refunded": "0",
+      "to_creditor": "0"
+     },
+     "readings": 1,
+     "run": {
+      "at": 1795428100,
+      "key": [
+       "COMPLETED",
+       "B-102",
+       "PENDING"
+      ]
+     },
+     "settled_reason": "",
+     "state": "OPEN",
+     "terms": {
+      "auction_id": "EA-24117",
+      "balance_seconds": 21600,
+      "confirm_seconds": 600,
+      "creditor": "0x2bd806c97F0e00aF1a1fC3328fA763a9269723C8",
+      "deposit": 300000000000000000,
+      "deposits_close": 1795428000,
+      "property_ref": "Unit 4B, 12 Larkspur Row, Velmora",
+      "record_url": "https://auctions.example.org/auction/EA-24117",
+      "refund_by": 1795471200
+     },
+     "winner": "",
+     "winner_at": 0
+    },
+    "ok": true,
+    "read": true,
+    "reading": {
+     "balance": "PENDING",
+     "kind": "READ",
+     "status": "COMPLETED",
+     "winner": "B-102"
+    }
+   },
+   {
+    "bidders": {
+     "B-101": {
+      "addr": "0x81b637d8fCD2C6da6359E6963113a1170de795e4",
+      "at": 1795424700,
+      "held": "0"
+     },
+     "B-102": {
+      "addr": "0xb9DD960c1753459a78115D3cB845a57d924b6877",
+      "at": 1795424700,
+      "held": "0"
+     },
+     "B-103": {
+      "addr": "0x4444444444444444444444444444444444444444",
+      "at": 1795424700,
+      "held": "0"
+     }
+    },
+    "clock": 1795473000,
+    "created_at": 1795424400,
+    "creditor": "0x2bd806c97F0e00aF1a1fC3328fA763a9269723C8",
+    "digest": "ddabcaa2a08c75984f52fa07a62e6646e75aaa77565e77436e8c984d404965dc",
+    "id": "1",
+    "log": [
+     {
+      "at": 1795424400,
+      "note": "deposit 300000000000000000 wei, deposits close at 1795428000",
+      "what": "OPENED"
+     },
+     {
+      "at": 1795424700,
+      "note": "B-101: 300000000000000000 wei",
+      "what": "DEPOSIT"
+     },
+     {
+      "at": 1795424700,
+      "note": "B-102: 300000000000000000 wei",
+      "what": "DEPOSIT"
+     },
+     {
+      "at": 1795424700,
+      "note": "B-103: 300000000000000000 wei",
+      "what": "DEPOSIT"
+     },
+     {
+      "at": 1795428100,
+      "note": "COMPLETED B-102 PENDING",
+      "what": "READING"
+     },
+     {
+      "at": 1795473000,
+      "note": "no confirmed outcome by refund_by",
+      "what": "SETTLED"
+     },
+     {
+      "at": 1795473000,
+      "note": "0 wei to the creditor, 900000000000000000 wei back to 3 bidder(s) (no confirmed outcome by refund_by: every deposit back); withdraw with withdraw()",
+      "what": "CREDIT"
+     }
+    ],
+    "money": {
+     "deposited": "900000000000000000",
+     "held": "0",
+     "refunded": "900000000000000000",
+     "to_creditor": "0"
+    },
+    "readings": 1,
+    "run": {
+     "at": 1795428100,
+     "key": [
+      "COMPLETED",
+      "B-102",
+      "PENDING"
+     ]
+    },
+    "settled_reason": "no confirmed outcome by refund_by",
+    "state": "SETTLED",
+    "terms": {
+     "auction_id": "EA-24117",
+     "balance_seconds": 21600,
+     "confirm_seconds": 600,
+     "creditor": "0x2bd806c97F0e00aF1a1fC3328fA763a9269723C8",
+     "deposit": 300000000000000000,
+     "deposits_close": 1795428000,
+     "property_ref": "Unit 4B, 12 Larkspur Row, Velmora",
+     "record_url": "https://auctions.example.org/auction/EA-24117",
+     "refund_by": 1795471200
+    },
+    "winner": "",
+    "winner_at": 0
+   }
+  ],
+  [
+   "0",
+   "300000000000000000",
+   "300000000000000000",
+   "300000000000000000"
+  ],
+  {
+   "auctions": 1,
+   "credited": "900000000000000000",
+   "locked": "0"
+  }
+ ],
+ "paid": [
+  [
+   {
+    "bidders": {},
+    "clock": 1795424400,
+    "created_at": 1795424400,
+    "creditor": "0x2bd806c97F0e00aF1a1fC3328fA763a9269723C8",
+    "digest": "ddabcaa2a08c75984f52fa07a62e6646e75aaa77565e77436e8c984d404965dc",
+    "id": "1",
+    "log": [
+     {
+      "at": 1795424400,
+      "note": "deposit 300000000000000000 wei, deposits close at 1795428000",
+      "what": "OPENED"
+     }
+    ],
+    "money": {
+     "deposited": "0",
+     "held": "0",
+     "refunded": "0",
+     "to_creditor": "0"
+    },
+    "readings": 0,
+    "run": null,
+    "settled_reason": "",
+    "state": "OPEN",
+    "terms": {
+     "auction_id": "EA-24117",
+     "balance_seconds": 21600,
+     "confirm_seconds": 600,
+     "creditor": "0x2bd806c97F0e00aF1a1fC3328fA763a9269723C8",
+     "deposit": 300000000000000000,
+     "deposits_close": 1795428000,
+     "property_ref": "Unit 4B, 12 Larkspur Row, Velmora",
+     "record_url": "https://auctions.example.org/auction/EA-24117",
+     "refund_by": 1795471200
+    },
+    "winner": "",
+    "winner_at": 0
+   },
+   {
+    "auction": {
+     "bidders": {
+      "B-101": {
+       "addr": "0x81b637d8fCD2C6da6359E6963113a1170de795e4",
+       "at": 1795424700,
+       "held": "300000000000000000"
+      }
+     },
+     "clock": 1795424700,
+     "created_at": 1795424400,
+     "creditor": "0x2bd806c97F0e00aF1a1fC3328fA763a9269723C8",
+     "digest": "ddabcaa2a08c75984f52fa07a62e6646e75aaa77565e77436e8c984d404965dc",
+     "id": "1",
+     "log": [
+      {
+       "at": 1795424400,
+       "note": "deposit 300000000000000000 wei, deposits close at 1795428000",
+       "what": "OPENED"
+      },
+      {
+       "at": 1795424700,
+       "note": "B-101: 300000000000000000 wei",
+       "what": "DEPOSIT"
+      }
+     ],
+     "money": {
+      "deposited": "300000000000000000",
+      "held": "300000000000000000",
+      "refunded": "0",
+      "to_creditor": "0"
+     },
+     "readings": 0,
+     "run": null,
+     "settled_reason": "",
+     "state": "OPEN",
+     "terms": {
+      "auction_id": "EA-24117",
+      "balance_seconds": 21600,
+      "confirm_seconds": 600,
+      "creditor": "0x2bd806c97F0e00aF1a1fC3328fA763a9269723C8",
+      "deposit": 300000000000000000,
+      "deposits_close": 1795428000,
+      "property_ref": "Unit 4B, 12 Larkspur Row, Velmora",
+      "record_url": "https://auctions.example.org/auction/EA-24117",
+      "refund_by": 1795471200
+     },
+     "winner": "",
+     "winner_at": 0
+    },
+    "ok": true
+   },
+   {
+    "auction": {
+     "bidders": {
+      "B-101": {
+       "addr": "0x81b637d8fCD2C6da6359E6963113a1170de795e4",
+       "at": 1795424700,
+       "held": "300000000000000000"
+      },
+      "B-102": {
+       "addr": "0xb9DD960c1753459a78115D3cB845a57d924b6877",
+       "at": 1795424700,
+       "held": "300000000000000000"
+      }
+     },
+     "clock": 1795424700,
+     "created_at": 1795424400,
+     "creditor": "0x2bd806c97F0e00aF1a1fC3328fA763a9269723C8",
+     "digest": "ddabcaa2a08c75984f52fa07a62e6646e75aaa77565e77436e8c984d404965dc",
+     "id": "1",
+     "log": [
+      {
+       "at": 1795424400,
+       "note": "deposit 300000000000000000 wei, deposits close at 1795428000",
+       "what": "OPENED"
+      },
+      {
+       "at": 1795424700,
+       "note": "B-101: 300000000000000000 wei",
+       "what": "DEPOSIT"
+      },
+      {
+       "at": 1795424700,
+       "note": "B-102: 300000000000000000 wei",
+       "what": "DEPOSIT"
+      }
+     ],
+     "money": {
+      "deposited": "600000000000000000",
+      "held": "600000000000000000",
+      "refunded": "0",
+      "to_creditor": "0"
+     },
+     "readings": 0,
+     "run": null,
+     "settled_reason": "",
+     "state": "OPEN",
+     "terms": {
+      "auction_id": "EA-24117",
+      "balance_seconds": 21600,
+      "confirm_seconds": 600,
+      "creditor": "0x2bd806c97F0e00aF1a1fC3328fA763a9269723C8",
+      "deposit": 300000000000000000,
+      "deposits_close": 1795428000,
+      "property_ref": "Unit 4B, 12 Larkspur Row, Velmora",
+      "record_url": "https://auctions.example.org/auction/EA-24117",
+      "refund_by": 1795471200
+     },
+     "winner": "",
+     "winner_at": 0
+    },
+    "ok": true
+   },
+   {
+    "auction": {
+     "bidders": {
+      "B-101": {
+       "addr": "0x81b637d8fCD2C6da6359E6963113a1170de795e4",
+       "at": 1795424700,
+       "held": "300000000000000000"
+      },
+      "B-102": {
+       "addr": "0xb9DD960c1753459a78115D3cB845a57d924b6877",
+       "at": 1795424700,
+       "held": "300000000000000000"
+      },
+      "B-103": {
+       "addr": "0x4444444444444444444444444444444444444444",
+       "at": 1795424700,
+       "held": "300000000000000000"
+      }
+     },
+     "clock": 1795424700,
+     "created_at": 1795424400,
+     "creditor": "0x2bd806c97F0e00aF1a1fC3328fA763a9269723C8",
+     "digest": "ddabcaa2a08c75984f52fa07a62e6646e75aaa77565e77436e8c984d404965dc",
+     "id": "1",
+     "log": [
+      {
+       "at": 1795424400,
+       "note": "deposit 300000000000000000 wei, deposits close at 1795428000",
+       "what": "OPENED"
+      },
+      {
+       "at": 1795424700,
+       "note": "B-101: 300000000000000000 wei",
+       "what": "DEPOSIT"
+      },
+      {
+       "at": 1795424700,
+       "note": "B-102: 300000000000000000 wei",
+       "what": "DEPOSIT"
+      },
+      {
+       "at": 1795424700,
+       "note": "B-103: 300000000000000000 wei",
+       "what": "DEPOSIT"
+      }
+     ],
+     "money": {
+      "deposited": "900000000000000000",
+      "held": "900000000000000000",
+      "refunded": "0",
+      "to_creditor": "0"
+     },
+     "readings": 0,
+     "run": null,
+     "settled_reason": "",
+     "state": "OPEN",
+     "terms": {
+      "auction_id": "EA-24117",
+      "balance_seconds": 21600,
+      "confirm_seconds": 600,
+      "creditor": "0x2bd806c97F0e00aF1a1fC3328fA763a9269723C8",
+      "deposit": 300000000000000000,
+      "deposits_close": 1795428000,
+      "property_ref": "Unit 4B, 12 Larkspur Row, Velmora",
+      "record_url": "https://auctions.example.org/auction/EA-24117",
+      "refund_by": 1795471200
+     },
+     "winner": "",
+     "winner_at": 0
+    },
+    "ok": true
+   },
+   {
+    "auction": {
+     "bidders": {
+      "B-101": {
+       "addr": "0x81b637d8fCD2C6da6359E6963113a1170de795e4",
+       "at": 1795424700,
+       "held": "300000000000000000"
+      },
+      "B-102": {
+       "addr": "0xb9DD960c1753459a78115D3cB845a57d924b6877",
+       "at": 1795424700,
+       "held": "300000000000000000"
+      },
+      "B-103": {
+       "addr": "0x4444444444444444444444444444444444444444",
+       "at": 1795424700,
+       "held": "300000000000000000"
+      }
+     },
+     "clock": 1795428100,
+     "created_at": 1795424400,
+     "creditor": "0x2bd806c97F0e00aF1a1fC3328fA763a9269723C8",
+     "digest": "ddabcaa2a08c75984f52fa07a62e6646e75aaa77565e77436e8c984d404965dc",
+     "id": "1",
+     "log": [
+      {
+       "at": 1795424400,
+       "note": "deposit 300000000000000000 wei, deposits close at 1795428000",
+       "what": "OPENED"
+      },
+      {
+       "at": 1795424700,
+       "note": "B-101: 300000000000000000 wei",
+       "what": "DEPOSIT"
+      },
+      {
+       "at": 1795424700,
+       "note": "B-102: 300000000000000000 wei",
+       "what": "DEPOSIT"
+      },
+      {
+       "at": 1795424700,
+       "note": "B-103: 300000000000000000 wei",
+       "what": "DEPOSIT"
+      },
+      {
+       "at": 1795428100,
+       "note": "COMPLETED B-102 PENDING",
+       "what": "READING"
+      }
+     ],
+     "money": {
+      "deposited": "900000000000000000",
+      "held": "900000000000000000",
+      "refunded": "0",
+      "to_creditor": "0"
+     },
+     "readings": 1,
+     "run": {
+      "at": 1795428100,
+      "key": [
+       "COMPLETED",
+       "B-102",
+       "PENDING"
+      ]
+     },
+     "settled_reason": "",
+     "state": "OPEN",
+     "terms": {
+      "auction_id": "EA-24117",
+      "balance_seconds": 21600,
+      "confirm_seconds": 600,
+      "creditor": "0x2bd806c97F0e00aF1a1fC3328fA763a9269723C8",
+      "deposit": 300000000000000000,
+      "deposits_close": 1795428000,
+      "property_ref": "Unit 4B, 12 Larkspur Row, Velmora",
+      "record_url": "https://auctions.example.org/auction/EA-24117",
+      "refund_by": 1795471200
+     },
+     "winner": "",
+     "winner_at": 0
+    },
+    "ok": true,
+    "read": true,
+    "reading": {
+     "balance": "PENDING",
+     "kind": "READ",
+     "status": "COMPLETED",
+     "winner": "B-102"
+    }
+   },
+   {
+    "auction": {
+     "bidders": {
+      "B-101": {
+       "addr": "0x81b637d8fCD2C6da6359E6963113a1170de795e4",
+       "at": 1795424700,
+       "held": "0"
+      },
+      "B-102": {
+       "addr": "0xb9DD960c1753459a78115D3cB845a57d924b6877",
+       "at": 1795424700,
+       "held": "300000000000000000"
+      },
+      "B-103": {
+       "addr": "0x4444444444444444444444444444444444444444",
+       "at": 1795424700,
+       "held": "0"
+      }
+     },
+     "clock": 1795428700,
+     "created_at": 1795424400,
+     "creditor": "0x2bd806c97F0e00aF1a1fC3328fA763a9269723C8",
+     "digest": "ddabcaa2a08c75984f52fa07a62e6646e75aaa77565e77436e8c984d404965dc",
+     "id": "1",
+     "log": [
+      {
+       "at": 1795424400,
+       "note": "deposit 300000000000000000 wei, deposits close at 1795428000",
+       "what": "OPENED"
+      },
+      {
+       "at": 1795424700,
+       "note": "B-101: 300000000000000000 wei",
+       "what": "DEPOSIT"
+      },
+      {
+       "at": 1795424700,
+       "note": "B-102: 300000000000000000 wei",
+       "what": "DEPOSIT"
+      },
+      {
+       "at": 1795424700,
+       "note": "B-103: 300000000000000000 wei",
+       "what": "DEPOSIT"
+      },
+      {
+       "at": 1795428100,
+       "note": "COMPLETED B-102 PENDING",
+       "what": "READING"
+      },
+      {
+       "at": 1795428700,
+       "note": "COMPLETED B-102 PENDING",
+       "what": "READING"
+      },
+      {
+       "at": 1795428700,
+       "note": "B-102 confirmed",
+       "what": "WINNER"
+      },
+      {
+       "at": 1795428700,
+       "note": "0 wei to the creditor, 600000000000000000 wei back to 2 bidder(s) (auction won by B-102: losing deposit back); withdraw with withdraw()",
+       "what": "CREDIT"
+      }
+     ],
+     "money": {
+      "deposited": "900000000000000000",
+      "held": "300000000000000000",
+      "refunded": "600000000000000000",
+      "to_creditor": "0"
+     },
+     "readings": 2,
+     "run": null,
+     "settled_reason": "",
+     "state": "WON_PENDING",
+     "terms": {
+      "auction_id": "EA-24117",
+      "balance_seconds": 21600,
+      "confirm_seconds": 600,
+      "creditor": "0x2bd806c97F0e00aF1a1fC3328fA763a9269723C8",
+      "deposit": 300000000000000000,
+      "deposits_close": 1795428000,
+      "property_ref": "Unit 4B, 12 Larkspur Row, Velmora",
+      "record_url": "https://auctions.example.org/auction/EA-24117",
+      "refund_by": 1795471200
+     },
+     "winner": "B-102",
+     "winner_at": 1795428700
+    },
+    "ok": true,
+    "read": true,
+    "reading": {
+     "balance": "PENDING",
+     "kind": "READ",
+     "status": "COMPLETED",
+     "winner": "B-102"
+    }
+   },
+   {
+    "auction": {
+     "bidders": {
+      "B-101": {
+       "addr": "0x81b637d8fCD2C6da6359E6963113a1170de795e4",
+       "at": 1795424700,
+       "held": "0"
+      },
+      "B-102": {
+       "addr": "0xb9DD960c1753459a78115D3cB845a57d924b6877",
+       "at": 1795424700,
+       "held": "300000000000000000"
+      },
+      "B-103": {
+       "addr": "0x4444444444444444444444444444444444444444",
+       "at": 1795424700,
+       "held": "0"
+      }
+     },
+     "clock": 1795431000,
+     "created_at": 1795424400,
+     "creditor": "0x2bd806c97F0e00aF1a1fC3328fA763a9269723C8",
+     "digest": "ddabcaa2a08c75984f52fa07a62e6646e75aaa77565e77436e8c984d404965dc",
+     "id": "1",
+     "log": [
+      {
+       "at": 1795424400,
+       "note": "deposit 300000000000000000 wei, deposits close at 1795428000",
+       "what": "OPENED"
+      },
+      {
+       "at": 1795424700,
+       "note": "B-101: 300000000000000000 wei",
+       "what": "DEPOSIT"
+      },
+      {
+       "at": 1795424700,
+       "note": "B-102: 300000000000000000 wei",
+       "what": "DEPOSIT"
+      },
+      {
+       "at": 1795424700,
+       "note": "B-103: 300000000000000000 wei",
+       "what": "DEPOSIT"
+      },
+      {
+       "at": 1795428100,
+       "note": "COMPLETED B-102 PENDING",
+       "what": "READING"
+      },
+      {
+       "at": 1795428700,
+       "note": "COMPLETED B-102 PENDING",
+       "what": "READING"
+      },
+      {
+       "at": 1795428700,
+       "note": "B-102 confirmed",
+       "what": "WINNER"
+      },
+      {
+       "at": 1795428700,
+       "note": "0 wei to the creditor, 600000000000000000 wei back to 2 bidder(s) (auction won by B-102: losing deposit back); withdraw with withdraw()",
+       "what": "CREDIT"
+      },
+      {
+       "at": 1795431000,
+       "note": "COMPLETED B-102 PAID_IN_FULL",
+       "what": "READING"
+      }
+     ],
+     "money": {
+      "deposited": "900000000000000000",
+      "held": "300000000000000000",
+      "refunded": "600000000000000000",
+      "to_creditor": "0"
+     },
+     "readings": 3,
+     "run": {
+      "at": 1795431000,
+      "key": [
+       "COMPLETED",
+       "B-102",
+       "PAID_IN_FULL"
+      ]
+     },
+     "settled_reason": "",
+     "state": "WON_PENDING",
+     "terms": {
+      "auction_id": "EA-24117",
+      "balance_seconds": 21600,
+      "confirm_seconds": 600,
+      "creditor": "0x2bd806c97F0e00aF1a1fC3328fA763a9269723C8",
+      "deposit": 300000000000000000,
+      "deposits_close": 1795428000,
+      "property_ref": "Unit 4B, 12 Larkspur Row, Velmora",
+      "record_url": "https://auctions.example.org/auction/EA-24117",
+      "refund_by": 1795471200
+     },
+     "winner": "B-102",
+     "winner_at": 1795428700
+    },
+    "ok": true,
+    "read": true,
+    "reading": {
+     "balance": "PAID_IN_FULL",
+     "kind": "READ",
+     "status": "COMPLETED",
+     "winner": "B-102"
+    }
+   },
+   {
+    "auction": {
+     "bidders": {
+      "B-101": {
+       "addr": "0x81b637d8fCD2C6da6359E6963113a1170de795e4",
+       "at": 1795424700,
+       "held": "0"
+      },
+      "B-102": {
+       "addr": "0xb9DD960c1753459a78115D3cB845a57d924b6877",
+       "at": 1795424700,
+       "held": "0"
+      },
+      "B-103": {
+       "addr": "0x4444444444444444444444444444444444444444",
+       "at": 1795424700,
+       "held": "0"
+      }
+     },
+     "clock": 1795431600,
+     "created_at": 1795424400,
+     "creditor": "0x2bd806c97F0e00aF1a1fC3328fA763a9269723C8",
+     "digest": "ddabcaa2a08c75984f52fa07a62e6646e75aaa77565e77436e8c984d404965dc",
+     "id": "1",
+     "log": [
+      {
+       "at": 1795424400,
+       "note": "deposit 300000000000000000 wei, deposits close at 1795428000",
+       "what": "OPENED"
+      },
+      {
+       "at": 1795424700,
+       "note": "B-101: 300000000000000000 wei",
+       "what": "DEPOSIT"
+      },
+      {
+       "at": 1795424700,
+       "note": "B-102: 300000000000000000 wei",
+       "what": "DEPOSIT"
+      },
+      {
+       "at": 1795424700,
+       "note": "B-103: 300000000000000000 wei",
+       "what": "DEPOSIT"
+      },
+      {
+       "at": 1795428100,
+       "note": "COMPLETED B-102 PENDING",
+       "what": "READING"
+      },
+      {
+       "at": 1795428700,
+       "note": "COMPLETED B-102 PENDING",
+       "what": "READING"
+      },
+      {
+       "at": 1795428700,
+       "note": "B-102 confirmed",
+       "what": "WINNER"
+      },
+      {
+       "at": 1795428700,
+       "note": "0 wei to the creditor, 600000000000000000 wei back to 2 bidder(s) (auction won by B-102: losing deposit back); withdraw with withdraw()",
+       "what": "CREDIT"
+      },
+      {
+       "at": 1795431000,
+       "note": "COMPLETED B-102 PAID_IN_FULL",
+       "what": "READING"
+      },
+      {
+       "at": 1795431600,
+       "note": "COMPLETED B-102 PAID_IN_FULL",
+       "what": "READING"
+      },
+      {
+       "at": 1795431600,
+       "note": "won by B-102, balance paid in full",
+       "what": "SETTLED"
+      },
+      {
+       "at": 1795431600,
+       "note": "300000000000000000 wei to the creditor, 0 wei back to 0 bidder(s) (balance paid in full: the deposit goes to the creditor as part of the price); withdraw with withdraw()",
+       "what": "CREDIT"
+      }
+     ],
+     "money": {
+      "deposited": "900000000000000000",
+      "held": "0",
+      "refunded": "600000000000000000",
+      "to_creditor": "300000000000000000"
+     },
+     "readings": 4,
+     "run": null,
+     "settled_reason": "won by B-102, balance paid in full",
+     "state": "SETTLED",
+     "terms": {
+      "auction_id": "EA-24117",
+      "balance_seconds": 21600,
+      "confirm_seconds": 600,
+      "creditor": "0x2bd806c97F0e00aF1a1fC3328fA763a9269723C8",
+      "deposit": 300000000000000000,
+      "deposits_close": 1795428000,
+      "property_ref": "Unit 4B, 12 Larkspur Row, Velmora",
+      "record_url": "https://auctions.example.org/auction/EA-24117",
+      "refund_by": 1795471200
+     },
+     "winner": "B-102",
+     "winner_at": 1795428700
+    },
+    "ok": true,
+    "read": true,
+    "reading": {
+     "balance": "PAID_IN_FULL",
+     "kind": "READ",
+     "status": "COMPLETED",
+     "winner": "B-102"
+    }
+   }
+  ],
+  [
+   "300000000000000000",
+   "300000000000000000",
+   "0",
+   "300000000000000000"
+  ],
+  {
+   "auctions": 1,
+   "credited": "900000000000000000",
+   "locked": "0"
+  }
+ ],
+ "payment window missed": [
+  [
+   {
+    "bidders": {},
+    "clock": 1795424400,
+    "created_at": 1795424400,
+    "creditor": "0x2bd806c97F0e00aF1a1fC3328fA763a9269723C8",
+    "digest": "ddabcaa2a08c75984f52fa07a62e6646e75aaa77565e77436e8c984d404965dc",
+    "id": "1",
+    "log": [
+     {
+      "at": 1795424400,
+      "note": "deposit 300000000000000000 wei, deposits close at 1795428000",
+      "what": "OPENED"
+     }
+    ],
+    "money": {
+     "deposited": "0",
+     "held": "0",
+     "refunded": "0",
+     "to_creditor": "0"
+    },
+    "readings": 0,
+    "run": null,
+    "settled_reason": "",
+    "state": "OPEN",
+    "terms": {
+     "auction_id": "EA-24117",
+     "balance_seconds": 21600,
+     "confirm_seconds": 600,
+     "creditor": "0x2bd806c97F0e00aF1a1fC3328fA763a9269723C8",
+     "deposit": 300000000000000000,
+     "deposits_close": 1795428000,
+     "property_ref": "Unit 4B, 12 Larkspur Row, Velmora",
+     "record_url": "https://auctions.example.org/auction/EA-24117",
+     "refund_by": 1795471200
+    },
+    "winner": "",
+    "winner_at": 0
+   },
+   {
+    "auction": {
+     "bidders": {
+      "B-101": {
+       "addr": "0x81b637d8fCD2C6da6359E6963113a1170de795e4",
+       "at": 1795424700,
+       "held": "300000000000000000"
+      }
+     },
+     "clock": 1795424700,
+     "created_at": 1795424400,
+     "creditor": "0x2bd806c97F0e00aF1a1fC3328fA763a9269723C8",
+     "digest": "ddabcaa2a08c75984f52fa07a62e6646e75aaa77565e77436e8c984d404965dc",
+     "id": "1",
+     "log": [
+      {
+       "at": 1795424400,
+       "note": "deposit 300000000000000000 wei, deposits close at 1795428000",
+       "what": "OPENED"
+      },
+      {
+       "at": 1795424700,
+       "note": "B-101: 300000000000000000 wei",
+       "what": "DEPOSIT"
+      }
+     ],
+     "money": {
+      "deposited": "300000000000000000",
+      "held": "300000000000000000",
+      "refunded": "0",
+      "to_creditor": "0"
+     },
+     "readings": 0,
+     "run": null,
+     "settled_reason": "",
+     "state": "OPEN",
+     "terms": {
+      "auction_id": "EA-24117",
+      "balance_seconds": 21600,
+      "confirm_seconds": 600,
+      "creditor": "0x2bd806c97F0e00aF1a1fC3328fA763a9269723C8",
+      "deposit": 300000000000000000,
+      "deposits_close": 1795428000,
+      "property_ref": "Unit 4B, 12 Larkspur Row, Velmora",
+      "record_url": "https://auctions.example.org/auction/EA-24117",
+      "refund_by": 1795471200
+     },
+     "winner": "",
+     "winner_at": 0
+    },
+    "ok": true
+   },
+   {
+    "auction": {
+     "bidders": {
+      "B-101": {
+       "addr": "0x81b637d8fCD2C6da6359E6963113a1170de795e4",
+       "at": 1795424700,
+       "held": "300000000000000000"
+      },
+      "B-102": {
+       "addr": "0xb9DD960c1753459a78115D3cB845a57d924b6877",
+       "at": 1795424700,
+       "held": "300000000000000000"
+      }
+     },
+     "clock": 1795424700,
+     "created_at": 1795424400,
+     "creditor": "0x2bd806c97F0e00aF1a1fC3328fA763a9269723C8",
+     "digest": "ddabcaa2a08c75984f52fa07a62e6646e75aaa77565e77436e8c984d404965dc",
+     "id": "1",
+     "log": [
+      {
+       "at": 1795424400,
+       "note": "deposit 300000000000000000 wei, deposits close at 1795428000",
+       "what": "OPENED"
+      },
+      {
+       "at": 1795424700,
+       "note": "B-101: 300000000000000000 wei",
+       "what": "DEPOSIT"
+      },
+      {
+       "at": 1795424700,
+       "note": "B-102: 300000000000000000 wei",
+       "what": "DEPOSIT"
+      }
+     ],
+     "money": {
+      "deposited": "600000000000000000",
+      "held": "600000000000000000",
+      "refunded": "0",
+      "to_creditor": "0"
+     },
+     "readings": 0,
+     "run": null,
+     "settled_reason": "",
+     "state": "OPEN",
+     "terms": {
+      "auction_id": "EA-24117",
+      "balance_seconds": 21600,
+      "confirm_seconds": 600,
+      "creditor": "0x2bd806c97F0e00aF1a1fC3328fA763a9269723C8",
+      "deposit": 300000000000000000,
+      "deposits_close": 1795428000,
+      "property_ref": "Unit 4B, 12 Larkspur Row, Velmora",
+      "record_url": "https://auctions.example.org/auction/EA-24117",
+      "refund_by": 1795471200
+     },
+     "winner": "",
+     "winner_at": 0
+    },
+    "ok": true
+   },
+   {
+    "auction": {
+     "bidders": {
+      "B-101": {
+       "addr": "0x81b637d8fCD2C6da6359E6963113a1170de795e4",
+       "at": 1795424700,
+       "held": "300000000000000000"
+      },
+      "B-102": {
+       "addr": "0xb9DD960c1753459a78115D3cB845a57d924b6877",
+       "at": 1795424700,
+       "held": "300000000000000000"
+      },
+      "B-103": {
+       "addr": "0x4444444444444444444444444444444444444444",
+       "at": 1795424700,
+       "held": "300000000000000000"
+      }
+     },
+     "clock": 1795424700,
+     "created_at": 1795424400,
+     "creditor": "0x2bd806c97F0e00aF1a1fC3328fA763a9269723C8",
+     "digest": "ddabcaa2a08c75984f52fa07a62e6646e75aaa77565e77436e8c984d404965dc",
+     "id": "1",
+     "log": [
+      {
+       "at": 1795424400,
+       "note": "deposit 300000000000000000 wei, deposits close at 1795428000",
+       "what": "OPENED"
+      },
+      {
+       "at": 1795424700,
+       "note": "B-101: 300000000000000000 wei",
+       "what": "DEPOSIT"
+      },
+      {
+       "at": 1795424700,
+       "note": "B-102: 300000000000000000 wei",
+       "what": "DEPOSIT"
+      },
+      {
+       "at": 1795424700,
+       "note": "B-103: 300000000000000000 wei",
+       "what": "DEPOSIT"
+      }
+     ],
+     "money": {
+      "deposited": "900000000000000000",
+      "held": "900000000000000000",
+      "refunded": "0",
+      "to_creditor": "0"
+     },
+     "readings": 0,
+     "run": null,
+     "settled_reason": "",
+     "state": "OPEN",
+     "terms": {
+      "auction_id": "EA-24117",
+      "balance_seconds": 21600,
+      "confirm_seconds": 600,
+      "creditor": "0x2bd806c97F0e00aF1a1fC3328fA763a9269723C8",
+      "deposit": 300000000000000000,
+      "deposits_close": 1795428000,
+      "property_ref": "Unit 4B, 12 Larkspur Row, Velmora",
+      "record_url": "https://auctions.example.org/auction/EA-24117",
+      "refund_by": 1795471200
+     },
+     "winner": "",
+     "winner_at": 0
+    },
+    "ok": true
+   },
+   {
+    "auction": {
+     "bidders": {
+      "B-101": {
+       "addr": "0x81b637d8fCD2C6da6359E6963113a1170de795e4",
+       "at": 1795424700,
+       "held": "300000000000000000"
+      },
+      "B-102": {
+       "addr": "0xb9DD960c1753459a78115D3cB845a57d924b6877",
+       "at": 1795424700,
+       "held": "300000000000000000"
+      },
+      "B-103": {
+       "addr": "0x4444444444444444444444444444444444444444",
+       "at": 1795424700,
+       "held": "300000000000000000"
+      }
+     },
+     "clock": 1795428100,
+     "created_at": 1795424400,
+     "creditor": "0x2bd806c97F0e00aF1a1fC3328fA763a9269723C8",
+     "digest": "ddabcaa2a08c75984f52fa07a62e6646e75aaa77565e77436e8c984d404965dc",
+     "id": "1",
+     "log": [
+      {
+       "at": 1795424400,
+       "note": "deposit 300000000000000000 wei, deposits close at 1795428000",
+       "what": "OPENED"
+      },
+      {
+       "at": 1795424700,
+       "note": "B-101: 300000000000000000 wei",
+       "what": "DEPOSIT"
+      },
+      {
+       "at": 1795424700,
+       "note": "B-102: 300000000000000000 wei",
+       "what": "DEPOSIT"
+      },
+      {
+       "at": 1795424700,
+       "note": "B-103: 300000000000000000 wei",
+       "what": "DEPOSIT"
+      },
+      {
+       "at": 1795428100,
+       "note": "COMPLETED B-102 PENDING",
+       "what": "READING"
+      }
+     ],
+     "money": {
+      "deposited": "900000000000000000",
+      "held": "900000000000000000",
+      "refunded": "0",
+      "to_creditor": "0"
+     },
+     "readings": 1,
+     "run": {
+      "at": 1795428100,
+      "key": [
+       "COMPLETED",
+       "B-102",
+       "PENDING"
+      ]
+     },
+     "settled_reason": "",
+     "state": "OPEN",
+     "terms": {
+      "auction_id": "EA-24117",
+      "balance_seconds": 21600,
+      "confirm_seconds": 600,
+      "creditor": "0x2bd806c97F0e00aF1a1fC3328fA763a9269723C8",
+      "deposit": 300000000000000000,
+      "deposits_close": 1795428000,
+      "property_ref": "Unit 4B, 12 Larkspur Row, Velmora",
+      "record_url": "https://auctions.example.org/auction/EA-24117",
+      "refund_by": 1795471200
+     },
+     "winner": "",
+     "winner_at": 0
+    },
+    "ok": true,
+    "read": true,
+    "reading": {
+     "balance": "PENDING",
+     "kind": "READ",
+     "status": "COMPLETED",
+     "winner": "B-102"
+    }
+   },
+   {
+    "auction": {
+     "bidders": {
+      "B-101": {
+       "addr": "0x81b637d8fCD2C6da6359E6963113a1170de795e4",
+       "at": 1795424700,
+       "held": "0"
+      },
+      "B-102": {
+       "addr": "0xb9DD960c1753459a78115D3cB845a57d924b6877",
+       "at": 1795424700,
+       "held": "300000000000000000"
+      },
+      "B-103": {
+       "addr": "0x4444444444444444444444444444444444444444",
+       "at": 1795424700,
+       "held": "0"
+      }
+     },
+     "clock": 1795428700,
+     "created_at": 1795424400,
+     "creditor": "0x2bd806c97F0e00aF1a1fC3328fA763a9269723C8",
+     "digest": "ddabcaa2a08c75984f52fa07a62e6646e75aaa77565e77436e8c984d404965dc",
+     "id": "1",
+     "log": [
+      {
+       "at": 1795424400,
+       "note": "deposit 300000000000000000 wei, deposits close at 1795428000",
+       "what": "OPENED"
+      },
+      {
+       "at": 1795424700,
+       "note": "B-101: 300000000000000000 wei",
+       "what": "DEPOSIT"
+      },
+      {
+       "at": 1795424700,
+       "note": "B-102: 300000000000000000 wei",
+       "what": "DEPOSIT"
+      },
+      {
+       "at": 1795424700,
+       "note": "B-103: 300000000000000000 wei",
+       "what": "DEPOSIT"
+      },
+      {
+       "at": 1795428100,
+       "note": "COMPLETED B-102 PENDING",
+       "what": "READING"
+      },
+      {
+       "at": 1795428700,
+       "note": "COMPLETED B-102 PENDING",
+       "what": "READING"
+      },
+      {
+       "at": 1795428700,
+       "note": "B-102 confirmed",
+       "what": "WINNER"
+      },
+      {
+       "at": 1795428700,
+       "note": "0 wei to the creditor, 600000000000000000 wei back to 2 bidder(s) (auction won by B-102: losing deposit back); withdraw with withdraw()",
+       "what": "CREDIT"
+      }
+     ],
+     "money": {
+      "deposited": "900000000000000000",
+      "held": "300000000000000000",
+      "refunded": "600000000000000000",
+      "to_creditor": "0"
+     },
+     "readings": 2,
+     "run": null,
+     "settled_reason": "",
+     "state": "WON_PENDING",
+     "terms": {
+      "auction_id": "EA-24117",
+      "balance_seconds": 21600,
+      "confirm_seconds": 600,
+      "creditor": "0x2bd806c97F0e00aF1a1fC3328fA763a9269723C8",
+      "deposit": 300000000000000000,
+      "deposits_close": 1795428000,
+      "property_ref": "Unit 4B, 12 Larkspur Row, Velmora",
+      "record_url": "https://auctions.example.org/auction/EA-24117",
+      "refund_by": 1795471200
+     },
+     "winner": "B-102",
+     "winner_at": 1795428700
+    },
+    "ok": true,
+    "read": true,
+    "reading": {
+     "balance": "PENDING",
+     "kind": "READ",
+     "status": "COMPLETED",
+     "winner": "B-102"
+    }
+   },
+   {
+    "bidders": {
+     "B-101": {
+      "addr": "0x81b637d8fCD2C6da6359E6963113a1170de795e4",
+      "at": 1795424700,
+      "held": "0"
+     },
+     "B-102": {
+      "addr": "0xb9DD960c1753459a78115D3cB845a57d924b6877",
+      "at": 1795424700,
+      "held": "0"
+     },
+     "B-103": {
+      "addr": "0x4444444444444444444444444444444444444444",
+      "at": 1795424700,
+      "held": "0"
+     }
+    },
+    "clock": 1795452100,
+    "created_at": 1795424400,
+    "creditor": "0x2bd806c97F0e00aF1a1fC3328fA763a9269723C8",
+    "digest": "ddabcaa2a08c75984f52fa07a62e6646e75aaa77565e77436e8c984d404965dc",
+    "id": "1",
+    "log": [
+     {
+      "at": 1795424400,
+      "note": "deposit 300000000000000000 wei, deposits close at 1795428000",
+      "what": "OPENED"
+     },
+     {
+      "at": 1795424700,
+      "note": "B-101: 300000000000000000 wei",
+      "what": "DEPOSIT"
+     },
+     {
+      "at": 1795424700,
+      "note": "B-102: 300000000000000000 wei",
+      "what": "DEPOSIT"
+     },
+     {
+      "at": 1795424700,
+      "note": "B-103: 300000000000000000 wei",
+      "what": "DEPOSIT"
+     },
+     {
+      "at": 1795428100,
+      "note": "COMPLETED B-102 PENDING",
+      "what": "READING"
+     },
+     {
+      "at": 1795428700,
+      "note": "COMPLETED B-102 PENDING",
+      "what": "READING"
+     },
+     {
+      "at": 1795428700,
+      "note": "B-102 confirmed",
+      "what": "WINNER"
+     },
+     {
+      "at": 1795428700,
+      "note": "0 wei to the creditor, 600000000000000000 wei back to 2 bidder(s) (auction won by B-102: losing deposit back); withdraw with withdraw()",
+      "what": "CREDIT"
+     },
+     {
+      "at": 1795452100,
+      "note": "no confirmed payment of the balance within balance_seconds of the win",
+      "what": "SETTLED"
+     },
+     {
+      "at": 1795452100,
+      "note": "300000000000000000 wei to the creditor, 0 wei back to 0 bidder(s) (no confirmed payment of the balance in time: the deposit is forfeited); withdraw with withdraw()",
+      "what": "CREDIT"
+     }
+    ],
+    "money": {
+     "deposited": "900000000000000000",
+     "held": "0",
+     "refunded": "600000000000000000",
+     "to_creditor": "300000000000000000"
+    },
+    "readings": 2,
+    "run": null,
+    "settled_reason": "no confirmed payment of the balance within balance_seconds of the win",
+    "state": "SETTLED",
+    "terms": {
+     "auction_id": "EA-24117",
+     "balance_seconds": 21600,
+     "confirm_seconds": 600,
+     "creditor": "0x2bd806c97F0e00aF1a1fC3328fA763a9269723C8",
+     "deposit": 300000000000000000,
+     "deposits_close": 1795428000,
+     "property_ref": "Unit 4B, 12 Larkspur Row, Velmora",
+     "record_url": "https://auctions.example.org/auction/EA-24117",
+     "refund_by": 1795471200
+    },
+    "winner": "B-102",
+    "winner_at": 1795428700
+   }
+  ],
+  [
+   "300000000000000000",
+   "300000000000000000",
+   "0",
+   "300000000000000000"
+  ],
+  {
+   "auctions": 1,
+   "credited": "900000000000000000",
+   "locked": "0"
+  }
+ ],
+ "suspended after the win": [
+  [
+   {
+    "bidders": {},
+    "clock": 1795424400,
+    "created_at": 1795424400,
+    "creditor": "0x2bd806c97F0e00aF1a1fC3328fA763a9269723C8",
+    "digest": "ddabcaa2a08c75984f52fa07a62e6646e75aaa77565e77436e8c984d404965dc",
+    "id": "1",
+    "log": [
+     {
+      "at": 1795424400,
+      "note": "deposit 300000000000000000 wei, deposits close at 1795428000",
+      "what": "OPENED"
+     }
+    ],
+    "money": {
+     "deposited": "0",
+     "held": "0",
+     "refunded": "0",
+     "to_creditor": "0"
+    },
+    "readings": 0,
+    "run": null,
+    "settled_reason": "",
+    "state": "OPEN",
+    "terms": {
+     "auction_id": "EA-24117",
+     "balance_seconds": 21600,
+     "confirm_seconds": 600,
+     "creditor": "0x2bd806c97F0e00aF1a1fC3328fA763a9269723C8",
+     "deposit": 300000000000000000,
+     "deposits_close": 1795428000,
+     "property_ref": "Unit 4B, 12 Larkspur Row, Velmora",
+     "record_url": "https://auctions.example.org/auction/EA-24117",
+     "refund_by": 1795471200
+    },
+    "winner": "",
+    "winner_at": 0
+   },
+   {
+    "auction": {
+     "bidders": {
+      "B-101": {
+       "addr": "0x81b637d8fCD2C6da6359E6963113a1170de795e4",
+       "at": 1795424700,
+       "held": "300000000000000000"
+      }
+     },
+     "clock": 1795424700,
+     "created_at": 1795424400,
+     "creditor": "0x2bd806c97F0e00aF1a1fC3328fA763a9269723C8",
+     "digest": "ddabcaa2a08c75984f52fa07a62e6646e75aaa77565e77436e8c984d404965dc",
+     "id": "1",
+     "log": [
+      {
+       "at": 1795424400,
+       "note": "deposit 300000000000000000 wei, deposits close at 1795428000",
+       "what": "OPENED"
+      },
+      {
+       "at": 1795424700,
+       "note": "B-101: 300000000000000000 wei",
+       "what": "DEPOSIT"
+      }
+     ],
+     "money": {
+      "deposited": "300000000000000000",
+      "held": "300000000000000000",
+      "refunded": "0",
+      "to_creditor": "0"
+     },
+     "readings": 0,
+     "run": null,
+     "settled_reason": "",
+     "state": "OPEN",
+     "terms": {
+      "auction_id": "EA-24117",
+      "balance_seconds": 21600,
+      "confirm_seconds": 600,
+      "creditor": "0x2bd806c97F0e00aF1a1fC3328fA763a9269723C8",
+      "deposit": 300000000000000000,
+      "deposits_close": 1795428000,
+      "property_ref": "Unit 4B, 12 Larkspur Row, Velmora",
+      "record_url": "https://auctions.example.org/auction/EA-24117",
+      "refund_by": 1795471200
+     },
+     "winner": "",
+     "winner_at": 0
+    },
+    "ok": true
+   },
+   {
+    "auction": {
+     "bidders": {
+      "B-101": {
+       "addr": "0x81b637d8fCD2C6da6359E6963113a1170de795e4",
+       "at": 1795424700,
+       "held": "300000000000000000"
+      },
+      "B-102": {
+       "addr": "0xb9DD960c1753459a78115D3cB845a57d924b6877",
+       "at": 1795424700,
+       "held": "300000000000000000"
+      }
+     },
+     "clock": 1795424700,
+     "created_at": 1795424400,
+     "creditor": "0x2bd806c97F0e00aF1a1fC3328fA763a9269723C8",
+     "digest": "ddabcaa2a08c75984f52fa07a62e6646e75aaa77565e77436e8c984d404965dc",
+     "id": "1",
+     "log": [
+      {
+       "at": 1795424400,
+       "note": "deposit 300000000000000000 wei, deposits close at 1795428000",
+       "what": "OPENED"
+      },
+      {
+       "at": 1795424700,
+       "note": "B-101: 300000000000000000 wei",
+       "what": "DEPOSIT"
+      },
+      {
+       "at": 1795424700,
+       "note": "B-102: 300000000000000000 wei",
+       "what": "DEPOSIT"
+      }
+     ],
+     "money": {
+      "deposited": "600000000000000000",
+      "held": "600000000000000000",
+      "refunded": "0",
+      "to_creditor": "0"
+     },
+     "readings": 0,
+     "run": null,
+     "settled_reason": "",
+     "state": "OPEN",
+     "terms": {
+      "auction_id": "EA-24117",
+      "balance_seconds": 21600,
+      "confirm_seconds": 600,
+      "creditor": "0x2bd806c97F0e00aF1a1fC3328fA763a9269723C8",
+      "deposit": 300000000000000000,
+      "deposits_close": 1795428000,
+      "property_ref": "Unit 4B, 12 Larkspur Row, Velmora",
+      "record_url": "https://auctions.example.org/auction/EA-24117",
+      "refund_by": 1795471200
+     },
+     "winner": "",
+     "winner_at": 0
+    },
+    "ok": true
+   },
+   {
+    "auction": {
+     "bidders": {
+      "B-101": {
+       "addr": "0x81b637d8fCD2C6da6359E6963113a1170de795e4",
+       "at": 1795424700,
+       "held": "300000000000000000"
+      },
+      "B-102": {
+       "addr": "0xb9DD960c1753459a78115D3cB845a57d924b6877",
+       "at": 1795424700,
+       "held": "300000000000000000"
+      },
+      "B-103": {
+       "addr": "0x4444444444444444444444444444444444444444",
+       "at": 1795424700,
+       "held": "300000000000000000"
+      }
+     },
+     "clock": 1795424700,
+     "created_at": 1795424400,
+     "creditor": "0x2bd806c97F0e00aF1a1fC3328fA763a9269723C8",
+     "digest": "ddabcaa2a08c75984f52fa07a62e6646e75aaa77565e77436e8c984d404965dc",
+     "id": "1",
+     "log": [
+      {
+       "at": 1795424400,
+       "note": "deposit 300000000000000000 wei, deposits close at 1795428000",
+       "what": "OPENED"
+      },
+      {
+       "at": 1795424700,
+       "note": "B-101: 300000000000000000 wei",
+       "what": "DEPOSIT"
+      },
+      {
+       "at": 1795424700,
+       "note": "B-102: 300000000000000000 wei",
+       "what": "DEPOSIT"
+      },
+      {
+       "at": 1795424700,
+       "note": "B-103: 300000000000000000 wei",
+       "what": "DEPOSIT"
+      }
+     ],
+     "money": {
+      "deposited": "900000000000000000",
+      "held": "900000000000000000",
+      "refunded": "0",
+      "to_creditor": "0"
+     },
+     "readings": 0,
+     "run": null,
+     "settled_reason": "",
+     "state": "OPEN",
+     "terms": {
+      "auction_id": "EA-24117",
+      "balance_seconds": 21600,
+      "confirm_seconds": 600,
+      "creditor": "0x2bd806c97F0e00aF1a1fC3328fA763a9269723C8",
+      "deposit": 300000000000000000,
+      "deposits_close": 1795428000,
+      "property_ref": "Unit 4B, 12 Larkspur Row, Velmora",
+      "record_url": "https://auctions.example.org/auction/EA-24117",
+      "refund_by": 1795471200
+     },
+     "winner": "",
+     "winner_at": 0
+    },
+    "ok": true
+   },
+   {
+    "auction": {
+     "bidders": {
+      "B-101": {
+       "addr": "0x81b637d8fCD2C6da6359E6963113a1170de795e4",
+       "at": 1795424700,
+       "held": "300000000000000000"
+      },
+      "B-102": {
+       "addr": "0xb9DD960c1753459a78115D3cB845a57d924b6877",
+       "at": 1795424700,
+       "held": "300000000000000000"
+      },
+      "B-103": {
+       "addr": "0x4444444444444444444444444444444444444444",
+       "at": 1795424700,
+       "held": "300000000000000000"
+      }
+     },
+     "clock": 1795428100,
+     "created_at": 1795424400,
+     "creditor": "0x2bd806c97F0e00aF1a1fC3328fA763a9269723C8",
+     "digest": "ddabcaa2a08c75984f52fa07a62e6646e75aaa77565e77436e8c984d404965dc",
+     "id": "1",
+     "log": [
+      {
+       "at": 1795424400,
+       "note": "deposit 300000000000000000 wei, deposits close at 1795428000",
+       "what": "OPENED"
+      },
+      {
+       "at": 1795424700,
+       "note": "B-101: 300000000000000000 wei",
+       "what": "DEPOSIT"
+      },
+      {
+       "at": 1795424700,
+       "note": "B-102: 300000000000000000 wei",
+       "what": "DEPOSIT"
+      },
+      {
+       "at": 1795424700,
+       "note": "B-103: 300000000000000000 wei",
+       "what": "DEPOSIT"
+      },
+      {
+       "at": 1795428100,
+       "note": "COMPLETED B-103 PENDING",
+       "what": "READING"
+      }
+     ],
+     "money": {
+      "deposited": "900000000000000000",
+      "held": "900000000000000000",
+      "refunded": "0",
+      "to_creditor": "0"
+     },
+     "readings": 1,
+     "run": {
+      "at": 1795428100,
+      "key": [
+       "COMPLETED",
+       "B-103",
+       "PENDING"
+      ]
+     },
+     "settled_reason": "",
+     "state": "OPEN",
+     "terms": {
+      "auction_id": "EA-24117",
+      "balance_seconds": 21600,
+      "confirm_seconds": 600,
+      "creditor": "0x2bd806c97F0e00aF1a1fC3328fA763a9269723C8",
+      "deposit": 300000000000000000,
+      "deposits_close": 1795428000,
+      "property_ref": "Unit 4B, 12 Larkspur Row, Velmora",
+      "record_url": "https://auctions.example.org/auction/EA-24117",
+      "refund_by": 1795471200
+     },
+     "winner": "",
+     "winner_at": 0
+    },
+    "ok": true,
+    "read": true,
+    "reading": {
+     "balance": "PENDING",
+     "kind": "READ",
+     "status": "COMPLETED",
+     "winner": "B-103"
+    }
+   },
+   {
+    "auction": {
+     "bidders": {
+      "B-101": {
+       "addr": "0x81b637d8fCD2C6da6359E6963113a1170de795e4",
+       "at": 1795424700,
+       "held": "0"
+      },
+      "B-102": {
+       "addr": "0xb9DD960c1753459a78115D3cB845a57d924b6877",
+       "at": 1795424700,
+       "held": "0"
+      },
+      "B-103": {
+       "addr": "0x4444444444444444444444444444444444444444",
+       "at": 1795424700,
+       "held": "300000000000000000"
+      }
+     },
+     "clock": 1795428700,
+     "created_at": 1795424400,
+     "creditor": "0x2bd806c97F0e00aF1a1fC3328fA763a9269723C8",
+     "digest": "ddabcaa2a08c75984f52fa07a62e6646e75aaa77565e77436e8c984d404965dc",
+     "id": "1",
+     "log": [
+      {
+       "at": 1795424400,
+       "note": "deposit 300000000000000000 wei, deposits close at 1795428000",
+       "what": "OPENED"
+      },
+      {
+       "at": 1795424700,
+       "note": "B-101: 300000000000000000 wei",
+       "what": "DEPOSIT"
+      },
+      {
+       "at": 1795424700,
+       "note": "B-102: 300000000000000000 wei",
+       "what": "DEPOSIT"
+      },
+      {
+       "at": 1795424700,
+       "note": "B-103: 300000000000000000 wei",
+       "what": "DEPOSIT"
+      },
+      {
+       "at": 1795428100,
+       "note": "COMPLETED B-103 PENDING",
+       "what": "READING"
+      },
+      {
+       "at": 1795428700,
+       "note": "COMPLETED B-103 PENDING",
+       "what": "READING"
+      },
+      {
+       "at": 1795428700,
+       "note": "B-103 confirmed",
+       "what": "WINNER"
+      },
+      {
+       "at": 1795428700,
+       "note": "0 wei to the creditor, 600000000000000000 wei back to 2 bidder(s) (auction won by B-103: losing deposit back); withdraw with withdraw()",
+       "what": "CREDIT"
+      }
+     ],
+     "money": {
+      "deposited": "900000000000000000",
+      "held": "300000000000000000",
+      "refunded": "600000000000000000",
+      "to_creditor": "0"
+     },
+     "readings": 2,
+     "run": null,
+     "settled_reason": "",
+     "state": "WON_PENDING",
+     "terms": {
+      "auction_id": "EA-24117",
+      "balance_seconds": 21600,
+      "confirm_seconds": 600,
+      "creditor": "0x2bd806c97F0e00aF1a1fC3328fA763a9269723C8",
+      "deposit": 300000000000000000,
+      "deposits_close": 1795428000,
+      "property_ref": "Unit 4B, 12 Larkspur Row, Velmora",
+      "record_url": "https://auctions.example.org/auction/EA-24117",
+      "refund_by": 1795471200
+     },
+     "winner": "B-103",
+     "winner_at": 1795428700
+    },
+    "ok": true,
+    "read": true,
+    "reading": {
+     "balance": "PENDING",
+     "kind": "READ",
+     "status": "COMPLETED",
+     "winner": "B-103"
+    }
+   },
+   {
+    "auction": {
+     "bidders": {
+      "B-101": {
+       "addr": "0x81b637d8fCD2C6da6359E6963113a1170de795e4",
+       "at": 1795424700,
+       "held": "0"
+      },
+      "B-102": {
+       "addr": "0xb9DD960c1753459a78115D3cB845a57d924b6877",
+       "at": 1795424700,
+       "held": "0"
+      },
+      "B-103": {
+       "addr": "0x4444444444444444444444444444444444444444",
+       "at": 1795424700,
+       "held": "300000000000000000"
+      }
+     },
+     "clock": 1795431000,
+     "created_at": 1795424400,
+     "creditor": "0x2bd806c97F0e00aF1a1fC3328fA763a9269723C8",
+     "digest": "ddabcaa2a08c75984f52fa07a62e6646e75aaa77565e77436e8c984d404965dc",
+     "id": "1",
+     "log": [
+      {
+       "at": 1795424400,
+       "note": "deposit 300000000000000000 wei, deposits close at 1795428000",
+       "what": "OPENED"
+      },
+      {
+       "at": 1795424700,
+       "note": "B-101: 300000000000000000 wei",
+       "what": "DEPOSIT"
+      },
+      {
+       "at": 1795424700,
+       "note": "B-102: 300000000000000000 wei",
+       "what": "DEPOSIT"
+      },
+      {
+       "at": 1795424700,
+       "note": "B-103: 300000000000000000 wei",
+       "what": "DEPOSIT"
+      },
+      {
+       "at": 1795428100,
+       "note": "COMPLETED B-103 PENDING",
+       "what": "READING"
+      },
+      {
+       "at": 1795428700,
+       "note": "COMPLETED B-103 PENDING",
+       "what": "READING"
+      },
+      {
+       "at": 1795428700,
+       "note": "B-103 confirmed",
+       "what": "WINNER"
+      },
+      {
+       "at": 1795428700,
+       "note": "0 wei to the creditor, 600000000000000000 wei back to 2 bidder(s) (auction won by B-103: losing deposit back); withdraw with withdraw()",
+       "what": "CREDIT"
+      },
+      {
+       "at": 1795431000,
+       "note": "SUSPENDED",
+       "what": "READING"
+      }
+     ],
+     "money": {
+      "deposited": "900000000000000000",
+      "held": "300000000000000000",
+      "refunded": "600000000000000000",
+      "to_creditor": "0"
+     },
+     "readings": 3,
+     "run": {
+      "at": 1795431000,
+      "key": [
+       "SUSPENDED"
+      ]
+     },
+     "settled_reason": "",
+     "state": "WON_PENDING",
+     "terms": {
+      "auction_id": "EA-24117",
+      "balance_seconds": 21600,
+      "confirm_seconds": 600,
+      "creditor": "0x2bd806c97F0e00aF1a1fC3328fA763a9269723C8",
+      "deposit": 300000000000000000,
+      "deposits_close": 1795428000,
+      "property_ref": "Unit 4B, 12 Larkspur Row, Velmora",
+      "record_url": "https://auctions.example.org/auction/EA-24117",
+      "refund_by": 1795471200
+     },
+     "winner": "B-103",
+     "winner_at": 1795428700
+    },
+    "ok": true,
+    "read": true,
+    "reading": {
+     "balance": "",
+     "kind": "READ",
+     "status": "SUSPENDED",
+     "winner": ""
+    }
+   },
+   {
+    "auction": {
+     "bidders": {
+      "B-101": {
+       "addr": "0x81b637d8fCD2C6da6359E6963113a1170de795e4",
+       "at": 1795424700,
+       "held": "0"
+      },
+      "B-102": {
+       "addr": "0xb9DD960c1753459a78115D3cB845a57d924b6877",
+       "at": 1795424700,
+       "held": "0"
+      },
+      "B-103": {
+       "addr": "0x4444444444444444444444444444444444444444",
+       "at": 1795424700,
+       "held": "0"
+      }
+     },
+     "clock": 1795431600,
+     "created_at": 1795424400,
+     "creditor": "0x2bd806c97F0e00aF1a1fC3328fA763a9269723C8",
+     "digest": "ddabcaa2a08c75984f52fa07a62e6646e75aaa77565e77436e8c984d404965dc",
+     "id": "1",
+     "log": [
+      {
+       "at": 1795424400,
+       "note": "deposit 300000000000000000 wei, deposits close at 1795428000",
+       "what": "OPENED"
+      },
+      {
+       "at": 1795424700,
+       "note": "B-101: 300000000000000000 wei",
+       "what": "DEPOSIT"
+      },
+      {
+       "at": 1795424700,
+       "note": "B-102: 300000000000000000 wei",
+       "what": "DEPOSIT"
+      },
+      {
+       "at": 1795424700,
+       "note": "B-103: 300000000000000000 wei",
+       "what": "DEPOSIT"
+      },
+      {
+       "at": 1795428100,
+       "note": "COMPLETED B-103 PENDING",
+       "what": "READING"
+      },
+      {
+       "at": 1795428700,
+       "note": "COMPLETED B-103 PENDING",
+       "what": "READING"
+      },
+      {
+       "at": 1795428700,
+       "note": "B-103 confirmed",
+       "what": "WINNER"
+      },
+      {
+       "at": 1795428700,
+       "note": "0 wei to the creditor, 600000000000000000 wei back to 2 bidder(s) (auction won by B-103: losing deposit back); withdraw with withdraw()",
+       "what": "CREDIT"
+      },
+      {
+       "at": 1795431000,
+       "note": "SUSPENDED",
+       "what": "READING"
+      },
+      {
+       "at": 1795431600,
+       "note": "SUSPENDED",
+       "what": "READING"
+      },
+      {
+       "at": 1795431600,
+       "note": "the auction was confirmed SUSPENDED after winner B-103",
+       "what": "SETTLED"
+      },
+      {
+       "at": 1795431600,
+       "note": "0 wei to the creditor, 300000000000000000 wei back to 1 bidder(s) (auction SUSPENDED after the win: the winner's deposit back); withdraw with withdraw()",
+       "what": "CREDIT"
+      }
+     ],
+     "money": {
+      "deposited": "900000000000000000",
+      "held": "0",
+      "refunded": "900000000000000000",
+      "to_creditor": "0"
+     },
+     "readings": 4,
+     "run": null,
+     "settled_reason": "the auction was confirmed SUSPENDED after winner B-103",
+     "state": "SETTLED",
+     "terms": {
+      "auction_id": "EA-24117",
+      "balance_seconds": 21600,
+      "confirm_seconds": 600,
+      "creditor": "0x2bd806c97F0e00aF1a1fC3328fA763a9269723C8",
+      "deposit": 300000000000000000,
+      "deposits_close": 1795428000,
+      "property_ref": "Unit 4B, 12 Larkspur Row, Velmora",
+      "record_url": "https://auctions.example.org/auction/EA-24117",
+      "refund_by": 1795471200
+     },
+     "winner": "B-103",
+     "winner_at": 1795428700
+    },
+    "ok": true,
+    "read": true,
+    "reading": {
+     "balance": "",
+     "kind": "READ",
+     "status": "SUSPENDED",
+     "winner": ""
+    }
+   }
+  ],
+  [
+   "0",
+   "300000000000000000",
+   "300000000000000000",
+   "300000000000000000"
+  ],
+  {
+   "auctions": 1,
+   "credited": "900000000000000000",
+   "locked": "0"
+  }
+ ]
+}

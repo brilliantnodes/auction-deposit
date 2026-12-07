@@ -19,7 +19,7 @@
 <main class="wrap">
   <section class="hero">
     <h1>Try it yourself: a property auction where the bid deposits settle themselves.</h1>
-    <p class="lede">At a property auction every bidder first lodges a deposit. Losing bidders wait for their money back, auctions are often cancelled or suspended, and some winners walk away. Nearly <strong>300,000</strong> property auctions are waiting in Greece, and only about <strong>1 in 5</strong> succeeds. Here every deposit waits in one escrow, and it moves only on what GenLayer validators read on the official auction record.</p>
+    <p class="lede">At a property auction every bidder first lodges a deposit. Unsuccessful bidders wait for their money back, auctions are often cancelled or suspended, and some winners walk away. In Greece only about <strong>1 in 7</strong> property auctions ends in a sale (14%, Q1 2026), and one property can be listed three or four times a year. Here every deposit waits in one escrow, and it moves only on what GenLayer validators read on the official auction record.</p>
     <p class="note">This page runs on <strong>GenLayer Studio</strong> with free temporary accounts kept in your browser. You play the creditor and two bidders. A whole auction takes about 20 to 35 minutes, most of it waiting for the auction to start. Fictional platform, property and bidders; test GEN only.</p>
   </section>
 
@@ -46,8 +46,10 @@
 
   <section id="start" class="panel">
     <h2>2. Open an auction (as the creditor)</h2>
-    <p class="small">Pick what the official record will show after the auction. The record page is published in advance by the fictional platform and changes on its own clock.</p>
+    <p class="small">First pick the contract version, then what happens after the auction. The record page (and, for v2, the court's decision) is published in advance by the fictional platform and changes on its own clock.</p>
+    <div class="stories" id="versions"></div>
     <div class="stories" id="stories"></div>
+    <p class="small">v2 stories use fictional Greek records and fictional court decisions watermarked «ΦΑΝΤΑΣΤΙΚΗ ΑΠΟΦΑΣΗ / FICTIONAL». A decision counts only if it names this auction, by its code or by its date; the demo's decisions name the date, so each story has one decision per day, shared by that day's visitor auctions (all about the same fictional property). <a href="../v2/">What changed in v2</a>.</p>
     <p class="small" id="slot-note"></p>
     <button type="button" id="btn-open">Open the auction</button>
   </section>
@@ -97,13 +99,14 @@
       <li><strong>Seen twice:</strong> a state counts once two readings stamped at least the confirmation time apart show it, after deposits close.</li>
       <li><strong>Outcomes:</strong> cancelled, suspended or no bidders refund everyone; completed with a pending balance refunds the unsuccessful bidders and holds the winner's deposit; paid in full sends it to the creditor as part of the price; buyer in default sends it as the penalty; no confirmed payment within the winner's window forfeits it; no outcome by the refund date refunds everyone.</li>
       <li><strong>Payouts are credits:</strong> each address withdraws its own.</li>
+      <li><strong>v2 adds:</strong> Greek records (accents and final sigma folded in code); court decisions read by the validators into a fixed form, with the land-registry code and the auction (its code or its date) checked exactly by code; the winner's deposit held through the objection period after payment.</li>
     </ul>
     <p class="small">Full rules and limits: <a href="https://github.com/brilliantnodes/auction-deposit#readme" target="_blank" rel="noopener noreferrer">README</a>. The contract's <code>get_rules()</code> returns them on chain.</p>
   </section>
 </main>
 
 <footer class="wrap foot">
-  <p>Fictional demo: every platform, bank, property and bidder is invented. Test GEN only. Not legal advice. Built on <a href="https://genlayer.com" target="_blank" rel="noopener noreferrer">GenLayer</a> by Brilliant Nodes. MIT licence.</p>
+  <p>Fictional demo: every platform, bank, court, property and bidder is invented. Test GEN only. Not legal advice. Built by Brilliant Nodes on GenLayer. MIT licence.</p>
   <p class="small" id="foot-contract"></p>
 </footer>
 <script type="module" src="./src/main.js"></script>

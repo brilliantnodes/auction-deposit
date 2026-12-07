@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Write the record pages for the site's "Try it yourself" section.
 
-    python tools/make_try_pages.py <out_dir> [--days 10] [--from <unix>]
+    python tools/make_try_pages.py <out_dir> [--days 10 | --to <unix>] [--from <unix>]
 
 A visitor runs one fictional auction on GenLayer Studio. Deposits close at a
 slot D (every 15 minutes, UTC) and the page for that slot changes on its own
@@ -70,16 +70,17 @@ def main():
     days = int(a[a.index("--days") + 1]) if "--days" in a else 10
     start = int(a[a.index("--from") + 1]) if "--from" in a else int(datetime.now(timezone.utc).timestamp())
     first = (start // SLOT + 1) * SLOT
+    last = int(a[a.index("--to") + 1]) if "--to" in a else first + days * 86400 - SLOT
     mr.states = states  # page_html builds its schedule from this
     n = 0
-    for d in range(first, first + days * 86400, SLOT):
+    for d in range(first, last + 1, SLOT):
         for story in STORIES:
             c = case(story, d)
             p = out / "record" / "try" / story / f"{c['auction_id'].lower()}.html"
             p.parent.mkdir(parents=True, exist_ok=True)
             p.write_text(mr.page_html(c, d, "studio"))
             n += 1
-    print(json.dumps({"pages": n, "first_slot": first, "last_slot": first + days * 86400 - SLOT}))
+    print(json.dumps({"pages": n, "first_slot": first, "last_slot": last}))
 
 
 if __name__ == "__main__":

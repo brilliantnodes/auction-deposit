@@ -92,17 +92,24 @@ v2
      operative part. Code checks that the sentence and the KAEK stand in the
      operative part (after the last "ΓΙΑ ΤΟΥΣ ΛΟΓΟΥΣ ΑΥΤΟΥΣ" / "FOR THESE
      REASONS") of its own copy, that the KAEK has the form of 12 digits
-     (optionally /n/n for a flat), that the auction code and the date stand
-     on the page, reads the date itself (18/12/2026, «18 Δεκεμβρίου 2026»,
-     ...), and validators must agree exactly on every field. Code alone
-     derives the effect: the decision moves money only if its KAEK equals the
-     terms' KAEK exactly, it identifies THIS auction (it names this auction's
-     code, or, if it names no code, an auction date equal to the day deposits
-     close in Greek time), it covers this auction's scope, and it is
-     unconditional. A decision about another auction of the same property (an
+     (optionally /n/n for a flat), that the auction code stands on the page
+     and the date in the operative part (each as a whole token: 8/12/2026
+     does not match inside 18/12/2026), reads the date itself (18/12/2026,
+     «18 Δεκεμβρίου 2026», ...), and validators must agree exactly on every
+     field. Code alone derives the effect: the decision moves money only if
+     its KAEK equals the terms' KAEK exactly, it identifies THIS auction (it
+     names this auction's code, or, if it names no code, an auction date
+     equal to the terms' auction_day), it covers this auction's scope, and it
+     is unconditional. auction_day is the day the auction is held, in Greek
+     time. In Greek e-auctions bidders must declare participation, after
+     paying the guarantee, by 15:00 two working days before the auction day
+     (art. 959 §5 ΚΠολΔ), so deposits close before the auction: a real
+     deployment sets auction_day itself; left empty it is the day deposits
+     close, as in the demo. A decision about another auction of the same property (an
      earlier or later date, another code) or one that identifies no auction
      moves nothing:
-       grants a suspension  -> before the balance is paid, every deposit back
+       grants a suspension  -> every deposit back, until the record has
+                               shown the auction completed (it went ahead)
        grants an annulment  -> every deposit back, the winner's too, until the
                                winner's deposit is final
        rejects or dismisses an annulment objection -> a pending objection ends
@@ -110,7 +117,11 @@ v2
        another auction, no auction identified, a rejected suspension) ->
        nothing moves.
      Like a record state, a ruling counts once the same reading of the same
-     address is seen twice, in readings stamped confirm_seconds apart.
+     address is seen twice, in readings stamped confirm_seconds apart. One
+     page is one address: a ruling_url must be written in its plain form
+     (lower-case host; no %-escapes, no empty, "." or ".." path segments, no
+     trailing "/"), and r.html, r.htm, r and x/index.html, x count as the
+     same address.
   C. THE OBJECTION HOLD (hold_seconds > 0). When "Paid in full" is confirmed
      the winner's deposit is not credited at once: it is HELD. The objection
      period (hold_seconds) runs from the confirmed registration of the award
@@ -131,14 +142,18 @@ v2
           applies does not count;
        3. a confirmed annulling ruling refunds everyone, the winner too,
           whatever the record says ("Paid in full" included);
-       4. a confirmed suspending ruling refunds everyone before the balance
-          is confirmed paid; once it is (HELD) it moves nothing;
+       4. a confirmed suspending ruling refunds everyone while the auction
+          is OPEN and the record has not shown it completed; once the record
+          has shown the auction completed (it went ahead, so a suspension
+          the court lifted cannot undo it), and while HELD, it moves nothing;
        5. the record: v1.1's rules; while HELD, a confirmed "Cancelled"
           refunds everyone, "Suspended" and "No bidders" move nothing, an
           objection pending extends the hold, an objection dismissed ends it;
        6. rulings that move nothing never block a later one (at most
           MAX_RULING_RUNS rulings wait for their second reading; one that
-          would move nothing gives way to a new one); among rulings, the
+          would move nothing in the auction's current state gives way to a
+          new one: a suspension once the auction went ahead or while HELD, an
+          objection ruling while no objection is pending); among rulings, the
           first confirmed one that moves money decides.
      The demo compresses months into minutes.
 """
@@ -287,6 +302,8 @@ ORDINAL_ENDINGS = _folded(("ης", "η", "ην", "th", "st", "nd", "rd"))
 MAX_DATE_TEXT = 60
 MIN_QUOTE = 12
 MAX_RULING_RUNS = 8
+MAX_AUCTION_DAY_AFTER_CLOSE = 31  # days: auction_day is at most this long after the day deposits close
+RULING_PATH_CHARS = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-._~/"
 KAEK_DIGITS = 12
 PAGE_BEGIN = "=====PAGE BEGIN====="
 PAGE_END = "=====PAGE END====="
@@ -335,6 +352,35 @@ def _url_problem(url: str, hosts: list) -> str:
     if "/" not in url.split("://", 1)[1]:
         return "record_url must point to the auction's own page"
     return ""
+
+
+def _ruling_url_problem(url: str) -> str:
+    """v2: a ruling address in its plain form, so one page cannot be read
+    under several addresses (each would hold its own waiting slot)."""
+    rest = url.split("://", 1)[1]
+    host, _sep, path = rest.partition("/")
+    if host != host.lower():
+        return "ruling_url's host must be written in lower case"
+    if path == "" or path.endswith("/"):
+        return "ruling_url must name the decision's own page, with no trailing /"
+    if any(c not in RULING_PATH_CHARS for c in path):
+        return "ruling_url's path may use only letters, digits, - . _ ~ and / (no %-escapes)"
+    if any(seg in ("", ".", "..") for seg in path.split("/")):
+        return "ruling_url must not contain empty, . or .. path segments"
+    return ""
+
+
+def _ruling_slot(url: str) -> str:
+    """v2: the page a ruling address names. Web hosts serve one page under
+    several addresses: r.html, r.htm and r, and x/index.html, x/index and x.
+    They count as one address (one waiting slot, one run of readings)."""
+    for end in (".html", ".htm"):
+        if url.endswith(end):
+            url = url[: -len(end)]
+            break
+    if url.endswith("/index"):
+        url = url[: -len("/index")]
+    return url
 
 
 def _text_problem(value, label: str, max_len: int) -> str:
@@ -765,8 +811,17 @@ def _greek_day(ts: int) -> str:
 
 
 def _auction_day(t: dict) -> str:
-    """This auction's date: the day deposits close (the auction's start), in Greek time."""
-    return _greek_day(t["deposits_close"])
+    """This auction's date (YYYY-MM-DD, Greek calendar): the terms'
+    auction_day, or for terms without one the day deposits close, in Greek
+    time (art. 959 §5 ΚΠολΔ closes participation at 15:00 two working days
+    before the auction day, so a real deployment sets auction_day)."""
+    return t.get("auction_day") or _greek_day(t["deposits_close"])
+
+
+def _is_ymd(d) -> bool:
+    """A real calendar date written YYYY-MM-DD."""
+    return (isinstance(d, str) and len(d) == 10 and d[4] == "-" and d[7] == "-" and all(c in DIGITS for c in d[:4] + d[5:7] + d[8:])
+            and _ymd(d[:4], int(d[5:7]), d[8:]) == d)
 
 
 def _ymd(y: str, m: int, d: str) -> str:
@@ -889,8 +944,9 @@ def _interpret_ruling(ans: dict, page: str) -> dict:
     date = ""
     d_raw = _norm(ans.get("auction_date"))
     if auction == "" and d_raw != "":
-        # only a decision that prints no auction code is matched by its date
-        if len(d_raw) > MAX_DATE_TEXT or d_raw not in page_n:
+        # only a decision that prints no auction code is matched by its date; the
+        # date must stand in the operative part as a whole token, like the KAEK
+        if len(d_raw) > MAX_DATE_TEXT or not _token_on_page(op, d_raw):
             return {"kind": "NO_READING", "reason": "R2_NOT_ANCHORED"}
         found = _dates_in(d_raw)
         if len(found) != 1:
@@ -1021,6 +1077,14 @@ def _v2_terms_problem(t: dict) -> str:
         return "longstop_seconds must be at least hold_seconds plus two confirmation periods"
     if t["hold_from"] not in HOLD_FROM:
         return "hold_from must be registration or payment"
+    d = t["auction_day"]
+    if d != "":
+        if t["kaek"] == "":
+            return "auction_day needs a kaek"
+        if not _is_ymd(d):
+            return "auction_day must be a date written YYYY-MM-DD (or empty: the day deposits close, Greek time)"
+        if not _greek_day(t["deposits_close"]) <= d <= _greek_day(t["deposits_close"] + MAX_AUCTION_DAY_AFTER_CLOSE * 86400):
+            return f"auction_day must be on or after the day deposits close (Greek time), at most {MAX_AUCTION_DAY_AFTER_CLOSE} days later"
     return ""
 
 
@@ -1238,6 +1302,24 @@ def _confirm_held(t: dict, s: dict, key: list, at: int, pays: list) -> None:
         _log(s, at, "IGNORED", f"{' '.join(key)} while the paid winner's deposit is held")
 
 
+def _went_ahead(s: dict) -> bool:
+    """v2: the record has shown this auction completed (one agreed reading
+    after deposits closed is enough), so the auction went ahead."""
+    return bool(s.get("went_ahead")) or s["state"] in ("WON_PENDING", "HELD")
+
+
+def _moves_money(s: dict, effect: str) -> bool:
+    """v2: would a confirmed ruling with this effect move money in the
+    auction's current state? (precedence rules 3, 4 and 6)"""
+    if effect == "ANNULS":
+        return True
+    if effect == "SUSPENDS":
+        return s["state"] == "OPEN" and not _went_ahead(s)
+    if effect == "CLEARS_OBJECTION":
+        return s["state"] == "HELD" and s["objection"] == "PENDING"
+    return False
+
+
 def _confirm_ruling(t: dict, s: dict, effect: str, why: str, at: int, pays: list) -> None:
     """v2: what a confirmed ruling does (precedence: see the top of the file)."""
     if effect == "ANNULS":
@@ -1246,6 +1328,8 @@ def _confirm_ruling(t: dict, s: dict, effect: str, why: str, at: int, pays: list
         _close(s, at, f"a confirmed court ruling annulled the auction{after}")
     elif effect == "SUSPENDS" and s["state"] == "HELD":
         _log(s, at, "IGNORED", "a suspension after the balance was paid: the award stands, the hold runs on")
+    elif effect == "SUSPENDS" and _went_ahead(s):
+        _log(s, at, "IGNORED", "a suspension after the record showed the auction completed: it went ahead, so the suspension moves nothing")
     elif effect == "SUSPENDS":
         after = f" after winner {s['winner']}" if s["winner"] else ""
         _refund_all(s, pays, "a confirmed ruling suspended the auction: every deposit back")
@@ -1259,7 +1343,7 @@ def _confirm_ruling(t: dict, s: dict, effect: str, why: str, at: int, pays: list
 
 
 def _ruling_key(url: str, r: dict) -> list:
-    return [url, r["outcome"], r["type"], r["conditional"], r["scope"], r["share"], r["kaek"], r["auction"], r["date"]]
+    return [_ruling_slot(url), r["outcome"], r["type"], r["conditional"], r["scope"], r["share"], r["kaek"], r["auction"], r["date"]]
 
 
 def _apply_ruling(t: dict, s: dict, url: str, r: dict, at: int, pays: list) -> None:
@@ -1275,25 +1359,26 @@ def _apply_ruling(t: dict, s: dict, url: str, r: dict, at: int, pays: list) -> N
     if at >= _due(t, s):
         _log(s, at, "IGNORED", "a ruling stamped at or after the deadline")
         return
+    slot = _ruling_slot(url)
     key = _ruling_key(url, r)
     effect, why = _ruling_effect(t, r)
     runs = s["rulings"]
-    run = runs.get(url)
+    run = runs.get(slot)
     if run is not None and run["key"] == key:
         if at - run["at"] >= t["confirm_seconds"]:
-            del runs[url]
+            del runs[slot]
             _log(s, at, "RULING", f"confirmed: {effect} ({why})")
             _confirm_ruling(t, s, effect, why, at, pays)
         return
     if run is None and len(runs) >= MAX_RULING_RUNS:
-        # a waiting ruling that moves nothing gives way (the oldest first), so it never blocks a later one
-        idle = sorted((x["at"], u) for u, x in runs.items() if x["effect"] == "NONE")
+        # a waiting ruling that would move nothing in the current state gives way (the oldest first), so it never blocks a later one
+        idle = sorted((x["at"], u) for u, x in runs.items() if not _moves_money(s, x["effect"]))
         if not idle:
             _log(s, at, "IGNORED", f"already {MAX_RULING_RUNS} rulings that would move money waiting for a second reading")
             return
         del runs[idle[0][1]]
-        _log(s, at, "RULING", "a waiting ruling that moves nothing gave way to a new one")
-    runs[url] = {"key": key, "at": at, "effect": effect}
+        _log(s, at, "RULING", "a waiting ruling that would move nothing now gave way to a new one")
+    runs[slot] = {"key": key, "at": at, "effect": effect, "url": url}
 
 
 def _apply_reading(t: dict, s: dict, r: dict, at: int, pays: list) -> None:
@@ -1315,6 +1400,8 @@ def _apply_reading(t: dict, s: dict, r: dict, at: int, pays: list) -> None:
     if key == []:
         s["run"] = None
         return
+    if key[0] == "COMPLETED" and "rulings" in s and not s.get("went_ahead"):
+        s["went_ahead"] = at  # v2: the record shows the auction completed: a suspension can no longer undo it
     run = s["run"]
     if run is not None and run["key"] == key:
         if at - run["at"] >= t["confirm_seconds"]:
@@ -1326,7 +1413,7 @@ def _apply_reading(t: dict, s: dict, r: dict, at: int, pays: list) -> None:
 
 # ---------------------------------------------------------- the ruling probe
 # Generated by tools/probes/make_ruling_probe.py from contracts/auction_deposit_v2.py
-# (sha256 117c8a0b4bb408cac8d7d77516c2eaee33fca29a4b2248718367285680350fba). Everything above this line is v2's source, unchanged.
+# (sha256 9712c1f81da33d81ffd2ec401bfe6ed82b3a109d2d75086cf8a16b8249cb3612). Everything above this line is v2's source, unchanged.
 
 
 class RulingProbe(gl.Contract):

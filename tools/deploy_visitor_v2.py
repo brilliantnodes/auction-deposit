@@ -4,7 +4,8 @@
     LIVE_KEY_DIR=/home/claude/ic-keys-auctiondeposit /home/claude/live-venv/bin/python tools/deploy_visitor_v2.py [key file tag] > examples/try/<record>.json
 
 The first v2 visitor contract (0xDA9A…2835, 6 Dec 2026) used the tag ad-visitor-v2; the one deployed after the audit of
-7 Dec 2026 uses ad-visitor-v2c (record: examples/try/visitor-v2c-deploy.json).
+7 Dec 2026 uses ad-visitor-v2c (record: examples/try/visitor-v2c-deploy.json); the one after the second audit
+(0xe5E3…a455, 8 Dec 2026) uses ad-visitor-v2e (record: examples/try/visitor-v2e-deploy.json).
 
 The v2 source as committed, deployed with the GitHub Pages host as its only record and ruling host and a
 60-second minimum confirmation (the v1.1 visitor contract is tools/deploy_visitor.py). Since late

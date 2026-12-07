@@ -273,7 +273,7 @@ def effect(r: dict, terms: dict = None) -> str:
     e = r["expect"]
     if e["kaek"] == "" or e["kaek"] != t["kaek"] or (e["auction"] and e["auction"] != t["auction_id"]):
         return "NONE"
-    if not e["auction"] and e["date"] != greek_day(t["deposits_close"]):
+    if not e["auction"] and e["date"] != (t.get("auction_day") or greek_day(t["deposits_close"])):
         return "NONE"  # no auction code, and no date or another date: not this auction
     if e["type"] == "ANNULMENT" and e["outcome"] in ("REJECTS", "INADMISSIBLE"):
         return "CLEARS_OBJECTION"

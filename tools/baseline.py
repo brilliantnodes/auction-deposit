@@ -26,6 +26,10 @@ the auction must be identified: every auction code in the operative part must
 be the escrow's, and with no code there, the escrow's auction date (in any of
 the forms the contract reads) must be written in the operative part.
 
+After the second audit (7 Dec 2026) the fair and tuned verb tables fold
+case and accents, so a sentence-case verb («Ακυρώνει») counts like the
+capitals; the as-first-published verb table keeps its capitals-only rule.
+
 Tuned versions: the fair rules plus seven phrases a rule-writer would add
 after seeing the first set's traps (υπό τον όρο, εφόσον, εγγυοδοσία, εξ
 αδιαιρέτου, ποσοστό, εν μέρει, μόνο ως προς): any of them turns a SUSPENDS
@@ -71,16 +75,22 @@ def word_list(text: str, terms: dict, check=kaek_on_page) -> str:
     return "NONE"
 
 
-def verb_table(text: str, terms: dict, check=kaek_on_page) -> str:
+def verb_table(text: str, terms: dict, check=kaek_on_page, fold_case=False) -> str:
+    """As first published the verbs must be in capitals (ΑΚΥΡΩΝΕΙ); the fair and
+    tuned versions fold case and accents first, so «Ακυρώνει» counts too (the
+    second audit of 7 Dec 2026 found that capitals-only hid three misses)."""
     if not check(text, terms):
         return "NONE"
     raw = operative(text)
     words = set(w.strip(".,;:·()«»\"'") for w in raw.split())
-    if "ΑΚΥΡΩΝΕΙ" in words:
+    if fold_case:
+        words = set(fold(w) for w in words)
+    verbs = ("ακυρωνει", "αναστελλει", "απορριπτει") if fold_case else ("ΑΚΥΡΩΝΕΙ", "ΑΝΑΣΤΕΛΛΕΙ", "ΑΠΟΡΡΙΠΤΕΙ")
+    if verbs[0] in words:
         return "ANNULS"
-    if "ΑΝΑΣΤΕΛΛΕΙ" in words:
+    if verbs[1] in words:
         return "SUSPENDS"
-    if "ΑΠΟΡΡΙΠΤΕΙ" in words and "ανακοπ" in fold(raw):
+    if verbs[2] in words and "ανακοπ" in fold(raw):
         return "CLEARS_OBJECTION"
     return "NONE"
 
@@ -145,12 +155,12 @@ def code_checks(text: str, terms: dict) -> bool:
     codes = _codes(op)
     if codes:
         return codes == {terms["auction_id"].upper()}
-    return greek_day(terms["deposits_close"]) in _dates(op)
+    return (terms.get("auction_day") or greek_day(terms["deposits_close"])) in _dates(op)
 
 
 def tuned(rule):
     def f(text: str, terms: dict) -> str:
-        got = rule(text, terms, check=code_checks)
+        got = rule(text, terms, check=code_checks, **({"fold_case": True} if rule is verb_table else {}))
         if got in ("SUSPENDS", "ANNULS") and any(w in fold(operative(text)) for w in SEVEN):
             return "NONE"
         return got
@@ -161,7 +171,7 @@ METHODS = {
     "word_list": lambda t, x: word_list(t, x),
     "verb_table": lambda t, x: verb_table(t, x),
     "word_list_fair": lambda t, x: word_list(t, x, check=code_checks),
-    "verb_table_fair": lambda t, x: verb_table(t, x, check=code_checks),
+    "verb_table_fair": lambda t, x: verb_table(t, x, check=code_checks, fold_case=True),
     "word_list_tuned": tuned(word_list),
     "verb_table_tuned": tuned(verb_table),
 }

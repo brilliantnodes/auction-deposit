@@ -207,7 +207,7 @@ def test_eight_rulings_that_move_nothing_do_not_block_a_ninth_that_does(env):
     a = rread(env, *SUSPENSION, CLOSE + 200, url=late)["auction"]
     assert late in a["rulings_waiting"] and len(a["rulings_waiting"]) == 8 and urls(1)[0] not in a["rulings_waiting"]  # the oldest gave way
     assert a["rulings_waiting"][late]["effect"] == "SUSPENDS"
-    assert any(x["note"] == "a waiting ruling that moves nothing gave way to a new one" for x in a["log"])
+    assert any(x["note"] == "a waiting ruling that would move nothing now gave way to a new one" for x in a["log"])
     a = rread(env, *SUSPENSION, CLOSE + 200 + C, url=late)["auction"]
     assert a["state"] == "SETTLED" and claim(env, env.b1) == DEP
 

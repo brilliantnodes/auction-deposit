@@ -43,7 +43,7 @@
 <h2>The problem: a deposit for a sale that may never happen</h2>
 <p>When a bank or loan servicer forecloses on a property, the property is usually sold at a public auction. In Greece these judicial auctions are held on an electronic platform, and a bidder may bid only after lodging a bid security [1]. The security is typically 30% of the starting price, and the winner must pay the full price within 10 working days of the award [2]. Banks selling repossessed property on their own e-auctions follow a similar pattern: the bank's published terms ask for 10% of the reserve price, paid into the bank's escrow account or covered by a bank guarantee [3].</p>
 <p>The volume is large and the success rate low. Nearly 300,000 auction listings are waiting in Greece, repeats of the same property included, and only about one in seven auctions succeeds now (14% in the first quarter of 2026; one in five is the IMF's average over four years) [4]. In 2025 there were 67,443 auction notices for about 30,000 properties, but only 9,876 transfers (Landea data, reported by PowerGame.gr, February 2026). Behind them sits a wider stock of bad loans: Europe's largest banks held €373 billion of non-performing exposures in mid-2025 [5]. (That figure is the stock of bad loans, not the value of the properties at auction.)</p>
-<p>So most deposits are lodged for an auction that will end without a sale: it is cancelled, suspended by a court, adjourned, or attracts no bids. Even when a sale happens, every losing bidder's money has to come back, and the winner's deposit must either count towards the price or, if the winner fails to pay, be kept as a penalty.</p>
+<p>So most deposits are lodged for an auction that will end without a sale: it is cancelled, suspended by a court, adjourned, or attracts no bids. Even when a sale happens, every unsuccessful bidder's money has to come back, and the winner's deposit must either count towards the price or, if the winner fails to pay, be kept as a penalty.</p>
 <h2>Current practice and its limits</h2>
 <p>Today each of these outcomes is handled by whoever holds the money: the notary, the platform's account, or the selling bank itself. This works, but it has three costs.</p>
 <ol>
@@ -65,11 +65,11 @@
 <tbody>
 <tr>
 <td>Completed, winner named, balance shown paid in full</td>
-<td>Losing bidders are refunded; the winner's deposit goes to the creditor as part of the price.</td>
+<td>Unsuccessful bidders are refunded; the winner's deposit goes to the creditor as part of the price.</td>
 </tr>
 <tr>
 <td>Completed, winner shown in default</td>
-<td>Losing bidders are refunded; the winner's deposit goes to the creditor as the penalty.</td>
+<td>Unsuccessful bidders are refunded; the winner's deposit goes to the creditor as the penalty.</td>
 </tr>
 <tr>
 <td>Completed, but no payment shown within the winner's payment window</td>
@@ -126,7 +126,7 @@
 <li>A bidder code links a payment address to a bidder only because the bidder says so. Someone could take a code first; this blocks the real bidder from the escrow but gains nothing.</li>
 <li>"Seen twice" is measured by when readings are sent, not by when each validator looked.</li>
 <li>After a winner is confirmed, a payment shown in words the rules do not know, or a record page that goes offline, counts as no payment: the winner's deposit is forfeited when its payment window closes.</li>
-<li>The phrase list is in English. A record in Greek would currently read as unclear and refund everyone at the long stop.</li>
+<li>In v1.1 the phrase list is in English, so a Greek record reads as unclear. v2 (December 2026) also reads Greek records; a record in any other language still reads as unclear, and then nothing moves until a deadline.</li>
 </ul>
 <h2>Further research</h2>
 <ul>

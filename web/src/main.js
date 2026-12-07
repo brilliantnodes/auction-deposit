@@ -13,7 +13,7 @@ const studioFees = async (w) => { const f = await w.estimateTransactionFees(); r
 // confirmation 60 s. Record pages: tools/make_try_pages.py.
 // Two visitor contracts: v1.1 (English record) and v2 (Greek record, court ruling, objection hold;
 // tools/deploy_visitor_v2.py, record and ruling host brilliantnodes.github.io; pages: tools/make_try2_pages.py).
-const CONTRACTS = { v11: "0x01bdF97620fFdAe7391df6f98ba8889604d852F0", v2: "0xE7195Fd35181Cd5AECb9950Ad31C2F882e2fb2BA" }; // earlier: v1 0xf19d1C798A3D6DBd5D73F60F001A41C630cf15c0; v2 before the audit of 7 Dec 2026 0xDA9A315AAb9e4C39629f378624d42Ae68a6C2835
+const CONTRACTS = { v11: "0x01bdF97620fFdAe7391df6f98ba8889604d852F0", v2: "0xB94593E12D90A08669A0aeae59A2144F966A0d5E" }; // earlier: v1 0xf19d1C798A3D6DBd5D73F60F001A41C630cf15c0; v2 before the audit of 7 Dec 2026 0xDA9A315AAb9e4C39629f378624d42Ae68a6C2835; 0xE7195Fd35181Cd5AECb9950Ad31C2F882e2fb2BA stalled on Studio
 let ver = (typeof localStorage !== "undefined" && localStorage.getItem("ad.ver")) === "v2" ? "v2" : "v11";
 const contract = () => CONTRACTS[ver];
 const EXPLORER = "https://explorer-studio.genlayer.com";
@@ -228,7 +228,7 @@ function nextStep2() {
   if (st === "suspension" || (st === "conditional" && !ruled) || (st === "annulled" && a.state === "HELD")) {
     const w = wait(rw && rw.at);
     if (w) return { text: `First reading of the court's decision recorded at ${hhmmss(rw.at)}. Read it again from ${hhmmss(w)} (in ${inWords(w - now)}) to confirm it.`, can: ["settle"] };
-    return { text: rw ? "Read the court's decision again to confirm what the first reading showed." : "Read the court's decision: every validator opens it, reads what the court ordered, and code checks the land-registry code exactly.", can: ["ruling", "settle"] };
+    return { text: rw ? "Read the court's decision again to confirm what the first reading showed." : "Read the court's decision: every validator opens it, reads what the court ordered, and code checks the land-registry code and the auction (here by its date) exactly.", can: ["ruling", "settle"] };
   }
   if (now < d + RESULT_AT) return { text: `The record changes at ${hhmmss(d + RESULT_AT)} (in ${inWords(d + RESULT_AT - now)}). Then read it twice, at least ${t.confirm_seconds} s apart.`, can: [] };
   const w = wait(a.run && a.run.at);

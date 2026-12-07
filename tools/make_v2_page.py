@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the v2 pages of the site from the repository's own records.
 
-    python3 tools/make_v2_page.py       # docs/v2/index.html and docs/v2/diff.html
+    python3 tools/make_v2_page.py       # docs/v2/index.html, diff.html and tests.html
 
 Inputs: examples/rulings/rulings.json and baseline.json (the fictional
 rulings and the rule baselines), examples/probes/ruling-probe-*.json (the
@@ -42,14 +42,23 @@ th{color:var(--text-secondary);font-weight:600}.small{font-size:13px;color:var(-
 .ok{font-weight:700}.no{font-weight:700}.timeline{display:flex;gap:4px;margin:12px 0;font-size:12px}.timeline div{flex:1;border-radius:6px;padding:8px;border:1px solid var(--line);background:var(--surface-1)}
 ol li,ul li{margin:4px 0}footer{max-width:1000px;margin:auto;padding:0 20px 40px;color:var(--text-secondary);font-size:13px}
 pre.diff{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;line-height:1.45;overflow-x:auto;background:var(--surface-1);border:1px solid var(--line);border-radius:8px;padding:10px;margin:0}
-pre.diff span{display:block;white-space:pre}pre.diff .h{color:var(--text-secondary);background:var(--bg)}
+pre.diff span{display:block;white-space:pre-wrap;overflow-wrap:anywhere;padding-left:1.2em;text-indent:-1.2em}pre.diff .h{color:var(--text-secondary);background:var(--bg)}
+.lede{font-size:17px}.big{font-size:20px;font-weight:700}
+@media (max-width:600px){
+header{padding:26px 16px 22px}header h1{font-size:24px}main{padding:14px 14px 50px}
+.brow{grid-template-columns:1fr 56px;gap:4px 10px;margin:14px 0}.brow>div:first-child{grid-column:1/-1;font-size:13px}
+table.stack,table.stack tbody,table.stack tr,table.stack th,table.stack td{display:block;width:100%!important}
+table.stack thead{display:none}table.stack tr{border-bottom:1px solid var(--line);padding:8px 0}table.stack th,table.stack td{border-bottom:none;padding:4px 2px}
+table.stack td[data-label]::before{content:attr(data-label);display:block;font-size:12px;font-weight:600;color:var(--text-secondary)}
+.timeline{flex-direction:column}.card{padding:12px}
+}
 """
 
 TIP_JS = """<script>
-(function(){var tip=document.getElementById('tip');document.querySelectorAll('.fill').forEach(function(el){
-function show(e){tip.innerHTML=el.getAttribute('data-tip');tip.style.display='block';var r=el.parentNode.parentNode.parentNode.getBoundingClientRect(),b=el.getBoundingClientRect();
-tip.style.left=Math.min(b.right-r.left+8,r.width-310)+'px';tip.style.top=(b.top-r.top-4)+'px';}
-el.addEventListener('mouseenter',show);el.addEventListener('focus',show);el.addEventListener('mouseleave',function(){tip.style.display='none'});el.addEventListener('blur',function(){tip.style.display='none'});});})();
+(function(){document.querySelectorAll('.fill').forEach(function(el){var box=el.closest('.chart'),tip=box.querySelector('.tip');
+function show(){tip.innerHTML=el.getAttribute('data-tip');tip.style.display='block';var r=box.getBoundingClientRect(),b=el.getBoundingClientRect();
+tip.style.left=Math.max(0,Math.min(b.right-r.left+8,r.width-310))+'px';tip.style.top=(b.bottom-r.top+4)+'px';}
+el.addEventListener('mouseenter',show);el.addEventListener('focus',show);el.addEventListener('click',show);el.addEventListener('mouseleave',function(){tip.style.display='none'});el.addEventListener('blur',function(){tip.style.display='none'});});})();
 </script>"""
 
 
@@ -58,11 +67,12 @@ def load(p, default=None):
     return json.loads(p.read_text()) if p.exists() else default
 
 
-def probes():
+def probes(set_name=None):
+    """Probe runs with a summary, optionally only those on one ruling set."""
     out = []
     for p in sorted((ROOT / "examples" / "probes").glob("ruling-probe-*.json")):
         d = json.loads(p.read_text())
-        if d.get("summary"):
+        if d.get("summary") and (set_name is None or d.get("set", "rulings.json") == set_name):
             out.append((p.name, d))
     return out
 
@@ -73,6 +83,11 @@ def mutation():
         return None
     m = re.search(r"(\d+) of (\d+) mutants caught \((\d+) from v1.1, (\d+) new in v2\)", p.read_text())
     return m.groups() if m else None
+
+
+def tests():
+    """Test counts from the runs, examples/test-counts.json (written from the pytest output)."""
+    return load("examples/test-counts.json", {})
 
 
 def head(title, desc):
@@ -89,66 +104,80 @@ def head(title, desc):
 """
 
 
-def changed_table(n_tests, mut):
+def changed_table(tc, mut):
+    v2n = tc.get("v2_suite_passed", "?")
     rows = [
         ("Record language", "English phrases only. A Greek record reads UNCLEAR, and everyone waits for the refund deadline.",
          "English and Greek. Code drops Greek accents and reads a final ς as σ before comparing, so «ΑΝΕΣΤΑΛΗ», «Ανεστάλη» and «ανεσταλη» match."),
         ("What validators read", "The auction record only.", "The auction record, and court decisions about the property: new call <code>read_ruling()</code>."),
         ("A court suspends the auction", "Money moves only when the platform's status word says «Suspended».",
-         "A confirmed, unconditional suspension for this land-registry code (KAEK) refunds everyone, even while the platform still says «Scheduled». A conditional one, a 50% share only, another property, another auction or a rejected application moves nothing."),
+         "A confirmed, unconditional suspension of this auction refunds everyone, even while the platform still says «Scheduled». It must name this property's land-registry code (KAEK) and this auction, by its code or by its date. A conditional one, a 50% share only, another property, another auction of the same property or a rejected application moves nothing."),
         ("The sale is annulled after payment", "Too late: the winner's deposit was already credited to the creditor.",
          "The winner's deposit is held through the objection period. A confirmed annulment refunds the winner too."),
         ("When the winner's deposit reaches the creditor", "As soon as «Paid in full» is seen twice.",
-         "When the objection period ends (counted from registration of the award summary). With an objection pending: at a ruling that ends it, or at the long stop. A hold of 0 is exactly v1.1."),
+         "When the objection period ends (counted from registration of the award summary). With an objection pending: at a ruling that ends it, or at the long stop. With no KAEK and a hold of 0, exactly v1.1."),
         ("When record, rulings and deadlines disagree", "Not defined (there were no rulings).", "A written precedence order, tested case by case."),
         ("Contract", "<code>contracts/auction_deposit.py</code>, unchanged byte for byte.",
          "<code>contracts/auction_deposit_v2.py</code>: new <code>read_ruling()</code>, a new HELD state, Greek tables, five new optional terms in <code>open_auction()</code>."),
         ("Tests", "259 tests; 150 of 150 mutants caught.",
-         f"{n_tests} new tests; the 259 v1.1 tests pass unchanged against v2" + (f"; {mut[0]} of {mut[1]} mutants caught" if mut else "") + "."),
+         f"{v2n} new test cases; the 259 v1.1 tests pass unchanged against v2" + (f"; {mut[0]} of {mut[1]} mutants caught" if mut else "") + "."),
         ("Limits list", "«The phrase tables are English: a record in Greek would read UNCLEAR.»", "Removed. New limits added: appeals, the ruling host, procedure not reviewed by a Greek lawyer."),
     ]
-    body = "\n".join(f'<tr><th>{E(a)}</th><td class="del"><span class="badge del">v1.1</span>{b}</td><td class="add"><span class="badge add">v2</span>{c}</td></tr>'
-                     for a, b, c in rows)
-    return f'<table><thead><tr><th style="width:18%"></th><th style="width:38%">Before (v1.1, accepted)</th><th>Now (v2)</th></tr></thead><tbody>{body}</tbody></table>'
+    body = "\n".join(f'<tr><th>{E(a)}</th><td class="del" data-label="Before (v1.1)"><span class="badge del">v1.1</span>{b}</td>'
+                     f'<td class="add" data-label="Now (v2)"><span class="badge add">v2</span>{c}</td></tr>' for a, b, c in rows)
+    return (f'<table class="stack"><thead><tr><th style="width:18%"></th><th style="width:38%">Before (v1.1, accepted)</th><th>Now (v2)</th></tr></thead>'
+            f'<tbody>{body}</tbody></table>')
 
 
-def chart(base, pr):
-    n = base["n"]
-    rows = [("Word list (no AI)", base["word_list_right"], n, "Looks for words like «suspends» or «annuls» in the operative part."),
-            ("Verb table (no AI)", base["verb_table_right"], n, "Reads the operative verbs in capitals (ΑΚΥΡΩΝΕΙ, ΑΝΑΣΤΕΛΛΕΙ, ΑΠΟΡΡΙΠΤΕΙ).")]
-    for name, d in pr:
-        s = d["summary"]
-        rows.append((f"GenLayer validators ({name.split('-')[-1].split('.')[0]})", s["effect_right"], s["readings"],
-                     f"{s['readings']} agreed readings on Studio; {s['exact']} also exactly right on every field."))
-    out = ['<div class="chart" role="img" aria-label="Share of rulings whose money effect each method gets right">']
+LABELS = {"word_list": ("Word list, as first published", "Looks for words like «suspends» or «annuls»; only checks the property code is somewhere on the page."),
+          "verb_table": ("Verb table, as first published", "Reads the operative verbs in capitals (ΑΚΥΡΩΝΕΙ, ΑΝΑΣΤΕΛΛΕΙ, ΑΠΟΡΡΙΠΤΕΙ); only checks the property code is somewhere on the page."),
+          "word_list_fair": ("Word list, with the contract's code checks", "Plus the same property-code and auction checks the contract applies to the AI's reading."),
+          "verb_table_fair": ("Verb table, with the contract's code checks", "Plus the same property-code and auction checks the contract applies to the AI's reading."),
+          "verb_table_tuned": ("Verb table, checks + 7 phrases", "Plus seven condition and share phrases written after seeing the first 26 decisions (υπό τον όρο, εφόσον, εγγυοδοσία, εξ αδιαιρέτου, ποσοστό, εν μέρει, μόνο ως προς).")}
+
+
+def bars(rows, aria):
+    out = [f'<div class="chart" role="img" aria-label="{E(aria)}">']
     for label, k, m, why in rows:
-        pct = 100 * k / m
+        pct = 100 * k / m if m else 0
         out.append(f'<div class="brow"><div>{E(label)}</div><div class="track"><div class="fill" tabindex="0" style="width:{pct:.1f}%" '
                    f'data-tip="<b>{E(label)}</b><br>{k} of {m} right ({pct:.0f}%)<br>{E(why)}"></div></div><div class="val">{k}/{m}</div></div>')
-    out.append('<div class="tip" id="tip"></div></div>')
+    out.append('<div class="tip"></div></div>')
     return "\n".join(out)
 
 
-def ruling_table(sett, base, pr):
+def chart(part, pr, methods=("word_list", "verb_table", "word_list_fair", "verb_table_fair", "verb_table_tuned")):
+    n = part["n"]
+    rows = [(LABELS[m][0] + " (no AI)", part[f"{m}_right"], n, LABELS[m][1]) for m in methods]
+    for name, d in pr:
+        s = d["summary"]
+        rows.append((f"GenLayer validators, run {d['tag']} (readings)", s["effect_right"], s["readings"],
+                     f"{s['readings']} agreed readings on Studio (each decision read {s['readings'] // n if n else '?'} times); {s['exact']} also exactly right on every field."))
+    return bars(rows, "Share of decisions (rules) or readings (validators) whose money effect each method gets right")
+
+
+def ruling_table(sett, part, pr):
     agreed = {}
     for _name, d in pr:
         for r in d["rows"]:
             agreed.setdefault(r["id"], []).append(r)
-    brow = {x["id"]: x for x in base["rows"]}
-    out = ['<table><thead><tr><th>Ruling (fictional)</th><th>Right effect</th><th>Word list</th><th>Verb table</th><th>Validators</th></tr></thead><tbody>']
+    brow = {x["id"]: x for x in part["rows"]}
+    out = ['<table class="stack"><thead><tr><th>Decision (fictional)</th><th>Right effect</th><th>Verb table + checks + 7 phrases</th><th>Word list + checks</th><th>Validators</th></tr></thead><tbody>']
     for r in sett["rulings"]:
         b = brow[r["id"]]
         mark = lambda got: f'<span class="ok">✓</span> {E(got)}' if got == r["effect"] else f'<span class="no">✗</span> {E(got)}'  # noqa: E731
         vs = agreed.get(r["id"], [])
-        vt = f'{sum(1 for x in vs if x["exact"])}/{len(vs)} exact' if vs else "not run"
+        vt = (f'{sum(1 for x in vs if x.get("effect_right"))}/{len(vs)} effect right, {sum(1 for x in vs if x["exact"])}/{len(vs)} exact'
+              if vs else "not run")
         out.append(f'<tr><td><a href="../{E(r["path"])}">{r["id"]}</a> {E(r["title"])}<div class="small">{E(r["trap"])}</div></td>'
-                   f'<td>{E(r["effect"])}</td><td>{mark(b["word_list"])}</td><td>{mark(b["verb_table"])}</td><td>{E(vt)}</td></tr>')
+                   f'<td data-label="Right effect">{E(r["effect"])}</td><td data-label="Verb table + checks + 7 phrases">{mark(b["verb_table_tuned"])}</td>'
+                   f'<td data-label="Word list + checks">{mark(b["word_list_fair"])}</td><td data-label="Validators">{E(vt)}</td></tr>')
     out.append("</tbody></table>")
     return "\n".join(out)
 
 
 def live_section():
-    runs = sorted((ROOT / "examples").glob("live-studio-v2-*.json"))
+    runs = sorted((ROOT / "examples").glob("live-studio-v2-*.json"), reverse=True)
     if not runs:
         return "<p class='small'>The live run's record is not published yet.</p>"
     out = []
@@ -157,11 +186,14 @@ def live_section():
         fin = rec.get("final") or {}
         res = fin.get("cases", {})
         n_pass = sum(1 for r in res.values() if r.get("pass"))
-        out.append(f'<h3>Run {E(rec["tag"])} on GenLayer Studio, from {E(rec.get("started_dubai", "")[:16])} Dubai</h3>')
-        out.append(f'<p class="small">{len(rec["steps"])} transactions after the seven deploys' + (f'; {n_pass} of {len(res)} cases ended as planned' if res else "; running")
+        n_c = len(rec.get("contracts", {}))
+        latest = p == runs[0]
+        out.append(f'<h3>Run {E(rec["tag"])} on GenLayer Studio, from {E(rec.get("started_dubai", "")[:16])} Dubai'
+                   + (" (after the audit; the current contract)" if latest else " (before the audit; earlier contract)") + "</h3>")
+        out.append(f'<p class="small">{len(rec["steps"])} transactions after the {n_c} deploys' + (f'; <b>{n_pass} of {len(res)} cases ended as planned</b>' if res else "; running")
                    + f'. Record: <a href="{REPO}/blob/main/examples/{p.name}">examples/{p.name}</a>; log in Dubai time: <a href="{REPO}/blob/main/PROGRESS.md">PROGRESS.md</a>.</p>')
         plan = load(f"examples/cases_v2-{rec['tag']}.json", {"cases": []})
-        out.append('<table><thead><tr><th>Case (fictional)</th><th>What happened</th><th>Outcome on chain</th></tr></thead><tbody>')
+        body = ['<table class="stack"><thead><tr><th>Case (fictional)</th><th>What happened</th><th>Outcome on chain</th></tr></thead><tbody>']
         for c in plan["cases"]:
             r = res.get(c["key"], {})
             got = r.get("got", {})
@@ -170,11 +202,11 @@ def live_section():
             links = f'<a href="../{E(c["record_path"])}">record</a>' + (f' · <a href="../{E(c["ruling"]["path"])}">ruling</a>' if c.get("ruling") else "")
             links += f' · <a href="{EXPL}/address/{E(addr)}">contract</a>' if addr else ""
             bal = f'<br>contract balance at the end: {E(r["balance"])} wei' if r.get("balance") is not None else ""
-            out.append(f'<tr><td><b>{E(c["title"])}</b><div class="small">{E(c["auction_id"])} · {links}</div></td><td class="small">{E(c["plain"])}</td>'
-                       f'<td class="small"><b>{E(ok)}</b><br>{E(got.get("reason", ""))}{bal}</td></tr>')
-        out.append("</tbody></table>")
+            body.append(f'<tr><td><b>{E(c["title"])}</b><div class="small">{E(c["auction_id"])} · {links}</div></td><td class="small" data-label="What happened">{E(c["plain"])}</td>'
+                        f'<td class="small" data-label="Outcome on chain"><b>{E(ok)}</b><br>{E(got.get("reason", ""))}{bal}</td></tr>')
+        body.append("</tbody></table>")
         steps = [s for s in rec["steps"] if s.get("fn") in ("read_record", "read_ruling", "settle", "withdraw") or s.get("case") == "refused open"]
-        out.append('<details><summary class="small">Every reading, ruling, settle and withdrawal (Dubai time)</summary><table><thead><tr><th>Sent (Dubai)</th><th>Case</th><th>Call</th><th>Result</th><th>Tx</th></tr></thead><tbody>')
+        det = ['<details><summary class="small">Every reading, ruling, settle and withdrawal (Dubai time)</summary><table class="stack"><thead><tr><th>Sent (Dubai)</th><th>Case</th><th>Call</th><th>Result</th><th>Tx</th></tr></thead><tbody>']
         for s in sorted(steps, key=lambda x: x.get("sent_utc", "")):
             r = s.get("result") or {}
             what = ""
@@ -184,54 +216,82 @@ def live_section():
                     what = " ".join(str(v) for v in (x.get("status"), x.get("winner"), x.get("balance"), x.get("registration"), x.get("objection")) if v) if x.get("kind") == "READ" else x.get("reason", "")
                 elif r.get("ruling"):
                     x = r["ruling"]
-                    what = (f'{x.get("outcome")} {x.get("type")}{" conditional" if x.get("conditional") else ""} {x.get("scope")} KAEK {x.get("kaek") or "-"} → {r.get("effect")}'
+                    what = (f'{x.get("outcome")} {x.get("type")}{" conditional" if x.get("conditional") else ""} {x.get("scope")} KAEK {x.get("kaek") or "-"}'
+                            f'{" auction " + (x.get("auction") or x.get("date") or "-") if "date" in x else ""} → {r.get("effect")}'
                             if x.get("kind") == "READ" else x.get("reason", ""))
                 elif r.get("error"):
                     what = r["error"]
                 if r.get("state"):
                     what += f' · {r["state"]}'
             tx = s.get("tx") or ""
-            out.append(f'<tr><td class="mono">{E(s.get("sent_dubai", "")[11:])}</td><td>{E(s["case"])}</td><td class="mono">{E(s["fn"])}</td>'
-                       f'<td class="small">{E(str(s.get("status")))} · {E(what)}</td><td class="mono">' + (f'<a href="{EXPL}/tx/{E(tx)}">{E(tx[:10])}</a>' if tx else "") + "</td></tr>")
-        out.append("</tbody></table></details>")
+            det.append(f'<tr><td class="mono">{E(s.get("sent_dubai", "")[11:])}</td><td data-label="Case">{E(s["case"])}</td><td class="mono" data-label="Call">{E(s["fn"])}</td>'
+                       f'<td class="small" data-label="Result">{E(str(s.get("status")))} · {E(what)}</td><td class="mono" data-label="Tx">' + (f'<a href="{EXPL}/tx/{E(tx)}">{E(tx[:10])}</a>' if tx else "") + "</td></tr>")
+        det.append("</tbody></table></details>")
+        if latest:
+            out += body + det
+        else:
+            out.append('<details><summary class="small">Show the earlier run</summary>' + "\n".join(body + det) + "</details>")
     return "\n".join(out)
+
+
+def ai_section(sett, hset, base):
+    pr1, prh = probes("rulings.json"), probes("heldout.json")
+    old = [(n, d) for n, d in pr1 if d["tag"] in ("g1", "g2")]
+    new1 = [(n, d) for n, d in pr1 if d["tag"] not in ("g1", "g2")]
+    h = base["heldout"]
+
+    def tot(pr, key):
+        return sum(d["summary"][key] for _n, d in pr), sum(d["summary"]["readings"] for _n, d in pr)
+
+    hx, hn = tot(prh, "effect_right")
+    he, _ = tot(prh, "exact")
+    g3x, g3n = tot(new1, "effect_right")
+    ox, on = tot(old, "exact")
+    head_line = (f"On {h['n']} new decisions written after the audit, GenLayer's validators got the money effect right in <b>{hx} of {hn}</b> readings "
+                 f"({100 * hx / hn:.0f}%); the best rule list got {h['verb_table_tuned_right']} of {h['n']} decisions ({100 * h['verb_table_tuned_right'] / h['n']:.0f}%)."
+                 if hn else "The held-out run has not been published yet.")
+    return f"""
+<h2>Why it needs AI, tested fairly</h2>
+<p class="lede">{head_line}</p>
+<p>How we got there. We first wrote 26 fictional Greek court decisions about one flat and compared simple rules with the validators. The independent audit of 7 Dec 2026 found that test too easy: the rules were not given the same property-code checks the contract gives the AI, the AI's instructions contained the very words the trick decisions turned on, and a rule list with seven extra phrases, written after seeing the 26, gets all 26 right. So we (1) published the fairer rules, (2) removed those words from the AI's instructions, and (3) wrote {h["n"]} new decisions with fresh wording, fixed what each should do before any run, and ran the rules and the validators on them. The results are below as they came out.</p>
+<h3>New decisions, written after the audit (held out)</h3>
+<div class="card">{chart(h, prh)}
+<p class="small">Rule bars count decisions; validator bars count agreed readings (every decision read twice). Exactly right on every field (outcome, type, condition, share, land-registry code, auction code or date): {he} of {hn} readings. Hover or tap a bar for details.</p></div>
+<div class="card" style="overflow-x:auto">{ruling_table(hset, h, prh)}</div>
+<h3>The first 26 decisions</h3>
+<div class="card">{chart(base, new1 + old)}
+<p class="small">On these 26 the seven-phrase rule list is perfect by construction: it was written after seeing them. Runs g1 and g2 (6 Dec) used the first AI instructions, which named the trick words ({ox} of {on} readings exactly right); run g3 uses the instructions without them ({g3x} of {g3n} effects right).</p></div>
+<details><summary class="small">Decision by decision (first 26)</summary><div class="card" style="overflow-x:auto">{ruling_table(sett, base, new1 + old)}</div></details>
+<p class="small">Fine print. The held-out decisions were written by the same team that wrote the contract and the rules, so they are not independent; their expected readings were committed (commit 9f4b25d) before the run. Day-1 gate, set before the first run: at least 90% of agreed readings exactly the expected reading. Scripts: <a href="{REPO}/blob/main/tools/baseline.py">tools/baseline.py</a>, <a href="{REPO}/blob/main/tools/make_heldout.py">tools/make_heldout.py</a>, records in <a href="{REPO}/tree/main/examples/probes">examples/probes</a>.</p>
+"""
 
 
 def index():
     sett = load("examples/rulings/rulings.json")
+    hset = load("examples/rulings/heldout.json")
     base = load("examples/rulings/baseline.json")
-    pr = probes()
     mut = mutation()
-    n_tests = sum(len(re.findall(r"^def test_", p.read_text(), re.M)) for p in (ROOT / "tests" / "v2").glob("test_*.py"))
-    gate = ""
-    if pr:
-        tot = sum(d["summary"]["readings"] for _n, d in pr)
-        ex = sum(d["summary"]["exact"] for _n, d in pr)
-        gate = f"{ex} of {tot} readings exactly right ({100 * ex / tot:.0f}%)"
-    rulings_list = " · ".join(f'<a href="../{E(r["path"])}">{r["id"]}</a>' for r in sett["rulings"])
+    tc = tests()
+    rulings_list = " · ".join(f'<a href="../{E(r["path"])}">{r["id"]}</a>' for r in sett["rulings"] + hset["rulings"])
     return head("AuctionDeposit v2: the ruling moves the deposit", "What changed in AuctionDeposit v2: Greek records, court rulings read by GenLayer validators, and an objection hold. Fictional; test GEN; not legal advice.") + f"""
 <header><div class="w">
 <h1>AuctionDeposit v2: the ruling moves the deposit</h1>
 <p><b>We continue building on GenLayer.</b> At a Greek property auction, a bidder's deposit can hang on a judge's order written in Greek legal language, and only about 1 in 7 auctions ends in a sale.</p>
-<p>v2 reads the auction record in Greek and reads the judge's order too. Several independent AI validators must agree on what the order does and which property it covers; plain code checks the property's land-registry number exactly; the winner's deposit waits through the objection period before it reaches the creditor.</p>
+<p>v2 reads the auction record in Greek and reads the judge's order too. Several independent AI validators must agree on what the order does, which property and which auction it covers; plain code checks the property's land-registry number and the auction exactly; the winner's deposit waits through the objection period before it reaches the creditor.</p>
 <span class="pill">Fictional court, platform, parties and properties</span><span class="pill">Test GEN only</span><span class="pill">Not legal advice</span>
-<p class="small" style="margin-top:12px"><a href="../">Back to AuctionDeposit (v1.1 site)</a> · <a href="diff.html">Code diff v1.1 → v2</a> · <a href="{REPO}/compare/717ab88...main">Compare on GitHub</a> · <a href="{REPO}/blob/main/contracts/auction_deposit_v2.py">Contract v2</a> · <a href="{REPO}/blob/main/PROGRESS.md">Progress log</a> · <a href="{REPO}/blob/main/MILESTONE.md">Milestone summary</a> · <a href="../app/">Try v2 yourself</a></p>
+<p class="small" style="margin-top:12px"><a href="../">Back to AuctionDeposit (v1.1 site)</a> · <a href="diff.html">Code diff v1.1 → v2</a> · <a href="tests.html">What changed in the tests</a> · <a href="{REPO}/compare/v1.1-accepted...v2-code">Code-only compare on GitHub</a> · <a href="{REPO}/blob/main/contracts/auction_deposit_v2.py">Contract v2</a> · <a href="{REPO}/blob/main/PROGRESS.md">Progress log</a> · <a href="{REPO}/blob/main/MILESTONE.md">Milestone summary</a> · <a href="../app/">Try v2 yourself</a></p>
 </div></header>
 <main>
 <h2>What changed in v2</h2>
-<p>Red is how the accepted version (v1.1) behaves; green is v2. The v1.1 contract file is not touched: v2 is a new file, and an auction opened with v1.1's arguments behaves exactly as v1.1.</p>
-<div class="card" style="overflow-x:auto">{changed_table(n_tests, mut)}</div>
-
-<h2>Why it needs AI: a word list gets these wrong</h2>
-<p>We wrote {len(sett["rulings"])} fictional Greek court decisions about one flat (KAEK {E(sett["terms"]["kaek"])}, auction {E(sett["terms"]["auction_id"])}). For each one we fixed in advance what it does to the deposit. Then we compared two simple rules without AI against GenLayer's validators on Studio. The bars count decisions whose money effect each method gets right.</p>
-<div class="card">{chart(base, pr)}
-<p class="small">Day-1 gate, set before the run: at least 90% of the validators' agreed readings must be exactly the expected reading on every field (outcome, type, condition, scope, share, KAEK, auction code). Result: {E(gate) or "not run yet"}. Hover a bar for details; the table below is the same data, decision by decision.</p></div>
-<p>The four cases a word list cannot see: the same «ΑΝΑΣΤΕΛΛΕΙ» (suspends) with and without a guarantee condition (r01, r02); an order that covers only a 50% share (r03, r12); a rejected suspension application that still contains the word «αναστολή» (r04, r08); and an order about a different property whose code appears in the reasons (r06, r20).</p>
-<div class="card" style="overflow-x:auto">{ruling_table(sett, base, pr)}</div>
+<p>Red is how the accepted version (v1.1) behaves; green is v2. The v1.1 contract file is not touched: v2 is a new file, and an auction opened with v1.1's arguments behaves exactly as v1.1 on every record v1.1 can read.</p>
+<div class="card">{changed_table(tc, mut)}</div>
+{ai_section(sett, hset, base)}
+<h2>Which auction a decision is about</h2>
+<p>A property can be auctioned several times. A decision moves money only if it names this property's land-registry code and identifies this auction: by its e-auction code, or, if it prints no code, by the auction's date (the day deposits close, in Greek time). A suspension of an earlier auction of the same flat, or one that names no auction at all, moves nothing. Live run v2c reads exactly such a decision, a 2025 suspension of the same flat with no code, and nothing moves.</p>
 
 <h2>The objection hold</h2>
 <div class="timeline"><div><b>Paid in full</b><br>seen twice: the winner's deposit is <b>held</b>, not paid out</div><div><b>Registration</b><br>of the award summary seen twice: the objection period starts (60 days in law; minutes in the demo)</div><div><b>Objection pending?</b><br>the hold runs on until a ruling or the long stop</div><div><b>End</b><br>period over, objection rejected, or long stop: the deposit goes to the creditor. Annulment confirmed: everyone is refunded</div></div>
-<p>This copies reality rather than adding friction: in Greek procedure the price is not handed to the creditor at once either; it is deposited until the distribution among creditors is settled. At the long stop the deposit goes to the creditor, because the award stands until a court annuls it.</p>
+<p>This copies reality rather than adding friction: in Greek procedure the price is not handed to the creditor at once either; it is deposited until the distribution among creditors is settled. At the long stop the deposit goes to the creditor, because the award stands until a court annuls it. The period starts when the registration line is seen twice, not on the date the line prints. Once a confirmed ruling has ended an objection, a record that still shows it pending does not re-open it.</p>
 <h3>What wins when they disagree (highest first)</h3>
 <ol>
 <li>Money already paid out stays paid out: a settled auction reads nothing more.</li>
@@ -239,16 +299,16 @@ def index():
 <li>A confirmed annulment refunds everyone, the winner too, whatever the record says («Paid in full» included).</li>
 <li>A confirmed suspension refunds everyone before the payment is confirmed; once the deposit is held, it moves nothing.</li>
 <li>The record: v1.1's rules; while held, «Cancelled» refunds everyone, «Suspended» and «No bidders» move nothing, an objection pending extends the hold, an objection dismissed ends it.</li>
-<li>Rulings that move nothing never block a later one; among rulings, the first confirmed one that moves money decides.</li>
+<li>Rulings that move nothing never block a later one: at most 8 rulings wait for their second reading, and one that would move nothing gives way to a new one. Among rulings, the first confirmed one that moves money decides.</li>
 </ol>
-<p class="small">Each line has its own test in <a href="{REPO}/blob/main/tests/v2/test_v2_precedence.py">tests/v2/test_v2_precedence.py</a>.</p>
+<p class="small">Each line has its own test in <a href="{REPO}/blob/main/tests/v2/test_v2_precedence.py">tests/v2/test_v2_precedence.py</a> and <a href="{REPO}/blob/main/tests/v2/test_v2_audit2.py">tests/v2/test_v2_audit2.py</a>.</p>
 
 <h2>Live on GenLayer Studio</h2>
-<p>Seven fictional auctions, each in its own v2 contract: six with Greek records, one English control with hold 0 (exactly v1.1). Time is compressed: the 60-day objection period is 15 minutes, and «seen twice» means two readings at least 5 minutes apart.</p>
+<p>Fictional auctions, each in its own v2 contract, with Greek records and one English control with hold 0 (exactly v1.1). Time is compressed: the 60-day objection period is 15 minutes, and «seen twice» means two readings at least 5 minutes apart.</p>
 {live_section()}
 
 <h2>The fictional decisions</h2>
-<p class="small">Every page is watermarked «ΦΑΝΤΑΣΤΙΚΗ ΑΠΟΦΑΣΗ / FICTIONAL»: invented court (Single-Member Court of First Instance of Velmora), invented parties (initials only), invented properties and land-registry codes. {rulings_list}</p>
+<p class="small">Every page is watermarked «ΦΑΝΤΑΣΤΙΚΗ ΑΠΟΦΑΣΗ / FICTIONAL»: invented court (Single-Member Court of First Instance of Velmora), invented parties (initials only), invented properties and land-registry codes (from 7 Dec 2026 they start with 00, a prefix we have not found in use). {rulings_list}</p>
 
 <h2>Limits</h2>
 <ul>
@@ -256,9 +316,10 @@ def index():
 <li>Appeals: v2 treats a confirmed first-instance annulment as final. Some routes allow an appeal; that is not modelled.</li>
 <li>Many suspensions are not court rulings (out-of-court debt settlement, creditor withdrawals). The record's status still covers those, as in v1.1.</li>
 <li>Greek first-instance rulings are not published online in a consistent way, and published copies hide the land-registry code. A real deployment needs the notary or the platform to attach the ruling to the auction record. In the demo the ruling host is the same site as the record, so the escrow trusts that one host.</li>
-<li>A ruling whose operative part prints no land-registry code moves nothing. Not every property is fully registered with the cadastre yet.</li>
+<li>A ruling whose operative part prints no land-registry code moves nothing; so does one that names neither this auction's code nor its date. An auction adjourned to a new date keeps its first date in the terms, so a decision naming only the new date moves nothing (the record still decides).</li>
 <li>Conditional, partial and share-only orders move nothing: the record (or a person) decides what happens next.</li>
-<li>The Greek phrase tables are written for this demo and have not been checked against real platform wording.</li>
+<li>The Greek phrase tables are written for this demo and have not been checked against real platform wording. Look-alike letters from another script read as unclear.</li>
+<li>The held-out decisions were written by the same team as the contract; an independent set would be a stronger test.</li>
 <li>Test GEN only; fictional demo; not legal advice.</li>
 </ul>
 </main>
@@ -280,9 +341,59 @@ def diff_page():
         lines.append(f'<span class="{cls}">{E(x) or " "}</span>')
     return head("AuctionDeposit: code diff v1.1 → v2", "Line-by-line difference between the accepted contract v1.1 and v2.") + f"""
 <header><div class="w"><h1>Code diff: v1.1 → v2</h1>
-<p>Every line v2 adds (green) or changes (red, then green) in the contract. {adds} lines added, {dels} lines changed or removed. The v1.1 file itself stays as it is in the repository.</p>
-<p class="small"><a href="./">What changed in v2, in plain words</a> · <a href="{REPO}/compare/717ab88...main">Compare on GitHub</a></p></div></header>
+<p>Every line v2 adds (green) or changes (red, then green) in the contract. {adds} lines added, {dels} lines changed or removed. The v1.1 file itself stays as it is in the repository. Long lines wrap.</p>
+<p class="small"><a href="./">What changed in v2, in plain words</a> · <a href="tests.html">What changed in the tests</a> · <a href="{REPO}/compare/v1.1-accepted...v2-code">Code-only compare on GitHub</a></p></div></header>
 <main><pre class="diff">{"".join(lines)}</pre></main>
+<footer>Built by Brilliant Nodes on GenLayer. Fictional demo; test GEN only; not legal advice.</footer>
+</div></body></html>
+"""
+
+
+def _git(*args):
+    import subprocess
+    return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True).stdout
+
+
+def tests_page():
+    """What changed in the tests: the v1.1 suite (unchanged but for reading the build path), the v2 suite file by file, and the
+    tests added after the audit of 7 Dec 2026, as diffs."""
+    tc = tests()
+    v11 = _git("diff", "717ab88", "HEAD", "--", "tests/direct")
+    rows = []
+    for p in sorted((ROOT / "tests" / "v2").glob("test_*.py")):
+        src = p.read_text()
+        n = len(re.findall(r"^def test_", src, re.M))
+        doc = (src.split('"""')[1].strip().split("\n\n")[0].replace("\n", " ") if src.startswith('"""') else "")
+        rows.append(f'<tr><td><a href="{REPO}/blob/main/tests/v2/{p.name}"><code>{p.name}</code></a></td><td data-label="Test functions">{n}</td>'
+                    f'<td class="small" data-label="What it checks">{E(doc[:400])}</td></tr>')
+    audit = _git("diff", "631ff88", "HEAD", "--", "tests")
+
+    def pre(d):
+        out = []
+        for x in d.splitlines():
+            cls = "h" if x.startswith(("@@", "+++", "---", "diff ", "index ", "new file")) else ("add" if x.startswith("+") else ("del" if x.startswith("-") else ""))
+            out.append(f'<span class="{cls}">{E(x) or " "}</span>')
+        return '<pre class="diff">' + "".join(out) + "</pre>"
+
+    counts = ""
+    if tc:
+        counts = (f'<p class="big">v2 suite: {E(str(tc.get("v2_suite_passed")))} test cases pass ({E(str(tc.get("v2_functions")))} test functions). '
+                  f'v1.1 suite against v2: {E(str(tc.get("v11_on_v2")))}. GenVM v0.6: {E(str(tc.get("v06")))}.</p>')
+    return head("AuctionDeposit v2: what changed in the tests", "The v1.1 tests, the v2 tests and the tests added after the audit, as diffs.") + f"""
+<header><div class="w"><h1>What changed in the tests</h1>
+<p>GitHub's full compare view stops at 300 files, and most changed files are generated record pages, so the test changes are shown here instead.</p>
+<p class="small"><a href="./">What changed in v2</a> · <a href="diff.html">Contract diff</a> · <a href="{REPO}/compare/v1.1-accepted...v2-code">Code-only compare on GitHub</a> (contracts, tests, tools; no generated pages)</p></div></header>
+<main>
+{counts}
+<h2>1. The v1.1 suite (tests/direct): unchanged</h2>
+<p>Since the accepted v1.1 (commit 717ab88) the only change to the v1.1 tests is that two files read which build to test from an environment variable, so the same tests also run against v2 and on GenVM v0.6. No assertion changed. The whole diff:</p>
+<div class="card">{pre(v11) if v11.strip() else "<p>No change.</p>"}</div>
+<h2>2. The v2 suite (tests/v2), file by file</h2>
+<div class="card"><table class="stack"><thead><tr><th>File</th><th>Test functions</th><th>What it checks</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>
+<h2>3. Tests changed or added after the audit of 7 Dec 2026</h2>
+<p>Diff of <code>tests/</code> from the audited commit (631ff88) to now: the new files <code>test_v2_audit2.py</code> (every audit fix, and a test for each of the auditor's five surviving mutants) and <code>test_v2_try2.py</code> (the Try it v2 stories rehearsed), and the existing tests adjusted to the new reading field (the auction date) and the new end-of-hold reasons.</p>
+<div class="card">{pre(audit)}</div>
+</main>
 <footer>Built by Brilliant Nodes on GenLayer. Fictional demo; test GEN only; not legal advice.</footer>
 </div></body></html>
 """
@@ -292,7 +403,8 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "index.html").write_text(index())
     (OUT / "diff.html").write_text(diff_page())
-    print(json.dumps({"pages": ["docs/v2/index.html", "docs/v2/diff.html"]}))
+    (OUT / "tests.html").write_text(tests_page())
+    print(json.dumps({"pages": ["docs/v2/index.html", "docs/v2/diff.html", "docs/v2/tests.html"]}))
 
 
 if __name__ == "__main__":

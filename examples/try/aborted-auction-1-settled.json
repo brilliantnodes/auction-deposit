@@ -1,0 +1,25 @@
+{
+ "contract": "0xDA9A315AAb9e4C39629f378624d42Ae68a6C2835",
+ "auction": "1",
+ "auction_code": "TRY2-A-2612062145",
+ "settle_tx": "0x2825af654e7b690e1c7099f72451e7978c0369171b2857530a13c449a0de494f",
+ "status": "ACCEPTED",
+ "execution": "SUCCESS",
+ "state": "SETTLED",
+ "settled_reason": "no confirmed outcome by refund_by",
+ "money": {
+  "deposited": "1000000000000000000",
+  "held": "0",
+  "refunded": "1000000000000000000",
+  "to_creditor": "0"
+ },
+ "totals_after": {
+  "auctions": 3,
+  "credited": "1000000000000000000",
+  "locked": "0"
+ },
+ "claimable_by_bidder": "1000000000000000000",
+ "at_utc": "2026-12-07 06:21:14",
+ "at_dubai": "2026-12-07 10:21:14",
+ "note": "The first try of the headless click-through (6 Dec) left auction #1 open with B-201's 1 test GEN locked. settle() refunded it: locked is now 0. The refund is credited to B-201's temporary browser account, whose key was made in a throwaway headless browser and not kept, so nobody can withdraw it: 1 test GEN stays credited on the old visitor contract. Test GEN only."
+}

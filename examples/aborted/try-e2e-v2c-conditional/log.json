@@ -1,0 +1,155 @@
+[
+ {
+  "t": 1796624834,
+  "what": "accounts",
+  "creditor": "0x8F39B5A8F36E9225b9d811ccE4220FA9bb12D132",
+  "b1": "0x9b5a66bf376F5339Af675804037d02074d58dbAA",
+  "b2": "0x0B8F23A1D3241bFF79A33a868d4B142890F7C783"
+ },
+ {
+  "t": 1796624835,
+  "what": "slot",
+  "note": "Auction TRY2-K-2612070645 starts at 06:45 UTC (your time 10:45:00 AM, in 17 min 45 s); deposits close then. See its record page \u00b7 the court's decision (fictional)."
+ },
+ {
+  "t": 1796624845,
+  "what": "open",
+  "note": "Accepted by a majority of validators."
+ },
+ {
+  "t": 1796624845,
+  "what": "auction",
+  "title": "Auction #1: TRY2-K-2612070645",
+  "next": "Lodge the deposits before 06:45:00 UTC (in 17 min 37 s)."
+ },
+ {
+  "t": 1796624854,
+  "what": "deposit Bidder 1",
+  "note": "Accepted by a majority of validators."
+ },
+ {
+  "t": 1796624863,
+  "what": "deposit Bidder 2",
+  "note": "Accepted by a majority of validators."
+ },
+ {
+  "t": 1796624864,
+  "what": "tx",
+  "step": "B-202 lodges the deposit",
+  "note": "Accepted by a majority of validators.",
+  "state": "OPEN"
+ },
+ {
+  "t": 1796624864,
+  "what": "waiting",
+  "next": "Both deposits are in. The auction starts at 06:45:00 UTC (in 17 min 18 s)."
+ },
+ {
+  "t": 1796624985,
+  "what": "waiting",
+  "next": "Both deposits are in. The auction starts at 06:45:00 UTC (in 15 min 18 s)."
+ },
+ {
+  "t": 1796625105,
+  "what": "waiting",
+  "next": "Both deposits are in. The auction starts at 06:45:00 UTC (in 13 min 18 s)."
+ },
+ {
+  "t": 1796625225,
+  "what": "waiting",
+  "next": "Both deposits are in. The auction starts at 06:45:00 UTC (in 11 min 18 s)."
+ },
+ {
+  "t": 1796625345,
+  "what": "waiting",
+  "next": "Both deposits are in. The auction starts at 06:45:00 UTC (in 9 min 18 s)."
+ },
+ {
+  "t": 1796625466,
+  "what": "waiting",
+  "next": "Both deposits are in. The auction starts at 06:45:00 UTC (in 7 min 18 s)."
+ },
+ {
+  "t": 1796625586,
+  "what": "waiting",
+  "next": "Both deposits are in. The auction starts at 06:45:00 UTC (in 5 min 18 s)."
+ },
+ {
+  "t": 1796625706,
+  "what": "waiting",
+  "next": "Both deposits are in. The auction starts at 06:45:00 UTC (in 3 min 18 s)."
+ },
+ {
+  "t": 1796625826,
+  "what": "waiting",
+  "next": "Both deposits are in. The auction starts at 06:45:00 UTC (in 1 min 18 s)."
+ },
+ {
+  "t": 1796625916,
+  "what": "keep reading for me: on"
+ },
+ {
+  "t": 1796625931,
+  "what": "tx",
+  "step": "Read the court's decision (automatic reading 1 of at most 8)",
+  "note": "The contract refused this step: enVM crashed 3 times with a non-classifiable internal error (no structured cause). Detail: sending request to module Caused by: module error: {\"causes\":[\"SENDING_REQUEST\"],\"fatal\":true,\"ctx\":{\"rust_error\":\"error sending request for url (http://studio-webdriver:4444/render?url=https%3A%2F%2Fbrilliantnodes.github.io%2Fauction-deposit%2Frulings%2Ftry2%2Fconditional-2026-12-07.html&mode=text&waitAfterLoaded=2.0)\",\"url\":\"http://studio-webdriver:4444/render?url=https%3A%2F%2Fbrilliantnodes.github.io%2Fauction-deposit%2Frulings%2Ftry2%2Fconditional-2026-12-07.html&mode=text&waitAfterLoaded=2.0\"}} Stack backtrace: 0: core::io::error::repr::decode_repr::<core::io::error::CustomOwner, <core::io::error::repr::Repr as core::ops::drop::Drop>::drop::{closure#0}> at /rustc/48a229ceaefd4985c50990b14116b6d856af0985/library/core/src/io/error/repr_bitpacked.rs:252:5 1: <core::io::error::repr::Repr as core::ops::drop::Drop>::drop at /rustc/48a229ceaefd4985c50990b14116b6d856af0985/library/core/src/io/error/repr_bitpacked.rs:235:21 2: core::ptr::drop_glue:",
+  "state": "OPEN"
+ },
+ {
+  "t": 1796625947,
+  "what": "waiting",
+  "next": "Read the court's decision: every validator opens it, reads what the court ordered, and code checks the land-registry code exactly."
+ },
+ {
+  "t": 1796626067,
+  "what": "waiting",
+  "next": "Read the court's decision: every validator opens it, reads what the court ordered, and code checks the land-registry code exactly."
+ },
+ {
+  "t": 1796626187,
+  "what": "waiting",
+  "next": "Read the court's decision: every validator opens it, reads what the court ordered, and code checks the land-registry code exactly."
+ },
+ {
+  "t": 1796626308,
+  "what": "waiting",
+  "next": "Read the court's decision: every validator opens it, reads what the court ordered, and code checks the land-registry code exactly."
+ },
+ {
+  "t": 1796626428,
+  "what": "waiting",
+  "next": "Read the court's decision: every validator opens it, reads what the court ordered, and code checks the land-registry code exactly."
+ },
+ {
+  "t": 1796626548,
+  "what": "waiting",
+  "next": "Read the court's decision: every validator opens it, reads what the court ordered, and code checks the land-registry code exactly."
+ },
+ {
+  "t": 1796626563,
+  "what": "tx",
+  "step": "Read the court's decision (automatic reading 2 of at most 8)",
+  "note": "Not settled after ten minutes. It may still complete; press Reload later.",
+  "state": "OPEN"
+ },
+ {
+  "t": 1796626668,
+  "what": "waiting",
+  "next": "Read the court's decision: every validator opens it, reads what the court ordered, and code checks the land-registry code exactly."
+ },
+ {
+  "t": 1796626789,
+  "what": "waiting",
+  "next": "Read the court's decision: every validator opens it, reads what the court ordered, and code checks the land-registry code exactly."
+ },
+ {
+  "t": 1796626909,
+  "what": "waiting",
+  "next": "Read the court's decision: every validator opens it, reads what the court ordered, and code checks the land-registry code exactly."
+ },
+ {
+  "t": 1796627029,
+  "what": "waiting",
+  "next": "Read the court's decision: every validator opens it, reads what the court ordered, and code checks the land-registry code exactly."
+ }
+]

@@ -97,10 +97,11 @@ def main():
                     tx, res = None, {"status": "SEND_FAILED", "error": str(e)[:200]}
                 out = res.get("result") if isinstance(res.get("result"), dict) else {}
                 reading = out.get("reading") or {}
-                exact = reading.get("kind") == "READ" and all(reading.get(k) == r["expect"][k] for k in FIELDS)
+                agreed = res.get("status") in ("ACCEPTED", "FINALIZED")  # a timed-out or cancelled transaction has no agreed reading: a miss
+                exact = agreed and reading.get("kind") == "READ" and all(reading.get(k) == r["expect"][k] for k in FIELDS)
                 row = {"id": r["id"], "round": rnd, "tx": tx, "status": res.get("status"), "execution": res.get("execution"),
                        "reading": reading, "effect": out.get("effect"), "why": out.get("why"), "expected": r["expect"],
-                       "expected_effect": r["effect"], "exact": exact, "effect_right": out.get("effect") == r["effect"],
+                       "expected_effect": r["effect"], "exact": exact, "effect_right": agreed and out.get("effect") == r["effect"],
                        "votes": res.get("votes") or {}, "vote_counts": votes_of(res.get("votes")), "seconds": round(time.time() - t0),
                        "at_utc": utc(), "at_dubai": dubai(), "contract": addr}
                 with LOCK:

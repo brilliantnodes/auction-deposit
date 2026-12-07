@@ -1,0 +1,17 @@
+{
+ "address": "0xB94593E12D90A08669A0aeae59A2144F966A0d5E",
+ "deploy_tx": "0xa4d79e2f55b04c860934e90c4012fc9a40992d2ceb309cc923236a6af075dc3d",
+ "status": "ACCEPTED",
+ "execution": "SUCCESS",
+ "code_sha256": "117c8a0b4bb408cac8d7d77516c2eaee33fca29a4b2248718367285680350fba",
+ "record_hosts": [
+  "brilliantnodes.github.io"
+ ],
+ "ruling_hosts": [
+  "brilliantnodes.github.io"
+ ],
+ "min_confirm_seconds": 60,
+ "deployed_utc": "2026-12-07 07:17:52",
+ "deployed_dubai": "2026-12-07 11:17:52",
+ "note": "v2 visitor contract on the Try it page from 7 Dec 2026. The first one deployed after the audit, 0xE7195Fd35181Cd5AECb9950Ad31C2F882e2fb2BA, stalled on Studio: its first ruling reading failed inside GenVM (an internal web-request error) and every later transaction to it stayed PENDING (examples/aborted/try-e2e-v2c-conditional/). Same source, same sha256."
+}

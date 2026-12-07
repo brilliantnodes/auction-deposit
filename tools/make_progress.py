@@ -72,8 +72,11 @@ def main():
     for p in sorted((ROOT / "examples" / "probes").glob("ruling-probe-*.json")):
         d = json.loads(p.read_text())
         s = d.get("summary") or {}
-        lines += [f"## Day-1 gate, probe run {d['tag']} ({dubai_of(d['started_utc'])} to {dubai_of(d.get('finished_utc', ''))} Dubai)", "",
+        kind = ("Held-out probe run" if d.get("set") == "heldout.json" else
+                "Probe run (first 26 decisions, AI instructions without the trap words)" if d.get("set") == "rulings.json" else "Day-1 gate, probe run")
+        lines += [f"## {kind} {d['tag']} ({dubai_of(d['started_utc'])} to {dubai_of(d.get('finished_utc', ''))} Dubai)", "",
                   f"Record: `examples/probes/{p.name}`. Probe built from v2 source sha256 `{d['v2_sha256'][:16]}…`; ruling set sha256 `{d['set_sha256'][:16]}…`. "
+                  (f"Agreed readings: {s['agreed']} of {s['readings']} (a transaction that timed out or was cancelled has no agreed reading and counts as a miss). " if "agreed" in s else "") +
                   f"Result: **{s.get('exact')} of {s.get('readings')} readings exactly the expected structured reading ({s.get('gate_pct')}%; gate 90%: "
                   f"{'passed' if s.get('gate_pass') else 'not passed'})**; money effect right in {s.get('effect_right')} of {s.get('readings')}.", "",
                   "Probe contracts: " + ", ".join(f"[`{c['address'][:10]}…`]({EXPL}/address/{c['address']}) (deploy {tx(c['deploy_tx'])})" for c in d["contracts"]), "",

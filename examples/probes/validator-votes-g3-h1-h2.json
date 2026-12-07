@@ -1,0 +1,70 @@
+{
+ "policy:prd-gpt-6.1-sol": {
+  "idle": 33,
+  "agree": 69
+ },
+ "policy:prd-gemini-3.5-flash-lite": {
+  "agree": 39,
+  "idle": 15,
+  "disagree": 4
+ },
+ "policy:prd-claude-sonnet-5.5": {
+  "idle": 12,
+  "agree": 45
+ },
+ "openai/gpt-6.1-sol": {
+  "agree": 40,
+  "idle": 11
+ },
+ "policy:prd-mistral-large-2512": {
+  "agree": 18,
+  "idle": 18,
+  "disagree": 4
+ },
+ "policy:prd-grok-4.3": {
+  "idle": 26,
+  "agree": 12,
+  "disagree": 1
+ },
+ "policy:prd-gpt-oss-120b": {
+  "idle": 13,
+  "agree": 20,
+  "disagree": 5
+ },
+ "policy:prd-glm-5.3": {
+  "agree": 10,
+  "idle": 27,
+  "disagree": 1
+ },
+ "policy:prd-kimi-k2.7-code": {
+  "agree": 10,
+  "idle": 27
+ },
+ "anthropic/claude-sonnet-5.5": {
+  "agree": 27,
+  "idle": 7
+ },
+ "google/gemini-3.5-flash-lite": {
+  "agree": 20,
+  "idle": 7,
+  "disagree": 2
+ },
+ "policy:prd-deepseek-v4.1-flash-1017": {
+  "idle": 15,
+  "agree": 13
+ },
+ "policy:prd-minimax-m3": {
+  "idle": 17,
+  "agree": 10,
+  "disagree": 1
+ },
+ "policy:prd-qwen3.8-27b": {
+  "agree": 14,
+  "idle": 9,
+  "disagree": 1
+ },
+ "policy:prd-gemma-4-31b-it": {
+  "agree": 20,
+  "idle": 2
+ }
+}

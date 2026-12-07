@@ -265,38 +265,69 @@ caught  264 v2: ruling conditional not compared
 caught  265 v2: ruling share not compared
 caught  266 v2: ruling kaek not compared
 caught  267 v2: ruling auction not compared
-caught  268 v2: no kaek reason lost
-caught  269 v2: kaek not compared
-caught  270 v2: kaek root accepted
-caught  271 v2: auction not compared
-caught  272 v2: ruling without an auction code refused
-caught  273 v2: any rejection clears
-caught  274 v2: inadmissible does not clear
-caught  275 v2: partial grants
-caught  276 v2: condition ignored
-caught  277 v2: share ignored
-caught  278 v2: any share refused
-caught  279 v2: other decisions suspend
-caught  280 v2: suspension read as annulment
-caught  281 v2: annulment read as suspension
-caught  282 v2: ruling before close counts
-caught  283 v2: ruling deadline ignored
-caught  284 v2: ruling run kept after confirming
-caught  285 v2: ruling run limit ignored
-caught  286 v2: ruling run limit blocks waiting rulings
-caught  287 v2: annulment ignored while held
-caught  288 v2: suspension refunds while held
-caught  289 v2: suspension ignored
-caught  290 v2: objection ruling ignored
-caught  291 v2: objection ruling does not release
-caught  292 v2: rulings without a kaek read
-caught  293 v2: ruling hosts not checked
-caught  294 v2: ruling validator agrees blindly
-caught  295 v2: ruling stamped at the auction clock
-caught  296 v2: ruling hosts default empty
-caught  297 v2: ruling host problems ignored
-caught  298 v2: duplicate ruling hosts
+caught  268 v2: ruling date not compared
+caught  269 v2: no kaek reason lost
+caught  270 v2: kaek not compared
+caught  271 v2: kaek root accepted
+caught  272 v2: auction not compared
+caught  273 v2: ruling without an auction code refused
+caught  274 v2: any rejection clears
+caught  275 v2: inadmissible does not clear
+caught  276 v2: partial grants
+caught  277 v2: condition ignored
+caught  278 v2: share ignored
+caught  279 v2: any share refused
+caught  280 v2: other decisions suspend
+caught  281 v2: suspension read as annulment
+caught  282 v2: annulment read as suspension
+caught  283 v2: ruling before close counts
+caught  284 v2: ruling deadline ignored
+caught  285 v2: ruling run kept after confirming
+caught  286 v2: ruling run limit ignored
+caught  287 v2: ruling run limit blocks waiting rulings
+caught  288 v2: annulment ignored while held
+caught  289 v2: suspension refunds while held
+caught  290 v2: suspension ignored
+caught  291 v2: objection ruling ignored
+caught  292 v2: objection ruling does not release
+caught  293 v2: rulings without a kaek read
+caught  294 v2: ruling hosts not checked
+caught  295 v2: ruling validator agrees blindly
+caught  296 v2: ruling stamped at the auction clock
+caught  297 v2: ruling hosts default empty
+caught  298 v2: ruling host problems ignored
+caught  299 v2: duplicate ruling hosts
+caught  300 v2: audit M5: a stale record re-opens a ruled objection
+caught  301 v2: audit M6: KAEK flat suffix parts limited to 3 digits
+caught  302 v2: audit M9: registration date accepts day 0
+caught  303 v2: audit M10: MAX_RULING_RUNS 8 -> 9
+caught  304 v2: audit M11: a larger-share ruling applies to a smaller-share auction
+caught  305 v2: H1: a ruling naming no auction moves money
+caught  306 v2: H1: the auction date not compared
+caught  307 v2: H1: the date read even with a code
+caught  308 v2: H1: the date not anchored
+caught  309 v2: H1: the date text not limited
+caught  310 v2: H1: two dates accepted
+caught  311 v2: H1: the date not checked from other nodes
+caught  312 v2: H1: the date kept beside a code from other nodes
+caught  313 v2: H1: the date not in the ruling's key
+caught  314 v2: H1: Greek summer time ignored
+caught  315 v2: H1: Greek time read as UTC
+caught  316 v2: H1: summer time from the wrong Sunday
+caught  317 v2: H1: the auction day from refund_by
+caught  318 v2: H1: an impossible date accepted
+caught  319 v2: H1: a two-digit year accepted
+caught  320 v2: H1: month names not read
+caught  321 v2: H1: ordinal endings not stripped
+caught  322 v2: H1: day and month swapped
+caught  323 v2: M2: idle rulings never give way
+caught  324 v2: M2: money-moving rulings give way
+caught  325 v2: M2: the newest idle ruling gives way
+caught  326 v2: L1: polytonic letters not folded
+caught  327 v2: L1: spacing marks kept
+caught  328 v2: L9: ruled objection reason lost
+caught  329 v2: L9: record-dismissed reason lost
 
 5 further changes listed as equivalent in tools/mutate_v2.py, with the reasons
 
-298 of 298 mutants caught (159 from v1.1, 139 new in v2)
+329 of 329 mutants caught (159 from v1.1, 170 new in v2)

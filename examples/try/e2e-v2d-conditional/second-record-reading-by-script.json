@@ -1,0 +1,19 @@
+{
+ "tx": "0xc984adf422f24415850fc28d1f3a279c3b7ccd189ab67d98ba2a33f78ee07595",
+ "status": "ACCEPTED",
+ "execution": "SUCCESS",
+ "reading": {
+  "balance": "",
+  "kind": "READ",
+  "objection": "",
+  "registration": "",
+  "status": "SUSPENDED",
+  "winner": ""
+ },
+ "state": "SETTLED",
+ "reason": "the auction was confirmed SUSPENDED",
+ "at_utc": "2026-12-07 08:02:43",
+ "seconds": 15,
+ "note": "The page sends at most 8 automatic readings. Before the demo decisions named the auction's date in their operative part (commit 98c8af5), the validators read that date one way, then the other, so the decision took 7 readings to be seen twice the same way (it moved nothing, as designed), and the page's budget ran out after the first record reading. Anyone may read, so this second record reading was sent from a script account (the deployer's); the page then showed the auction settled and both bidders withdrew. The page now allows 12 automatic readings.",
+ "contract": "0xB94593E12D90A08669A0aeae59A2144F966A0d5E"
+}

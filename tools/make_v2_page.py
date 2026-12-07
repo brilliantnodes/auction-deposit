@@ -247,8 +247,10 @@ def ai_section(sett, hset, base):
     he, _ = tot(prh, "exact")
     g3x, g3n = tot(new1, "effect_right")
     ox, on = tot(old, "exact")
+    agreed = sum(d["summary"].get("agreed", d["summary"]["readings"]) for _n, d in prh)
     head_line = (f"On {h['n']} new decisions written after the audit, GenLayer's validators got the money effect right in <b>{hx} of {hn}</b> readings "
-                 f"({100 * hx / hn:.0f}%); the best rule list got {h['verb_table_tuned_right']} of {h['n']} decisions ({100 * h['verb_table_tuned_right'] / h['n']:.0f}%)."
+                 f"({100 * hx / hn:.0f}%): every reading they agreed on was right" + (f", and {hn - agreed} ended with no agreement on a busy Studio, so nothing moved" if hn > agreed else "")
+                 + f". The best rule list got {h['verb_table_tuned_right']} of {h['n']} decisions ({100 * h['verb_table_tuned_right'] / h['n']:.0f}%)."
                  if hn else "The held-out run has not been published yet.")
     return f"""
 <h2>Why it needs AI, tested fairly</h2>

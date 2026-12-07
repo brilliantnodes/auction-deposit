@@ -187,7 +187,7 @@ $("btn-open").addEventListener("click", async () => {
 
 let current = null; // { id, a }
 let auto = false, autoCount = 0, lastEnd = 0; // "keep reading for me": the page sends each reading when it is due
-const AUTO_MAX = 8;
+const AUTO_MAX = 12;
 async function openAuction(id) {
   try { const a = await read("get_auction", [id]); current = { id, a }; render(); $("auction").hidden = false; }
   catch (e) { current = null; $("auction").hidden = true; alert(`Could not open auction ${id}: ${short(e)}`); }

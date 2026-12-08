@@ -304,65 +304,87 @@ caught  303 v2: audit M10: MAX_RULING_RUNS 8 -> 9
 caught  304 v2: audit M11: a larger-share ruling applies to a smaller-share auction
 caught  305 v2: H1: a ruling naming no auction moves money
 caught  306 v2: H1: the auction date not compared
-caught  307 v2: H1: the date read even with a code
+caught  307 v2: H1/F3: the date not read when the order prints a code (as before v2.1)
 caught  308 v2: H1: the date not anchored
 caught  309 v2: H1: the date text not limited
 caught  310 v2: H1: two dates accepted
 caught  311 v2: H1: the date not checked from other nodes
-caught  312 v2: H1: the date kept beside a code from other nodes
-caught  313 v2: H1: the date not in the ruling's key
-caught  314 v2: H1: Greek summer time ignored
-caught  315 v2: H1: Greek time read as UTC
-caught  316 v2: H1: summer time from the wrong Sunday
-caught  317 v2: H1: the auction day from refund_by
-caught  318 v2: H1: an impossible date accepted
-caught  319 v2: H1: a two-digit year accepted
-caught  320 v2: H1: month names not read
-caught  321 v2: H1: ordinal endings not stripped
-caught  322 v2: H1: day and month swapped
-caught  323 v2: M2: idle rulings never give way
-caught  324 v2: M2: money-moving rulings give way
-caught  325 v2: M2: only rulings that never move money give way (as before the second audit)
-caught  326 v2: M2: the newest idle ruling gives way
-caught  327 v2: L1: polytonic letters not folded
-caught  328 v2: L1: spacing marks kept
-caught  329 v2: L9: ruled objection reason lost
-caught  330 v2: L9: record-dismissed reason lost
-caught  331 v2: audit2 (a): the month's length unchecked
-caught  332 v2: audit2 (i): objection rulings always give way
-caught  333 v2: audit2 (j): the date anchored on the whole page
-caught  334 v2: M-B: auction_day ignored
-caught  335 v2: M-B: auction_day form unchecked
-caught  336 v2: M-B: auction_day before the close accepted
-caught  337 v2: M-B: auction_day without an upper bound
-caught  338 v2: M-B: auction_day 30 days after the close at most
-caught  339 v2: M-B: auction_day without a kaek
-caught  340 v2: M-B: auction_day not in the v2 switch
-caught  341 v2: M-B: the default auction day not stored
-caught  342 v2: M-B: auction_day spaces kept
-caught  343 v2: M-B: a date of any length accepted as YYYY-MM-DD
-caught  344 v2: M-B: an impossible YYYY-MM-DD accepted
-caught  345 v2: M-C: suspensions keep their slot while held or after the auction went ahead
-caught  346 v2: M-C: objection rulings never give way
-caught  347 v2: M-C: annulments give way
-caught  348 v2: M-C: ruling address form unchecked
-caught  349 v2: M-C: upper-case host accepted
-caught  350 v2: M-C: trailing slash accepted
-caught  351 v2: M-C: %-escapes accepted
-caught  352 v2: M-C: dot segments accepted
-caught  353 v2: M-C: empty segments accepted
-caught  354 v2: M-C: waiting slot by the address as written
-caught  355 v2: M-C: run key by the address as written
-caught  356 v2: M-C: .htm not stripped
-caught  357 v2: M-C: /index not stripped
-caught  358 v2: M-C: index stripped without its slash
-caught  359 v2: M-D: suspension refunds after the record showed the auction completed
-caught  360 v2: M-D: completed reading not recorded
-caught  361 v2: M-D: only a confirmed winner counts as went ahead
-caught  362 v2: M-D: any reading counts as went ahead
-caught  363 v2: M-D: went ahead counted before deposits close
-caught  364 v2: M-E: the date a substring of the operative part
+caught  312 v2: H1: the date not in the ruling's key
+caught  313 v2: H1: Greek summer time ignored
+caught  314 v2: H1: Greek time read as UTC
+caught  315 v2: H1: summer time from the wrong Sunday
+caught  316 v2: H1: the auction day from refund_by
+caught  317 v2: H1: an impossible date accepted
+caught  318 v2: H1: a two-digit year accepted
+caught  319 v2: H1: month names not read
+caught  320 v2: H1: ordinal endings not stripped
+caught  321 v2: H1: day and month swapped
+caught  322 v2: M2: idle rulings never give way
+caught  323 v2: M2: money-moving rulings give way
+caught  324 v2: M2: only rulings that never move money give way (as before the second audit)
+caught  325 v2: M2: the newest idle ruling gives way
+caught  326 v2: L1: polytonic letters not folded
+caught  327 v2: L1: spacing marks kept
+caught  328 v2: L9: ruled objection reason lost
+caught  329 v2: L9: record-dismissed reason lost
+caught  330 v2: audit2 (a): the month's length unchecked
+caught  331 v2: audit2 (i): objection rulings always give way
+caught  332 v2: audit2 (j): the date anchored on the whole page
+caught  333 v2: M-B: auction_day ignored
+caught  334 v2: M-B: auction_day form unchecked
+caught  335 v2: M-B: auction_day before the close accepted
+caught  336 v2: M-B: auction_day without an upper bound
+caught  337 v2: M-B: auction_day 30 days after the close at most
+caught  338 v2: M-B: auction_day without a kaek
+caught  339 v2: M-B: auction_day not in the v2 switch
+caught  340 v2: M-B: the default auction day not stored
+caught  341 v2: M-B: auction_day spaces kept
+caught  342 v2: M-B: a date of any length accepted as YYYY-MM-DD
+caught  343 v2: M-B: an impossible YYYY-MM-DD accepted
+caught  344 v2: M-C: suspensions keep their slot while held or after the auction went ahead
+caught  345 v2: M-C: objection rulings never give way
+caught  346 v2: M-C: annulments give way
+caught  347 v2: M-C: ruling address form unchecked
+caught  348 v2: M-C: upper-case host accepted
+caught  349 v2: M-C: trailing slash accepted
+caught  350 v2: M-C: %-escapes accepted
+caught  351 v2: M-C: dot segments accepted
+caught  352 v2: M-C: empty segments accepted
+caught  353 v2: M-C: waiting slot by the address as written
+caught  354 v2: M-C: run key by the address as written
+caught  355 v2: M-C: .htm not stripped
+caught  356 v2: M-C: /index not stripped
+caught  357 v2: M-C: index stripped without its slash
+caught  358 v2: M-D: suspension refunds after the record showed the auction completed
+caught  359 v2: M-D: completed reading not recorded
+caught  360 v2: M-D: only a confirmed winner counts as went ahead
+caught  361 v2: M-D: any reading counts as went ahead
+caught  362 v2: M-D: went ahead counted before deposits close
+caught  363 v2: M-E: the date a substring of the operative part
+caught  364 v2: audit3 A5: a ruling stamped exactly at the deadline counts
+caught  365 v2: audit3 A13: the long-stop reason lost after a late registration
+caught  366 v2: audit3 A16: the auction day stored without a kaek
+caught  367 v2: F3: a code from the reasons accepted
+caught  368 v2: F3: a code from the reasons refused as no reading
+caught  369 v2: F3: with a code, a date from the reasons refused
+caught  370 v2: F3: with a code, a date from the reasons read
+caught  371 v2: F3: this code with another date moves money
+caught  372 v2: F3: a reading with a code and a date refused
+caught  373 v2: F3: the prompt asks for the code from the whole decision
+caught  374 v2: F3: the prompt asks for the date from the whole decision
+caught  375 v2: F4: rulings cut like records
+caught  376 v2: F4: a long page kept whole
+caught  377 v2: F4: a page with no heading kept whole
+caught  378 v2: F4: an order too long to keep is cut
+caught  379 v2: F4: the start not kept
+caught  380 v2: F4: the text before the heading not kept
+caught  381 v2: F4: the first heading taken, not the last
+caught  382 v2: F4: the heading's place in the folded text, not the raw text
+caught  383 v2: F4: white space not collapsed
+caught  384 v2: F4: the heading compared without folding
+caught  385 v2: F4: a piece cut mid-line at its start
+caught  386 v2: F4: the kept start ten times longer
 
 5 further changes listed as equivalent in tools/mutate_v2.py, with the reasons
 
-364 of 364 mutants caught (159 from v1.1, 205 new in v2)
+386 of 386 mutants caught (159 from v1.1, 227 new in v2)

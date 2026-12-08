@@ -1,0 +1,150 @@
+{
+ "contract": "0xD6625C6a692A2158cc2aFCcEAD64C7C2AD010262",
+ "story": "suspension",
+ "steps": [
+  {
+   "fn": "open_auction",
+   "why": "open, the page's terms",
+   "tx": "0x02894c09fc9d04465864f030016324d2e45d31c9986794bb0e356f3f8a897742",
+   "sent_dubai": "2026-12-08 22:54:52",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {},
+   "state": null
+  },
+  {
+   "fn": "deposit",
+   "why": "deposit B-201",
+   "tx": "0x30543f3fbf87c3ff4584874633ae5dee060fd6b0a27c954e53c6a02b1a026a9f",
+   "sent_dubai": "2026-12-08 22:55:01",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "ok": true
+   },
+   "state": "OPEN"
+  },
+  {
+   "fn": "deposit",
+   "why": "deposit B-202",
+   "tx": "0x41c40bdb82f605d853c3b6b0b6ae423cf04a1b115a564bd894144b706395f75e",
+   "sent_dubai": "2026-12-08 22:55:13",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "ok": true
+   },
+   "state": "OPEN"
+  },
+  {
+   "fn": "read_ruling",
+   "why": "decision reading 1",
+   "tx": "0x3f2ccebd547c645db961e238ef6297652062777cffd82b1b150136da8420deda",
+   "sent_dubai": "2026-12-08 23:15:20",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "ok": true,
+    "ruling": {
+     "auction": "",
+     "conditional": false,
+     "date": "2026-12-08",
+     "kaek": "009991809101/0/1",
+     "kind": "READ",
+     "outcome": "GRANTS",
+     "scope": "WHOLE",
+     "share": 100,
+     "type": "SUSPENSION"
+    },
+    "effect": "SUSPENDS",
+    "why": "the court suspends the auction"
+   },
+   "state": "OPEN"
+  },
+  {
+   "fn": "read_ruling",
+   "why": "decision reading 2",
+   "tx": "0x278bc0b3d0f6f59725fa038dfc9c2306fb92637db03b3d96c86ba492072cbad6",
+   "sent_dubai": "2026-12-08 23:18:19",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "ok": true,
+    "ruling": {
+     "auction": "",
+     "conditional": false,
+     "date": "2026-12-08",
+     "kaek": "009991809101/0/1",
+     "kind": "READ",
+     "outcome": "GRANTS",
+     "scope": "WHOLE",
+     "share": 100,
+     "type": "SUSPENSION"
+    },
+    "effect": "SUSPENDS",
+    "why": "the court suspends the auction"
+   },
+   "state": "SETTLED"
+  },
+  {
+   "fn": "withdraw",
+   "why": "withdraw",
+   "tx": "0x0eb3164e803c37ee949b296cb1eb1387f226d68b09e0a183b6f890ecd058eda4",
+   "sent_dubai": "2026-12-08 23:19:04",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "ok": true,
+    "amount": "1000000000000000000"
+   },
+   "state": null
+  },
+  {
+   "fn": "withdraw",
+   "why": "withdraw",
+   "tx": "0x65ea25f7493570cef0e681ec4ec4785c4352d7a993e6895dea8843e94c268e38",
+   "sent_dubai": "2026-12-08 23:19:26",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "ok": true,
+    "amount": "1000000000000000000"
+   },
+   "state": null
+  }
+ ],
+ "auction_id": "TRY2-S-2612081915",
+ "deposits_close": 1796757300,
+ "deposits_close_dubai": "2026-12-08 23:15:00",
+ "accounts": {
+  "creditor": "0x7047d2E535eD82a7cA525Ec45a4499216ac59ED4",
+  "b1": "0x22B625795d37787DC9B803D64B00959725D3fdab",
+  "b2": "0x39A0f16F1d887106DC85205fDC4a5C6E760928F7",
+  "reader": "0x5501d601443cAeb3a25EAc2AF1a739eD777A25Af"
+ },
+ "record_url": "https://brilliantnodes.github.io/auction-deposit/record/try2/suspension/try2-s-2612081915.html",
+ "ruling_url": "https://brilliantnodes.github.io/auction-deposit/rulings/try2/suspension-2026-12-08.html",
+ "auction": "1",
+ "final": {
+  "state": "SETTLED",
+  "reason": "a confirmed court ruling suspended the auction",
+  "money": {
+   "deposited": "2000000000000000000",
+   "held": "0",
+   "refunded": "2000000000000000000",
+   "to_creditor": "0"
+  },
+  "totals": {
+   "auctions": 1,
+   "credited": "0",
+   "locked": "0"
+  },
+  "claimable": {
+   "creditor": "0",
+   "b1": "0",
+   "b2": "0"
+  },
+  "at_dubai": "2026-12-08 23:19:37"
+ },
+ "note": "A Try it v2 story (suspension) on the v2.1 visitor contract, sent by a script with the page's own terms (web/src/main.js), not clicked in a browser: open, two deposits, the court's decision read twice by its date, both bidders withdraw. Fictional; test GEN only."
+}

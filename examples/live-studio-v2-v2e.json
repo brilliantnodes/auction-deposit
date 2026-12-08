@@ -1,0 +1,3013 @@
+{
+ "net": "studio",
+ "tag": "v2e",
+ "deposits_close": 1796756640,
+ "site": "https://brilliantnodes.github.io/auction-deposit/",
+ "code_sha256": "ac6a6025e41b475ac4fd9dee23dcb24306946ef98ffbfcb96575b19f956a6a1c",
+ "contracts": {
+  "old-ruling-open": {
+   "address": "0xa82FDC4586397BA751DE8d5D413EEBFe3c35B2F2",
+   "deploy_tx": "0xe0176aed269c6b5dd81e1e47102bc40c8e1c4d26c0f869254ee813ea36426f96",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "at_utc": "2026-12-08 18:41:08",
+   "at_dubai": "2026-12-08 22:41:08"
+  },
+  "code-in-reasons": {
+   "address": "0x1761fD1E22D3b542f3621D31784af12D834ED5b3",
+   "deploy_tx": "0xe103d880a717cf504898e17683e597e049f21063b6808d6ec0b5b4f22ce848e9",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "at_utc": "2026-12-08 18:41:08",
+   "at_dubai": "2026-12-08 22:41:08"
+  },
+  "objection-annulled": {
+   "address": "0xe1a55F484b32A2C6E1f2A0965580390c51EA48F8",
+   "deploy_tx": "0x79a1e2910c069b7591a709be36576a0bf69eedde3bfe5a48c7e7caf6aae52cf8",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "at_utc": "2026-12-08 18:41:13",
+   "at_dubai": "2026-12-08 22:41:13"
+  },
+  "long-decision": {
+   "address": "0x8aAB6f673cCC2Add9ae435aF25617Ead2C4ade5B",
+   "deploy_tx": "0xf9703e9fc2cc237f6dc1dde3b684f9729a8e6d7617283267403b72ea442ff78e",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "at_utc": "2026-12-08 18:41:17",
+   "at_dubai": "2026-12-08 22:41:17"
+  },
+  "code-other-date": {
+   "address": "0xe988c5f919aB5Bec0fE57572842964e79d62f7A7",
+   "deploy_tx": "0xbc4e7e823f0c02c29b9836e61d92bcdbeeabfeb02b6b7f434a3a53b3703393a1",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "at_utc": "2026-12-08 18:41:18",
+   "at_dubai": "2026-12-08 22:41:18"
+  }
+ },
+ "accounts": {
+  "c0": "0xDA7976F5EB3029767998CCA2cDCC496267dB1427",
+  "b0a": "0xE4A196068A51ddaC3081D069254d040192AF964A",
+  "b0b": "0x3A6A71EfCB9aC8fFaf24017E341C0d0ad42930aA",
+  "r0": "0x79c417E8DA713786BaEA5517c301A52f4Ba31cAf",
+  "c1": "0xeb68CA305011d0f5A4dd43E720015D879740FFd2",
+  "b1a": "0x81FA79F07CE4B86ba2eE667D15c282708ad97a2B",
+  "b1b": "0xcCE027e99d31F736B20B98f14a3bc65a34162F97",
+  "r1": "0x3fE5d1E462a1D8C85E23e84CBDaD2a55DBb35eed",
+  "c2": "0xE33440a34796294C7F1CF6a92eC7A808d8459687",
+  "b2a": "0x2C65207edC07499498802C95230E7ca2aFb311f8",
+  "b2b": "0x335693420fe2346e2E42655e89F0AC7f3E155B32",
+  "r2": "0xc65A3ba599d8a1Eb1B375a5aA8909DBb180bB995",
+  "c3": "0x9e2CEe8a832c55df54FcC012885bf469c18188e9",
+  "b3a": "0xE6fD3472230bE5df31665e65bCF93E272Fa18d35",
+  "b3b": "0x734420f9E0FDe5c974380E59e07c46d1b727fb30",
+  "r3": "0x742FCDf34d4cd70Aef14b80B12693ae648B981a9",
+  "c4": "0x128FE415D24A5e7545C17B543C4f9E484473e55C",
+  "b4a": "0x9E8a18331a3d3bB3192fe378b8cEFe447b6E7B55",
+  "b4b": "0x998FFE38A272aeba606bEf02e30a3656596bB950",
+  "r4": "0x4B697f3dE1712e92827f42325e81b242eDFa3398"
+ },
+ "auctions": {
+  "old-ruling-open": {
+   "id": "1",
+   "digest": "eeede1e74025682b5b01ff0767f537c65f0a3ebaacd1469e34244ef405658ef2",
+   "deposit": "8400000000000000000",
+   "url": "https://brilliantnodes.github.io/auction-deposit/live/v2e/ea-25202.html",
+   "title": "An old 2025 suspension of the same flat (no auction code) is read while the auction is still open; nothing moves",
+   "contract": "0xa82FDC4586397BA751DE8d5D413EEBFe3c35B2F2",
+   "ruling_url": "https://brilliantnodes.github.io/auction-deposit/live/v2e/old-ruling-open-h07.html",
+   "ruling_urls": {
+    "main": "https://brilliantnodes.github.io/auction-deposit/live/v2e/old-ruling-open-h07.html"
+   },
+   "auction_day": "2026-12-08"
+  },
+  "code-in-reasons": {
+   "id": "1",
+   "digest": "45cd4ae6773bf6b11f26847eefb6ce040972e108775bd1bb882d50e43ef5a33a",
+   "deposit": "8400000000000000000",
+   "url": "https://brilliantnodes.github.io/auction-deposit/live/v2e/ea-25203.html",
+   "title": "Paid; objection pending; an annulment of an earlier auction names this auction's code only in its reasons; the deposit stays held",
+   "contract": "0x1761fD1E22D3b542f3621D31784af12D834ED5b3",
+   "ruling_url": "https://brilliantnodes.github.io/auction-deposit/live/v2e/code-in-reasons-r15.html",
+   "ruling_urls": {
+    "main": "https://brilliantnodes.github.io/auction-deposit/live/v2e/code-in-reasons-r15.html"
+   },
+   "auction_day": "2026-12-08"
+  },
+  "long-decision": {
+   "id": "1",
+   "digest": "1b7d74b84fa06b47907e984506807b3d75db29f5bdc32318418c67223d7ffe9c",
+   "deposit": "8400000000000000000",
+   "url": "https://brilliantnodes.github.io/auction-deposit/live/v2e/ea-25205.html",
+   "title": "A full-length decision (about 36,000 characters) whose order comes at the end; the court suspends the auction",
+   "contract": "0x8aAB6f673cCC2Add9ae435aF25617Ead2C4ade5B",
+   "ruling_url": "https://brilliantnodes.github.io/auction-deposit/live/v2e/long-decision-r01.html",
+   "ruling_urls": {
+    "main": "https://brilliantnodes.github.io/auction-deposit/live/v2e/long-decision-r01.html"
+   },
+   "auction_day": "2026-12-08"
+  },
+  "code-other-date": {
+   "id": "1",
+   "digest": "5b89c7de02816013ef77119a6455c4d4f59d54165e524697e72629829360f3a8",
+   "deposit": "8400000000000000000",
+   "url": "https://brilliantnodes.github.io/auction-deposit/live/v2e/ea-25204.html",
+   "title": "A suspension names this auction's code but another date in its order; nothing moves",
+   "contract": "0xe988c5f919aB5Bec0fE57572842964e79d62f7A7",
+   "ruling_url": "https://brilliantnodes.github.io/auction-deposit/live/v2e/code-other-date-r01.html",
+   "ruling_urls": {
+    "main": "https://brilliantnodes.github.io/auction-deposit/live/v2e/code-other-date-r01.html"
+   },
+   "auction_day": "2026-12-08"
+  },
+  "objection-annulled": {
+   "id": "1",
+   "digest": "df467377a7780ac0e6bf70766e883f1be4245d4c18abd480727ecae9c15b4597",
+   "deposit": "8400000000000000000",
+   "url": "https://brilliantnodes.github.io/auction-deposit/live/v2e/ea-25201.html",
+   "title": "Paid; an objection is filed; the court annuls the auction, naming its code and its day",
+   "contract": "0xe1a55F484b32A2C6E1f2A0965580390c51EA48F8",
+   "ruling_url": "https://brilliantnodes.github.io/auction-deposit/live/v2e/objection-annulled-r15.html",
+   "ruling_urls": {
+    "main": "https://brilliantnodes.github.io/auction-deposit/live/v2e/objection-annulled-r15.html"
+   },
+   "auction_day": "2026-12-08"
+  }
+ },
+ "steps": [
+  {
+   "id": "old-ruling-open:open",
+   "case": "old-ruling-open",
+   "contract": "0xa82FDC4586397BA751DE8d5D413EEBFe3c35B2F2",
+   "fn": "open_auction",
+   "args": [
+    "EA-25202",
+    "Διαμέρισμα Β2, οδός Ιτιάς 42, Βελμόρα",
+    "https://brilliantnodes.github.io/auction-deposit/live/v2e/ea-25202.html",
+    8400000000000000000,
+    300,
+    1796756640,
+    3600,
+    1796763840,
+    "009991805202/0/2",
+    100,
+    0,
+    0,
+    "registration"
+   ],
+   "value": "0",
+   "from": "0xeb68CA305011d0f5A4dd43E720015D879740FFd2",
+   "why": "auction opened",
+   "tx": "0xb0cf127c2ba949a9c93dd908ca5501b426f46fcc79b5d5b72e43473772cee10d",
+   "status": "ACCEPTED",
+   "sent_at": 1796755268.1740458,
+   "sent_utc": "2026-12-08 18:41:08",
+   "sent_dubai": "2026-12-08 22:41:08",
+   "execution": "SUCCESS",
+   "result": {
+    "state": "OPEN",
+    "settled_reason": "",
+    "hold": {
+     "ends": 0,
+     "hold_start": 0,
+     "long_stop": 0,
+     "objection": "",
+     "paid_at": 0
+    }
+   },
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "idle",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "idle",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "agree"
+   },
+   "done_utc": "2026-12-08 18:41:19",
+   "done_dubai": "2026-12-08 22:41:19",
+   "done_at": 1796755279.9114296
+  },
+  {
+   "id": "code-in-reasons:open",
+   "case": "code-in-reasons",
+   "contract": "0x1761fD1E22D3b542f3621D31784af12D834ED5b3",
+   "fn": "open_auction",
+   "args": [
+    "EA-25203",
+    "Διαμέρισμα Γ3, οδός Ιτιάς 43, Βελμόρα",
+    "https://brilliantnodes.github.io/auction-deposit/live/v2e/ea-25203.html",
+    8400000000000000000,
+    300,
+    1796756640,
+    3600,
+    1796763840,
+    "009991805203/0/3",
+    100,
+    900,
+    2400,
+    "registration"
+   ],
+   "value": "0",
+   "from": "0xE33440a34796294C7F1CF6a92eC7A808d8459687",
+   "why": "auction opened",
+   "tx": "0x98f75f39f1e3fb74759eb6564e596d91d8b49b544da513a6af29f51c097fcc5c",
+   "status": "ACCEPTED",
+   "sent_at": 1796755268.4611683,
+   "sent_utc": "2026-12-08 18:41:08",
+   "sent_dubai": "2026-12-08 22:41:08",
+   "execution": "SUCCESS",
+   "result": {
+    "state": "OPEN",
+    "settled_reason": "",
+    "hold": {
+     "ends": 0,
+     "hold_start": 0,
+     "long_stop": 0,
+     "objection": "",
+     "paid_at": 0
+    }
+   },
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "agree",
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "idle",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "idle"
+   },
+   "done_utc": "2026-12-08 18:41:20",
+   "done_dubai": "2026-12-08 22:41:20",
+   "done_at": 1796755280.1045766
+  },
+  {
+   "id": "refused-open",
+   "case": "refused open",
+   "contract": "0xe1a55F484b32A2C6E1f2A0965580390c51EA48F8",
+   "fn": "open_auction",
+   "args": [
+    "EA-25201",
+    "Διαμέρισμα Α1, οδός Ιτιάς 41, Βελμόρα",
+    "https://brilliantnodes.github.io/auction-deposit/live/v2e/ea-25201.html",
+    8400000000000000000,
+    300,
+    1796756640,
+    3600,
+    1796763840,
+    "0099918051/0/1",
+    100,
+    900,
+    2400,
+    "registration"
+   ],
+   "value": "0",
+   "from": "0xDA7976F5EB3029767998CCA2cDCC496267dB1427",
+   "why": "refused: a malformed land-registry code",
+   "tx": "0xe053fea4f01949e28b5179742254461acb1bfb5fe5280327b1322f90846c3944",
+   "status": "ACCEPTED",
+   "sent_at": 1796755273.4054651,
+   "sent_utc": "2026-12-08 18:41:13",
+   "sent_dubai": "2026-12-08 22:41:13",
+   "execution": "ERROR",
+   "result": "kaek must be a land-registry code: 12 digits, optionally /n/n for a flat (or empty)",
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "idle",
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "idle"
+   },
+   "done_utc": "2026-12-08 18:41:30",
+   "done_dubai": "2026-12-08 22:41:30",
+   "done_at": 1796755290.3720176
+  },
+  {
+   "id": "long-decision:open",
+   "case": "long-decision",
+   "contract": "0x8aAB6f673cCC2Add9ae435aF25617Ead2C4ade5B",
+   "fn": "open_auction",
+   "args": [
+    "EA-25205",
+    "Διαμέρισμα Ε5, οδός Ιτιάς 45, Βελμόρα",
+    "https://brilliantnodes.github.io/auction-deposit/live/v2e/ea-25205.html",
+    8400000000000000000,
+    300,
+    1796756640,
+    3600,
+    1796763840,
+    "009991805205/0/5",
+    100,
+    0,
+    0,
+    "registration"
+   ],
+   "value": "0",
+   "from": "0x128FE415D24A5e7545C17B543C4f9E484473e55C",
+   "why": "auction opened",
+   "tx": "0xaa7093438152bca8832b2e5fb4710ab8a2aa49e5a19a0c655f4605b51c5b3b92",
+   "status": "ACCEPTED",
+   "sent_at": 1796755277.7813356,
+   "sent_utc": "2026-12-08 18:41:17",
+   "sent_dubai": "2026-12-08 22:41:17",
+   "execution": "SUCCESS",
+   "result": {
+    "state": "OPEN",
+    "settled_reason": "",
+    "hold": {
+     "ends": 0,
+     "hold_start": 0,
+     "long_stop": 0,
+     "objection": "",
+     "paid_at": 0
+    }
+   },
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "agree",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "idle",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "idle"
+   },
+   "done_utc": "2026-12-08 18:41:33",
+   "done_dubai": "2026-12-08 22:41:33",
+   "done_at": 1796755293.3426516
+  },
+  {
+   "id": "code-other-date:open",
+   "case": "code-other-date",
+   "contract": "0xe988c5f919aB5Bec0fE57572842964e79d62f7A7",
+   "fn": "open_auction",
+   "args": [
+    "EA-25204",
+    "Διαμέρισμα Δ4, οδός Ιτιάς 44, Βελμόρα",
+    "https://brilliantnodes.github.io/auction-deposit/live/v2e/ea-25204.html",
+    8400000000000000000,
+    300,
+    1796756640,
+    3600,
+    1796763840,
+    "009991805204/0/4",
+    100,
+    0,
+    0,
+    "registration"
+   ],
+   "value": "0",
+   "from": "0x9e2CEe8a832c55df54FcC012885bf469c18188e9",
+   "why": "auction opened",
+   "tx": "0x582ed9d3050a0b38a8db518ec2aaf681ac3a2d4240bf549d725199959db1654f",
+   "status": "ACCEPTED",
+   "sent_at": 1796755278.2970524,
+   "sent_utc": "2026-12-08 18:41:18",
+   "sent_dubai": "2026-12-08 22:41:18",
+   "execution": "SUCCESS",
+   "result": {
+    "state": "OPEN",
+    "settled_reason": "",
+    "hold": {
+     "ends": 0,
+     "hold_start": 0,
+     "long_stop": 0,
+     "objection": "",
+     "paid_at": 0
+    }
+   },
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "agree",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "idle",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "idle",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree"
+   },
+   "done_utc": "2026-12-08 18:41:34",
+   "done_dubai": "2026-12-08 22:41:34",
+   "done_at": 1796755294.5247464
+  },
+  {
+   "id": "old-ruling-open:deposit-1",
+   "case": "old-ruling-open",
+   "contract": "0xa82FDC4586397BA751DE8d5D413EEBFe3c35B2F2",
+   "fn": "deposit",
+   "args": [
+    "1",
+    "B-7201",
+    "eeede1e74025682b5b01ff0767f537c65f0a3ebaacd1469e34244ef405658ef2"
+   ],
+   "value": "8400000000000000000",
+   "from": "0x81FA79F07CE4B86ba2eE667D15c282708ad97a2B",
+   "why": "deposit lodged",
+   "tx": "0xd3f2c66b8f8f5e197331bc5431bfe713195931ae87c254cbacefdfbef9be94aa",
+   "status": "ACCEPTED",
+   "sent_at": 1796755280.981605,
+   "sent_utc": "2026-12-08 18:41:20",
+   "sent_dubai": "2026-12-08 22:41:20",
+   "execution": "SUCCESS",
+   "result": {
+    "ok": true,
+    "state": "OPEN",
+    "settled_reason": "",
+    "hold": {
+     "ends": 0,
+     "hold_start": 0,
+     "long_stop": 0,
+     "objection": "",
+     "paid_at": 0
+    }
+   },
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "idle",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "idle",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree"
+   },
+   "done_utc": "2026-12-08 18:41:46",
+   "done_dubai": "2026-12-08 22:41:46",
+   "done_at": 1796755306.301263
+  },
+  {
+   "id": "old-ruling-open:deposit-2",
+   "case": "old-ruling-open",
+   "contract": "0xa82FDC4586397BA751DE8d5D413EEBFe3c35B2F2",
+   "fn": "deposit",
+   "args": [
+    "1",
+    "B-7202",
+    "eeede1e74025682b5b01ff0767f537c65f0a3ebaacd1469e34244ef405658ef2"
+   ],
+   "value": "8400000000000000000",
+   "from": "0xcCE027e99d31F736B20B98f14a3bc65a34162F97",
+   "why": "deposit lodged",
+   "tx": "0x606ddc66b96f0deced0dbf17be0c70485ef4b8619ce799e7009119e5121ed8fb",
+   "status": "ACCEPTED",
+   "sent_at": 1796755280.9862764,
+   "sent_utc": "2026-12-08 18:41:20",
+   "sent_dubai": "2026-12-08 22:41:20",
+   "execution": "SUCCESS",
+   "result": {
+    "ok": true,
+    "state": "OPEN",
+    "settled_reason": "",
+    "hold": {
+     "ends": 0,
+     "hold_start": 0,
+     "long_stop": 0,
+     "objection": "",
+     "paid_at": 0
+    }
+   },
+   "votes": {
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "idle",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "idle",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree"
+   },
+   "done_utc": "2026-12-08 18:41:36",
+   "done_dubai": "2026-12-08 22:41:36",
+   "done_at": 1796755296.6101632
+  },
+  {
+   "id": "code-in-reasons:deposit-1",
+   "case": "code-in-reasons",
+   "contract": "0x1761fD1E22D3b542f3621D31784af12D834ED5b3",
+   "fn": "deposit",
+   "args": [
+    "1",
+    "B-7301",
+    "45cd4ae6773bf6b11f26847eefb6ce040972e108775bd1bb882d50e43ef5a33a"
+   ],
+   "value": "8400000000000000000",
+   "from": "0x2C65207edC07499498802C95230E7ca2aFb311f8",
+   "why": "deposit lodged",
+   "tx": "0xb959ed1043cfffbe2cfc35d9685ed58e48cef0ce502279ab15acc8383603f419",
+   "status": "ACCEPTED",
+   "sent_at": 1796755281.165263,
+   "sent_utc": "2026-12-08 18:41:21",
+   "sent_dubai": "2026-12-08 22:41:21",
+   "execution": "SUCCESS",
+   "result": {
+    "ok": true,
+    "state": "OPEN",
+    "settled_reason": "",
+    "hold": {
+     "ends": 0,
+     "hold_start": 0,
+     "long_stop": 0,
+     "objection": "",
+     "paid_at": 0
+    }
+   },
+   "votes": {
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "agree",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "idle",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "idle"
+   },
+   "done_utc": "2026-12-08 18:41:36",
+   "done_dubai": "2026-12-08 22:41:36",
+   "done_at": 1796755296.778738
+  },
+  {
+   "id": "code-in-reasons:deposit-2",
+   "case": "code-in-reasons",
+   "contract": "0x1761fD1E22D3b542f3621D31784af12D834ED5b3",
+   "fn": "deposit",
+   "args": [
+    "1",
+    "B-7302",
+    "45cd4ae6773bf6b11f26847eefb6ce040972e108775bd1bb882d50e43ef5a33a"
+   ],
+   "value": "8400000000000000000",
+   "from": "0x335693420fe2346e2E42655e89F0AC7f3E155B32",
+   "why": "deposit lodged",
+   "tx": "0x98bc06548d1a7109f22b95f2d99137c61387341cb6429fe62b164bc6e8f0c69d",
+   "status": "ACCEPTED",
+   "sent_at": 1796755281.1684024,
+   "sent_utc": "2026-12-08 18:41:21",
+   "sent_dubai": "2026-12-08 22:41:21",
+   "execution": "SUCCESS",
+   "result": {
+    "ok": true,
+    "state": "OPEN",
+    "settled_reason": "",
+    "hold": {
+     "ends": 0,
+     "hold_start": 0,
+     "long_stop": 0,
+     "objection": "",
+     "paid_at": 0
+    }
+   },
+   "votes": {
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "idle",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "idle",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree"
+   },
+   "done_utc": "2026-12-08 18:41:41",
+   "done_dubai": "2026-12-08 22:41:41",
+   "done_at": 1796755301.4917216
+  },
+  {
+   "id": "objection-annulled:open",
+   "case": "objection-annulled",
+   "contract": "0xe1a55F484b32A2C6E1f2A0965580390c51EA48F8",
+   "fn": "open_auction",
+   "args": [
+    "EA-25201",
+    "Διαμέρισμα Α1, οδός Ιτιάς 41, Βελμόρα",
+    "https://brilliantnodes.github.io/auction-deposit/live/v2e/ea-25201.html",
+    8400000000000000000,
+    300,
+    1796756640,
+    3600,
+    1796763840,
+    "009991805201/0/1",
+    100,
+    900,
+    2400,
+    "registration"
+   ],
+   "value": "0",
+   "from": "0xDA7976F5EB3029767998CCA2cDCC496267dB1427",
+   "why": "auction opened",
+   "tx": "0x4b91f241bda367faa218d7b08ed490ea7935bfc26fb54819f9344c55dabbe753",
+   "status": "ACCEPTED",
+   "sent_at": 1796755290.3776085,
+   "sent_utc": "2026-12-08 18:41:30",
+   "sent_dubai": "2026-12-08 22:41:30",
+   "execution": "SUCCESS",
+   "result": {
+    "state": "OPEN",
+    "settled_reason": "",
+    "hold": {
+     "ends": 0,
+     "hold_start": 0,
+     "long_stop": 0,
+     "objection": "",
+     "paid_at": 0
+    }
+   },
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "idle",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "idle",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "agree"
+   },
+   "done_utc": "2026-12-08 18:41:41",
+   "done_dubai": "2026-12-08 22:41:41",
+   "done_at": 1796755301.597403
+  },
+  {
+   "id": "long-decision:deposit-1",
+   "case": "long-decision",
+   "contract": "0x8aAB6f673cCC2Add9ae435aF25617Ead2C4ade5B",
+   "fn": "deposit",
+   "args": [
+    "1",
+    "B-7501",
+    "1b7d74b84fa06b47907e984506807b3d75db29f5bdc32318418c67223d7ffe9c"
+   ],
+   "value": "8400000000000000000",
+   "from": "0x9E8a18331a3d3bB3192fe378b8cEFe447b6E7B55",
+   "why": "deposit lodged",
+   "tx": "0x43e42040208c207cc4304144cddc47dee3bf368ef6d30d027fed8f7b2b348002",
+   "status": "ACCEPTED",
+   "sent_at": 1796755294.2221644,
+   "sent_utc": "2026-12-08 18:41:34",
+   "sent_dubai": "2026-12-08 22:41:34",
+   "execution": "SUCCESS",
+   "result": {
+    "ok": true,
+    "state": "OPEN",
+    "settled_reason": "",
+    "hold": {
+     "ends": 0,
+     "hold_start": 0,
+     "long_stop": 0,
+     "objection": "",
+     "paid_at": 0
+    }
+   },
+   "votes": {
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "idle",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "idle"
+   },
+   "done_utc": "2026-12-08 18:41:54",
+   "done_dubai": "2026-12-08 22:41:54",
+   "done_at": 1796755314.2113273
+  },
+  {
+   "id": "long-decision:deposit-2",
+   "case": "long-decision",
+   "contract": "0x8aAB6f673cCC2Add9ae435aF25617Ead2C4ade5B",
+   "fn": "deposit",
+   "args": [
+    "1",
+    "B-7502",
+    "1b7d74b84fa06b47907e984506807b3d75db29f5bdc32318418c67223d7ffe9c"
+   ],
+   "value": "8400000000000000000",
+   "from": "0x998FFE38A272aeba606bEf02e30a3656596bB950",
+   "why": "deposit lodged",
+   "tx": "0xd396d24ac9c439dbe67bb5503afdf61e8844c666340137dda57f506cc30ebf19",
+   "status": "ACCEPTED",
+   "sent_at": 1796755294.225295,
+   "sent_utc": "2026-12-08 18:41:34",
+   "sent_dubai": "2026-12-08 22:41:34",
+   "execution": "SUCCESS",
+   "result": {
+    "ok": true,
+    "state": "OPEN",
+    "settled_reason": "",
+    "hold": {
+     "ends": 0,
+     "hold_start": 0,
+     "long_stop": 0,
+     "objection": "",
+     "paid_at": 0
+    }
+   },
+   "votes": {
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "idle",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree"
+   },
+   "done_utc": "2026-12-08 18:41:45",
+   "done_dubai": "2026-12-08 22:41:45",
+   "done_at": 1796755305.1996744
+  },
+  {
+   "id": "code-other-date:deposit-2",
+   "case": "code-other-date",
+   "contract": "0xe988c5f919aB5Bec0fE57572842964e79d62f7A7",
+   "fn": "deposit",
+   "args": [
+    "1",
+    "B-7402",
+    "5b89c7de02816013ef77119a6455c4d4f59d54165e524697e72629829360f3a8"
+   ],
+   "value": "8400000000000000000",
+   "from": "0x734420f9E0FDe5c974380E59e07c46d1b727fb30",
+   "why": "deposit lodged",
+   "tx": "0xe15a1be1e0532c3125ca21d780077c67ec9ea00b53d003c72de4e6b6a48763e5",
+   "status": "ACCEPTED",
+   "sent_at": 1796755295.5533574,
+   "sent_utc": "2026-12-08 18:41:35",
+   "sent_dubai": "2026-12-08 22:41:35",
+   "execution": "SUCCESS",
+   "result": {
+    "ok": true,
+    "state": "OPEN",
+    "settled_reason": "",
+    "hold": {
+     "ends": 0,
+     "hold_start": 0,
+     "long_stop": 0,
+     "objection": "",
+     "paid_at": 0
+    }
+   },
+   "votes": {
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "idle",
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "agree",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "idle",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree"
+   },
+   "done_utc": "2026-12-08 18:41:47",
+   "done_dubai": "2026-12-08 22:41:47",
+   "done_at": 1796755307.1107745
+  },
+  {
+   "id": "code-other-date:deposit-1",
+   "case": "code-other-date",
+   "contract": "0xe988c5f919aB5Bec0fE57572842964e79d62f7A7",
+   "fn": "deposit",
+   "args": [
+    "1",
+    "B-7401",
+    "5b89c7de02816013ef77119a6455c4d4f59d54165e524697e72629829360f3a8"
+   ],
+   "value": "8400000000000000000",
+   "from": "0xE6fD3472230bE5df31665e65bCF93E272Fa18d35",
+   "why": "deposit lodged",
+   "tx": "0x8093da15df79db19ee2a1441a0347128db7f9417b510fb771de052bf6a551917",
+   "status": "ACCEPTED",
+   "sent_at": 1796755295.5536811,
+   "sent_utc": "2026-12-08 18:41:35",
+   "sent_dubai": "2026-12-08 22:41:35",
+   "execution": "SUCCESS",
+   "result": {
+    "ok": true,
+    "state": "OPEN",
+    "settled_reason": "",
+    "hold": {
+     "ends": 0,
+     "hold_start": 0,
+     "long_stop": 0,
+     "objection": "",
+     "paid_at": 0
+    }
+   },
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "idle",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree"
+   },
+   "done_utc": "2026-12-08 18:41:55",
+   "done_dubai": "2026-12-08 22:41:55",
+   "done_at": 1796755315.7865665
+  },
+  {
+   "id": "objection-annulled:deposit-1",
+   "case": "objection-annulled",
+   "contract": "0xe1a55F484b32A2C6E1f2A0965580390c51EA48F8",
+   "fn": "deposit",
+   "args": [
+    "1",
+    "B-7101",
+    "df467377a7780ac0e6bf70766e883f1be4245d4c18abd480727ecae9c15b4597"
+   ],
+   "value": "8400000000000000000",
+   "from": "0xE4A196068A51ddaC3081D069254d040192AF964A",
+   "why": "deposit lodged",
+   "tx": "0x97933e4a758851f2f728eefec30836564c9b6ad9b1d117e68b8ba28417130252",
+   "status": "ACCEPTED",
+   "sent_at": 1796755302.4856703,
+   "sent_utc": "2026-12-08 18:41:42",
+   "sent_dubai": "2026-12-08 22:41:42",
+   "execution": "SUCCESS",
+   "result": {
+    "ok": true,
+    "state": "OPEN",
+    "settled_reason": "",
+    "hold": {
+     "ends": 0,
+     "hold_start": 0,
+     "long_stop": 0,
+     "objection": "",
+     "paid_at": 0
+    }
+   },
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "agree",
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "idle",
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "agree",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "idle"
+   },
+   "done_utc": "2026-12-08 18:41:53",
+   "done_dubai": "2026-12-08 22:41:53",
+   "done_at": 1796755313.9652486
+  },
+  {
+   "id": "objection-annulled:deposit-2",
+   "case": "objection-annulled",
+   "contract": "0xe1a55F484b32A2C6E1f2A0965580390c51EA48F8",
+   "fn": "deposit",
+   "args": [
+    "1",
+    "B-7102",
+    "df467377a7780ac0e6bf70766e883f1be4245d4c18abd480727ecae9c15b4597"
+   ],
+   "value": "8400000000000000000",
+   "from": "0x3A6A71EfCB9aC8fFaf24017E341C0d0ad42930aA",
+   "why": "deposit lodged",
+   "tx": "0x06026d52cde38a213b6ec048ffc1cce29e5648f37cb750cd5e6c88c98480f8e4",
+   "status": "ACCEPTED",
+   "sent_at": 1796755302.489696,
+   "sent_utc": "2026-12-08 18:41:42",
+   "sent_dubai": "2026-12-08 22:41:42",
+   "execution": "SUCCESS",
+   "result": {
+    "ok": true,
+    "state": "OPEN",
+    "settled_reason": "",
+    "hold": {
+     "ends": 0,
+     "hold_start": 0,
+     "long_stop": 0,
+     "objection": "",
+     "paid_at": 0
+    }
+   },
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "idle",
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "idle",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree"
+   },
+   "done_utc": "2026-12-08 18:41:54",
+   "done_dubai": "2026-12-08 22:41:54",
+   "done_at": 1796755314.029751
+  },
+  {
+   "id": "objection-annulled:p0",
+   "case": "objection-annulled",
+   "contract": "0xe1a55F484b32A2C6E1f2A0965580390c51EA48F8",
+   "fn": "read_record",
+   "args": [
+    "1"
+   ],
+   "value": "0",
+   "from": "0x79c417E8DA713786BaEA5517c301A52f4Ba31cAf",
+   "why": "record reading 1",
+   "tx": "0x8f98d68fa06b05003edde627d92970796232d42a0fe40827da1e9804dc2a1545",
+   "status": "ACCEPTED",
+   "sent_at": 1796756940.000191,
+   "sent_utc": "2026-12-08 19:09:00",
+   "sent_dubai": "2026-12-08 23:09:00",
+   "readings_before": 0,
+   "execution": "SUCCESS",
+   "result": {
+    "ok": true,
+    "read": true,
+    "reading": {
+     "balance": "PENDING",
+     "kind": "READ",
+     "objection": "NONE",
+     "registration": "NOT_YET",
+     "status": "COMPLETED",
+     "winner": "B-7102"
+    },
+    "state": "OPEN",
+    "settled_reason": "",
+    "hold": {
+     "ends": 0,
+     "hold_start": 0,
+     "long_stop": 0,
+     "objection": "",
+     "paid_at": 0
+    }
+   },
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "idle",
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "idle",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree"
+   },
+   "done_utc": "2026-12-08 19:09:25",
+   "done_dubai": "2026-12-08 23:09:25",
+   "done_at": 1796756965.91247
+  },
+  {
+   "id": "old-ruling-open:p0",
+   "case": "old-ruling-open",
+   "contract": "0xa82FDC4586397BA751DE8d5D413EEBFe3c35B2F2",
+   "fn": "read_ruling",
+   "args": [
+    "1",
+    "https://brilliantnodes.github.io/auction-deposit/live/v2e/old-ruling-open-h07.html"
+   ],
+   "value": "0",
+   "from": "0x3fE5d1E462a1D8C85E23e84CBDaD2a55DBb35eed",
+   "why": "ruling reading (main) 1",
+   "tx": "0xd86da36a5e1bfa77c4a85a198071009e7354b2b443832ce17311c852fbf706a7",
+   "status": "ACCEPTED",
+   "sent_at": 1796756947.0002527,
+   "sent_utc": "2026-12-08 19:09:07",
+   "sent_dubai": "2026-12-08 23:09:07",
+   "readings_before": 0,
+   "execution": "SUCCESS",
+   "result": {
+    "ok": true,
+    "read": true,
+    "effect": "NONE",
+    "why": "another auction of this property (the decision's auction date is 2025-03-12, this auction's is 2026-12-08)",
+    "ruling": {
+     "auction": "",
+     "conditional": false,
+     "date": "2025-03-12",
+     "kaek": "009991805202/0/2",
+     "kind": "READ",
+     "outcome": "GRANTS",
+     "scope": "WHOLE",
+     "share": 100,
+     "type": "SUSPENSION"
+    },
+    "state": "OPEN",
+    "settled_reason": "",
+    "hold": {
+     "ends": 0,
+     "hold_start": 0,
+     "long_stop": 0,
+     "objection": "",
+     "paid_at": 0
+    }
+   },
+   "votes": {
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "idle",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "idle",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree"
+   },
+   "done_utc": "2026-12-08 19:09:23",
+   "done_dubai": "2026-12-08 23:09:23",
+   "done_at": 1796756963.960757
+  },
+  {
+   "id": "code-in-reasons:p0",
+   "case": "code-in-reasons",
+   "contract": "0x1761fD1E22D3b542f3621D31784af12D834ED5b3",
+   "fn": "read_record",
+   "args": [
+    "1"
+   ],
+   "value": "0",
+   "from": "0xc65A3ba599d8a1Eb1B375a5aA8909DBb180bB995",
+   "why": "record reading 1",
+   "tx": "0x7c4bb89389edf524a53735a4aa4f2498d62011d87284267ee1686bfa9a686b3a",
+   "status": "ACCEPTED",
+   "sent_at": 1796756954.000211,
+   "sent_utc": "2026-12-08 19:09:14",
+   "sent_dubai": "2026-12-08 23:09:14",
+   "readings_before": 0,
+   "execution": "SUCCESS",
+   "result": {
+    "ok": true,
+    "read": true,
+    "reading": {
+     "balance": "PENDING",
+     "kind": "READ",
+     "objection": "NONE",
+     "registration": "NOT_YET",
+     "status": "COMPLETED",
+     "winner": "B-7302"
+    },
+    "state": "OPEN",
+    "settled_reason": "",
+    "hold": {
+     "ends": 0,
+     "hold_start": 0,
+     "long_stop": 0,
+     "objection": "",
+     "paid_at": 0
+    }
+   },
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "idle",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "idle",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree"
+   },
+   "done_utc": "2026-12-08 19:09:35",
+   "done_dubai": "2026-12-08 23:09:35",
+   "done_at": 1796756975.4345133
+  },
+  {
+   "id": "code-other-date:p0",
+   "case": "code-other-date",
+   "contract": "0xe988c5f919aB5Bec0fE57572842964e79d62f7A7",
+   "fn": "read_ruling",
+   "args": [
+    "1",
+    "https://brilliantnodes.github.io/auction-deposit/live/v2e/code-other-date-r01.html"
+   ],
+   "value": "0",
+   "from": "0x742FCDf34d4cd70Aef14b80B12693ae648B981a9",
+   "why": "ruling reading (main) 1",
+   "tx": "0x077550257ab13100f2e9cd5ad8d2fd71baa9238b3aafb1e24dd2ed2ef52440b7",
+   "status": "ACCEPTED",
+   "sent_at": 1796756961.0002797,
+   "sent_utc": "2026-12-08 19:09:21",
+   "sent_dubai": "2026-12-08 23:09:21",
+   "readings_before": 0,
+   "execution": "SUCCESS",
+   "result": {
+    "ok": true,
+    "read": true,
+    "effect": "NONE",
+    "why": "the order names this auction's code but another date (2025-03-12; this auction's is 2026-12-08)",
+    "ruling": {
+     "auction": "EA-25204",
+     "conditional": false,
+     "date": "2025-03-12",
+     "kaek": "009991805204/0/4",
+     "kind": "READ",
+     "outcome": "GRANTS",
+     "scope": "WHOLE",
+     "share": 100,
+     "type": "SUSPENSION"
+    },
+    "state": "OPEN",
+    "settled_reason": "",
+    "hold": {
+     "ends": 0,
+     "hold_start": 0,
+     "long_stop": 0,
+     "objection": "",
+     "paid_at": 0
+    }
+   },
+   "votes": {
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "idle",
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "agree",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "idle"
+   },
+   "done_utc": "2026-12-08 19:09:47",
+   "done_dubai": "2026-12-08 23:09:47",
+   "done_at": 1796756987.1910481
+  },
+  {
+   "id": "long-decision:p0",
+   "case": "long-decision",
+   "contract": "0x8aAB6f673cCC2Add9ae435aF25617Ead2C4ade5B",
+   "fn": "read_record",
+   "args": [
+    "1"
+   ],
+   "value": "0",
+   "from": "0x4B697f3dE1712e92827f42325e81b242eDFa3398",
+   "why": "record reading 1",
+   "tx": "0x4d4147c875d5c001e0df90fa98092ba0b9cd65a60cce66049240507f0d843989",
+   "status": "ACCEPTED",
+   "sent_at": 1796756968.0002046,
+   "sent_utc": "2026-12-08 19:09:28",
+   "sent_dubai": "2026-12-08 23:09:28",
+   "readings_before": 0,
+   "execution": "SUCCESS",
+   "result": {
+    "ok": true,
+    "read": true,
+    "reading": {
+     "balance": "",
+     "kind": "READ",
+     "status": "SCHEDULED",
+     "winner": ""
+    },
+    "state": "OPEN",
+    "settled_reason": "",
+    "hold": {
+     "ends": 0,
+     "hold_start": 0,
+     "long_stop": 0,
+     "objection": "",
+     "paid_at": 0
+    }
+   },
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "idle",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "idle",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree"
+   },
+   "done_utc": "2026-12-08 19:10:07",
+   "done_dubai": "2026-12-08 23:10:07",
+   "done_at": 1796757007.6224906
+  },
+  {
+   "id": "long-decision:p1",
+   "case": "long-decision",
+   "contract": "0x8aAB6f673cCC2Add9ae435aF25617Ead2C4ade5B",
+   "fn": "read_ruling",
+   "args": [
+    "1",
+    "https://brilliantnodes.github.io/auction-deposit/live/v2e/long-decision-r01.html"
+   ],
+   "value": "0",
+   "from": "0x4B697f3dE1712e92827f42325e81b242eDFa3398",
+   "why": "ruling reading (main) 1",
+   "tx": "0x69ac616c904efb73792551a9eeddc7eb5805be476c08835be814219149e03e93",
+   "status": "ACCEPTED",
+   "sent_at": 1796757028.000326,
+   "sent_utc": "2026-12-08 19:10:28",
+   "sent_dubai": "2026-12-08 23:10:28",
+   "readings_before": 1,
+   "execution": "SUCCESS",
+   "result": {
+    "ok": true,
+    "read": true,
+    "effect": "SUSPENDS",
+    "why": "the court suspends the auction",
+    "ruling": {
+     "auction": "EA-25205",
+     "conditional": false,
+     "date": "",
+     "kaek": "009991805205/0/5",
+     "kind": "READ",
+     "outcome": "GRANTS",
+     "scope": "WHOLE",
+     "share": 100,
+     "type": "SUSPENSION"
+    },
+    "state": "OPEN",
+    "settled_reason": "",
+    "hold": {
+     "ends": 0,
+     "hold_start": 0,
+     "long_stop": 0,
+     "objection": "",
+     "paid_at": 0
+    }
+   },
+   "votes": {
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "idle",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "idle"
+   },
+   "done_utc": "2026-12-08 19:10:58",
+   "done_dubai": "2026-12-08 23:10:58",
+   "done_at": 1796757058.0522563
+  },
+  {
+   "id": "old-ruling-open:p1",
+   "case": "old-ruling-open",
+   "contract": "0xa82FDC4586397BA751DE8d5D413EEBFe3c35B2F2",
+   "fn": "read_ruling",
+   "args": [
+    "1",
+    "https://brilliantnodes.github.io/auction-deposit/live/v2e/old-ruling-open-h07.html"
+   ],
+   "value": "0",
+   "from": "0x3fE5d1E462a1D8C85E23e84CBDaD2a55DBb35eed",
+   "why": "ruling reading (main) 2",
+   "tx": "0x30431d86cdc2f72a3d4f87a2a47cb808d346e6f8d3fcba511831689a658e23be",
+   "status": "ACCEPTED",
+   "sent_at": 1796757323.9609892,
+   "sent_utc": "2026-12-08 19:15:23",
+   "sent_dubai": "2026-12-08 23:15:23",
+   "readings_before": 1,
+   "execution": "SUCCESS",
+   "result": {
+    "ok": true,
+    "read": true,
+    "effect": "NONE",
+    "why": "another auction of this property (the decision's auction date is 2025-03-12, this auction's is 2026-12-08)",
+    "ruling": {
+     "auction": "",
+     "conditional": false,
+     "date": "2025-03-12",
+     "kaek": "009991805202/0/2",
+     "kind": "READ",
+     "outcome": "GRANTS",
+     "scope": "WHOLE",
+     "share": 100,
+     "type": "SUSPENSION"
+    },
+    "state": "OPEN",
+    "settled_reason": "",
+    "hold": {
+     "ends": 0,
+     "hold_start": 0,
+     "long_stop": 0,
+     "objection": "",
+     "paid_at": 0
+    }
+   },
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "idle",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "idle",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree"
+   },
+   "done_utc": "2026-12-08 19:15:40",
+   "done_dubai": "2026-12-08 23:15:40",
+   "done_at": 1796757340.8305585
+  },
+  {
+   "id": "objection-annulled:p1",
+   "case": "objection-annulled",
+   "contract": "0xe1a55F484b32A2C6E1f2A0965580390c51EA48F8",
+   "fn": "read_record",
+   "args": [
+    "1"
+   ],
+   "value": "0",
+   "from": "0x79c417E8DA713786BaEA5517c301A52f4Ba31cAf",
+   "why": "record reading 2",
+   "tx": "0x17bdb88b50fdc6e95570c12936bd49bd436d985765b4d669aa994e78c47c9c25",
+   "status": "ACCEPTED",
+   "sent_at": 1796757325.913235,
+   "sent_utc": "2026-12-08 19:15:25",
+   "sent_dubai": "2026-12-08 23:15:25",
+   "readings_before": 1,
+   "execution": "SUCCESS",
+   "result": {
+    "ok": true,
+    "read": true,
+    "reading": {
+     "balance": "PENDING",
+     "kind": "READ",
+     "objection": "NONE",
+     "registration": "NOT_YET",
+     "status": "COMPLETED",
+     "winner": "B-7102"
+    },
+    "state": "WON_PENDING",
+    "settled_reason": "",
+    "hold": {
+     "ends": 0,
+     "hold_start": 0,
+     "long_stop": 0,
+     "objection": "",
+     "paid_at": 0
+    }
+   },
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "idle",
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "idle",
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+   },
+   "done_utc": "2026-12-08 19:15:46",
+   "done_dubai": "2026-12-08 23:15:46",
+   "done_at": 1796757346.7105412
+  },
+  {
+   "id": "code-in-reasons:p1",
+   "case": "code-in-reasons",
+   "contract": "0x1761fD1E22D3b542f3621D31784af12D834ED5b3",
+   "fn": "read_record",
+   "args": [
+    "1"
+   ],
+   "value": "0",
+   "from": "0xc65A3ba599d8a1Eb1B375a5aA8909DBb180bB995",
+   "why": "record reading 2",
+   "tx": "0x08fa2f9444fbf41f43865f60bbc944ea6468ac2786fec94f2b93277d8d118849",
+   "status": "ACCEPTED",
+   "sent_at": 1796757335.4347649,
+   "sent_utc": "2026-12-08 19:15:35",
+   "sent_dubai": "2026-12-08 23:15:35",
+   "readings_before": 1,
+   "execution": "SUCCESS",
+   "result": {
+    "ok": true,
+    "read": true,
+    "reading": {
+     "balance": "PENDING",
+     "kind": "READ",
+     "objection": "NONE",
+     "registration": "NOT_YET",
+     "status": "COMPLETED",
+     "winner": "B-7302"
+    },
+    "state": "WON_PENDING",
+    "settled_reason": "",
+    "hold": {
+     "ends": 0,
+     "hold_start": 0,
+     "long_stop": 0,
+     "objection": "",
+     "paid_at": 0
+    }
+   },
+   "votes": {
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "idle",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "idle",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "agree"
+   },
+   "done_utc": "2026-12-08 19:15:51",
+   "done_dubai": "2026-12-08 23:15:51",
+   "done_at": 1796757351.8363388
+  },
+  {
+   "id": "code-other-date:p1",
+   "case": "code-other-date",
+   "contract": "0xe988c5f919aB5Bec0fE57572842964e79d62f7A7",
+   "fn": "read_ruling",
+   "args": [
+    "1",
+    "https://brilliantnodes.github.io/auction-deposit/live/v2e/code-other-date-r01.html"
+   ],
+   "value": "0",
+   "from": "0x742FCDf34d4cd70Aef14b80B12693ae648B981a9",
+   "why": "ruling reading (main) 2",
+   "tx": "0x83a236ba1d25c291e7634e37cf3f7915f47e890d759d14e41a4e8f4e99942b45",
+   "status": "ACCEPTED",
+   "sent_at": 1796757347.1932385,
+   "sent_utc": "2026-12-08 19:15:47",
+   "sent_dubai": "2026-12-08 23:15:47",
+   "readings_before": 1,
+   "execution": "SUCCESS",
+   "result": {
+    "ok": true,
+    "read": true,
+    "effect": "NONE",
+    "why": "the order names this auction's code but another date (2025-03-12; this auction's is 2026-12-08)",
+    "ruling": {
+     "auction": "EA-25204",
+     "conditional": false,
+     "date": "2025-03-12",
+     "kaek": "009991805204/0/4",
+     "kind": "READ",
+     "outcome": "GRANTS",
+     "scope": "WHOLE",
+     "share": 100,
+     "type": "SUSPENSION"
+    },
+    "state": "OPEN",
+    "settled_reason": "",
+    "hold": {
+     "ends": 0,
+     "hold_start": 0,
+     "long_stop": 0,
+     "objection": "",
+     "paid_at": 0
+    }
+   },
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "idle",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "idle",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+   },
+   "done_utc": "2026-12-08 19:16:04",
+   "done_dubai": "2026-12-08 23:16:04",
+   "done_at": 1796757364.1706452
+  },
+  {
+   "id": "long-decision:p2",
+   "case": "long-decision",
+   "contract": "0x8aAB6f673cCC2Add9ae435aF25617Ead2C4ade5B",
+   "fn": "read_ruling",
+   "args": [
+    "1",
+    "https://brilliantnodes.github.io/auction-deposit/live/v2e/long-decision-r01.html"
+   ],
+   "value": "0",
+   "from": "0x4B697f3dE1712e92827f42325e81b242eDFa3398",
+   "why": "ruling reading (main) 2",
+   "tx": "0x354a14864d6f058e8ff67756f25dc71865ac8e099c21d5b3c1e666187ac74cdd",
+   "status": "ACCEPTED",
+   "sent_at": 1796757418.0524662,
+   "sent_utc": "2026-12-08 19:16:58",
+   "sent_dubai": "2026-12-08 23:16:58",
+   "readings_before": 2,
+   "execution": "SUCCESS",
+   "result": {
+    "ok": true,
+    "read": true,
+    "effect": "SUSPENDS",
+    "why": "the court suspends the auction",
+    "ruling": {
+     "auction": "EA-25205",
+     "conditional": false,
+     "date": "",
+     "kaek": "009991805205/0/5",
+     "kind": "READ",
+     "outcome": "GRANTS",
+     "scope": "WHOLE",
+     "share": 100,
+     "type": "SUSPENSION"
+    },
+    "state": "SETTLED",
+    "settled_reason": "a confirmed court ruling suspended the auction",
+    "hold": {
+     "ends": 0,
+     "hold_start": 0,
+     "long_stop": 0,
+     "objection": "",
+     "paid_at": 0
+    }
+   },
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "idle",
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "idle",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "agree"
+   },
+   "done_utc": "2026-12-08 19:17:14",
+   "done_dubai": "2026-12-08 23:17:14",
+   "done_at": 1796757434.4501576
+  },
+  {
+   "id": "long-decision:withdraw-b4a",
+   "case": "long-decision",
+   "contract": "0x8aAB6f673cCC2Add9ae435aF25617Ead2C4ade5B",
+   "fn": "withdraw",
+   "args": [
+    0
+   ],
+   "value": "0",
+   "from": "0x9E8a18331a3d3bB3192fe378b8cEFe447b6E7B55",
+   "why": "withdraw everything credited",
+   "tx": "0x17c91c47bbf26c4d04ab0c419d8699a2d31a8d43c7726db01ac140ff6d4c2ff6",
+   "status": "ACCEPTED",
+   "sent_at": 1796757437.8419034,
+   "sent_utc": "2026-12-08 19:17:17",
+   "sent_dubai": "2026-12-08 23:17:17",
+   "execution": "SUCCESS",
+   "result": {
+    "ok": true
+   },
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "idle",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "agree"
+   },
+   "done_utc": "2026-12-08 19:17:29",
+   "done_dubai": "2026-12-08 23:17:29",
+   "done_at": 1796757449.5662215
+  },
+  {
+   "id": "long-decision:withdraw-b4b",
+   "case": "long-decision",
+   "contract": "0x8aAB6f673cCC2Add9ae435aF25617Ead2C4ade5B",
+   "fn": "withdraw",
+   "args": [
+    0
+   ],
+   "value": "0",
+   "from": "0x998FFE38A272aeba606bEf02e30a3656596bB950",
+   "why": "withdraw everything credited",
+   "tx": "0x533c34f14c502c5e0d08c972600091c3efa5432b6cd38f0ca01e3049fdc4024e",
+   "status": "ACCEPTED",
+   "sent_at": 1796757450.518929,
+   "sent_utc": "2026-12-08 19:17:30",
+   "sent_dubai": "2026-12-08 23:17:30",
+   "execution": "SUCCESS",
+   "result": {
+    "ok": true
+   },
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "idle",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "agree",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "idle"
+   },
+   "done_utc": "2026-12-08 19:17:37",
+   "done_dubai": "2026-12-08 23:17:37",
+   "done_at": 1796757457.4220462
+  },
+  {
+   "id": "objection-annulled:p2",
+   "case": "objection-annulled",
+   "contract": "0xe1a55F484b32A2C6E1f2A0965580390c51EA48F8",
+   "fn": "read_record",
+   "args": [
+    "1"
+   ],
+   "value": "0",
+   "from": "0x79c417E8DA713786BaEA5517c301A52f4Ba31cAf",
+   "why": "record reading 3",
+   "tx": "0xd1a16e254c20daf8ebde7f0827e55a598361b53eee4d6d9bd7b86ff35e8db844",
+   "status": "ACCEPTED",
+   "sent_at": 1796757706.7107904,
+   "sent_utc": "2026-12-08 19:21:46",
+   "sent_dubai": "2026-12-08 23:21:46",
+   "readings_before": 2,
+   "execution": "SUCCESS",
+   "result": {
+    "ok": true,
+    "read": true,
+    "reading": {
+     "balance": "PAID_IN_FULL",
+     "kind": "READ",
+     "objection": "PENDING",
+     "registration": "REGISTERED",
+     "status": "COMPLETED",
+     "winner": "B-7102"
+    },
+    "state": "WON_PENDING",
+    "settled_reason": "",
+    "hold": {
+     "ends": 0,
+     "hold_start": 0,
+     "long_stop": 0,
+     "objection": "",
+     "paid_at": 0
+    }
+   },
+   "votes": {
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "disagree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "idle",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "agree"
+   },
+   "done_utc": "2026-12-08 19:22:30",
+   "done_dubai": "2026-12-08 23:22:30",
+   "done_at": 1796757750.3441393
+  },
+  {
+   "id": "code-in-reasons:p2",
+   "case": "code-in-reasons",
+   "contract": "0x1761fD1E22D3b542f3621D31784af12D834ED5b3",
+   "fn": "read_record",
+   "args": [
+    "1"
+   ],
+   "value": "0",
+   "from": "0xc65A3ba599d8a1Eb1B375a5aA8909DBb180bB995",
+   "why": "record reading 3",
+   "tx": "0x304bf602e6efe1dd4fcdae8ea33ed129a1964c2da9e85e2f67940ce7c7f17c44",
+   "status": "ACCEPTED",
+   "sent_at": 1796757711.8365717,
+   "sent_utc": "2026-12-08 19:21:51",
+   "sent_dubai": "2026-12-08 23:21:51",
+   "readings_before": 2,
+   "execution": "SUCCESS",
+   "result": {
+    "ok": true,
+    "read": true,
+    "reading": {
+     "balance": "PAID_IN_FULL",
+     "kind": "READ",
+     "objection": "PENDING",
+     "registration": "REGISTERED",
+     "status": "COMPLETED",
+     "winner": "B-7302"
+    },
+    "state": "WON_PENDING",
+    "settled_reason": "",
+    "hold": {
+     "ends": 0,
+     "hold_start": 0,
+     "long_stop": 0,
+     "objection": "",
+     "paid_at": 0
+    }
+   },
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "idle",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "idle",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "agree"
+   },
+   "done_utc": "2026-12-08 19:22:18",
+   "done_dubai": "2026-12-08 23:22:18",
+   "done_at": 1796757738.6031904
+  },
+  {
+   "id": "code-other-date:p2",
+   "case": "code-other-date",
+   "contract": "0xe988c5f919aB5Bec0fE57572842964e79d62f7A7",
+   "fn": "read_record",
+   "args": [
+    "1"
+   ],
+   "value": "0",
+   "from": "0x742FCDf34d4cd70Aef14b80B12693ae648B981a9",
+   "why": "record reading 1",
+   "tx": "0x2de2003ac817b7d48cff01ae2f43aff36b4a69ad611a3aeeb2fcfc91d817e81b",
+   "status": "ACCEPTED",
+   "sent_at": 1796757801.0002892,
+   "sent_utc": "2026-12-08 19:23:21",
+   "sent_dubai": "2026-12-08 23:23:21",
+   "readings_before": 2,
+   "execution": "SUCCESS",
+   "result": {
+    "ok": true,
+    "read": true,
+    "reading": {
+     "balance": "PAID_IN_FULL",
+     "kind": "READ",
+     "status": "COMPLETED",
+     "winner": "B-7402"
+    },
+    "state": "OPEN",
+    "settled_reason": "",
+    "hold": {
+     "ends": 0,
+     "hold_start": 0,
+     "long_stop": 0,
+     "objection": "",
+     "paid_at": 0
+    }
+   },
+   "votes": {
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "idle",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "idle"
+   },
+   "done_utc": "2026-12-08 19:23:42",
+   "done_dubai": "2026-12-08 23:23:42",
+   "done_at": 1796757822.871066
+  },
+  {
+   "id": "old-ruling-open:p2",
+   "case": "old-ruling-open",
+   "contract": "0xa82FDC4586397BA751DE8d5D413EEBFe3c35B2F2",
+   "fn": "read_record",
+   "args": [
+    "1"
+   ],
+   "value": "0",
+   "from": "0x3fE5d1E462a1D8C85E23e84CBDaD2a55DBb35eed",
+   "why": "record reading 1",
+   "tx": "0x30843fd8390d58afda781542bec530fb20ee1be1bd66368aa0c0d52ac24cab79",
+   "status": "ACCEPTED",
+   "sent_at": 1796757967.2146866,
+   "sent_utc": "2026-12-08 19:26:07",
+   "sent_dubai": "2026-12-08 23:26:07",
+   "readings_before": 2,
+   "execution": "SUCCESS",
+   "result": {
+    "ok": true,
+    "read": true,
+    "reading": {
+     "balance": "PAID_IN_FULL",
+     "kind": "READ",
+     "status": "COMPLETED",
+     "winner": "B-7202"
+    },
+    "state": "OPEN",
+    "settled_reason": "",
+    "hold": {
+     "ends": 0,
+     "hold_start": 0,
+     "long_stop": 0,
+     "objection": "",
+     "paid_at": 0
+    }
+   },
+   "votes": {
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "idle",
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "agree",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "disagree",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+   },
+   "done_utc": "2026-12-08 19:26:23",
+   "done_dubai": "2026-12-08 23:26:23",
+   "done_at": 1796757983.7187412
+  },
+  {
+   "id": "code-in-reasons:p3",
+   "case": "code-in-reasons",
+   "contract": "0x1761fD1E22D3b542f3621D31784af12D834ED5b3",
+   "fn": "read_record",
+   "args": [
+    "1"
+   ],
+   "value": "0",
+   "from": "0xc65A3ba599d8a1Eb1B375a5aA8909DBb180bB995",
+   "why": "record reading 4",
+   "tx": "0x8c0065665a8895d671eb2c38d51aa1fe3d240cf77d4d36e1c1023f6599dbfd84",
+   "status": "ACCEPTED",
+   "sent_at": 1796758098.6034076,
+   "sent_utc": "2026-12-08 19:28:18",
+   "sent_dubai": "2026-12-08 23:28:18",
+   "readings_before": 3,
+   "execution": "SUCCESS",
+   "result": {
+    "ok": true,
+    "read": true,
+    "reading": {
+     "balance": "PAID_IN_FULL",
+     "kind": "READ",
+     "objection": "PENDING",
+     "registration": "REGISTERED",
+     "status": "COMPLETED",
+     "winner": "B-7302"
+    },
+    "state": "HELD",
+    "settled_reason": "",
+    "hold": {
+     "ends": 1796760501,
+     "hold_start": 1796758101,
+     "long_stop": 1796760501,
+     "objection": "PENDING",
+     "paid_at": 1796758101
+    }
+   },
+   "votes": {
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "idle",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "agree",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "idle",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+   },
+   "done_utc": "2026-12-08 19:28:39",
+   "done_dubai": "2026-12-08 23:28:39",
+   "done_at": 1796758119.3214169
+  },
+  {
+   "id": "objection-annulled:p3",
+   "case": "objection-annulled",
+   "contract": "0xe1a55F484b32A2C6E1f2A0965580390c51EA48F8",
+   "fn": "read_record",
+   "args": [
+    "1"
+   ],
+   "value": "0",
+   "from": "0x79c417E8DA713786BaEA5517c301A52f4Ba31cAf",
+   "why": "record reading 4",
+   "tx": "0xca6844377fb053767c06d4b198de6cfd213f4718b08eb4dbaf34b629c1833456",
+   "status": "ACCEPTED",
+   "sent_at": 1796758110.3444633,
+   "sent_utc": "2026-12-08 19:28:30",
+   "sent_dubai": "2026-12-08 23:28:30",
+   "readings_before": 3,
+   "execution": "SUCCESS",
+   "result": {
+    "ok": true,
+    "read": true,
+    "reading": {
+     "balance": "PAID_IN_FULL",
+     "kind": "READ",
+     "objection": "PENDING",
+     "registration": "REGISTERED",
+     "status": "COMPLETED",
+     "winner": "B-7102"
+    },
+    "state": "HELD",
+    "settled_reason": "",
+    "hold": {
+     "ends": 1796760513,
+     "hold_start": 1796758113,
+     "long_stop": 1796760513,
+     "objection": "PENDING",
+     "paid_at": 1796758113
+    }
+   },
+   "votes": {
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "idle",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "disagree",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+   },
+   "done_utc": "2026-12-08 19:28:47",
+   "done_dubai": "2026-12-08 23:28:47",
+   "done_at": 1796758127.1708255
+  },
+  {
+   "id": "code-in-reasons:p4",
+   "case": "code-in-reasons",
+   "contract": "0x1761fD1E22D3b542f3621D31784af12D834ED5b3",
+   "fn": "read_ruling",
+   "args": [
+    "1",
+    "https://brilliantnodes.github.io/auction-deposit/live/v2e/code-in-reasons-r15.html"
+   ],
+   "value": "0",
+   "from": "0xc65A3ba599d8a1Eb1B375a5aA8909DBb180bB995",
+   "why": "ruling reading (main) 1",
+   "tx": "0x49b3df14626d887b23eb2c2166a9ac772a40d9d8db5b63106818719c9bfcad0d",
+   "status": "ACCEPTED",
+   "sent_at": 1796758120.1426728,
+   "sent_utc": "2026-12-08 19:28:40",
+   "sent_dubai": "2026-12-08 23:28:40",
+   "readings_before": 4,
+   "execution": "SUCCESS",
+   "result": {
+    "ok": true,
+    "read": true,
+    "effect": "NONE",
+    "why": "another auction of this property (the decision's auction date is 2025-03-12, this auction's is 2026-12-08)",
+    "ruling": {
+     "auction": "",
+     "conditional": false,
+     "date": "2025-03-12",
+     "kaek": "009991805203/0/3",
+     "kind": "READ",
+     "outcome": "GRANTS",
+     "scope": "WHOLE",
+     "share": 100,
+     "type": "ANNULMENT"
+    },
+    "state": "HELD",
+    "settled_reason": "",
+    "hold": {
+     "ends": 1796760501,
+     "hold_start": 1796758101,
+     "long_stop": 1796760501,
+     "objection": "PENDING",
+     "paid_at": 1796758101
+    }
+   },
+   "votes": {
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "idle",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "idle",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree"
+   },
+   "done_utc": "2026-12-08 19:28:57",
+   "done_dubai": "2026-12-08 23:28:57",
+   "done_at": 1796758137.2573779
+  },
+  {
+   "id": "objection-annulled:p4",
+   "case": "objection-annulled",
+   "contract": "0xe1a55F484b32A2C6E1f2A0965580390c51EA48F8",
+   "fn": "read_ruling",
+   "args": [
+    "1",
+    "https://brilliantnodes.github.io/auction-deposit/live/v2e/objection-annulled-r15.html"
+   ],
+   "value": "0",
+   "from": "0x79c417E8DA713786BaEA5517c301A52f4Ba31cAf",
+   "why": "ruling reading (main) 1",
+   "tx": "0x27a271abd2ab1acd4707f389279c88a32ee516ba905146d82489711177d621ba",
+   "status": "ACCEPTED",
+   "sent_at": 1796758127.9663467,
+   "sent_utc": "2026-12-08 19:28:47",
+   "sent_dubai": "2026-12-08 23:28:47",
+   "readings_before": 4,
+   "execution": "SUCCESS",
+   "result": {
+    "ok": true,
+    "read": true,
+    "effect": "ANNULS",
+    "why": "the court annuls the auction",
+    "ruling": {
+     "auction": "EA-25201",
+     "conditional": false,
+     "date": "2026-12-08",
+     "kaek": "009991805201/0/1",
+     "kind": "READ",
+     "outcome": "GRANTS",
+     "scope": "WHOLE",
+     "share": 100,
+     "type": "ANNULMENT"
+    },
+    "state": "HELD",
+    "settled_reason": "",
+    "hold": {
+     "ends": 1796760513,
+     "hold_start": 1796758113,
+     "long_stop": 1796760513,
+     "objection": "PENDING",
+     "paid_at": 1796758113
+    }
+   },
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "idle",
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "idle",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree"
+   },
+   "done_utc": "2026-12-08 19:29:04",
+   "done_dubai": "2026-12-08 23:29:04",
+   "done_at": 1796758144.3639817
+  },
+  {
+   "id": "code-other-date:p3",
+   "case": "code-other-date",
+   "contract": "0xe988c5f919aB5Bec0fE57572842964e79d62f7A7",
+   "fn": "read_record",
+   "args": [
+    "1"
+   ],
+   "value": "0",
+   "from": "0x742FCDf34d4cd70Aef14b80B12693ae648B981a9",
+   "why": "record reading 2",
+   "tx": "0xe503d0e190aae4f820cd8ec653efbabe91aaa17a3d4d6eff54fe87ba5c1acd77",
+   "status": "ACCEPTED",
+   "sent_at": 1796758182.871305,
+   "sent_utc": "2026-12-08 19:29:42",
+   "sent_dubai": "2026-12-08 23:29:42",
+   "readings_before": 3,
+   "execution": "SUCCESS",
+   "result": {
+    "ok": true,
+    "read": true,
+    "reading": {
+     "balance": "PAID_IN_FULL",
+     "kind": "READ",
+     "status": "COMPLETED",
+     "winner": "B-7402"
+    },
+    "state": "SETTLED",
+    "settled_reason": "won by B-7402, balance paid in full",
+    "hold": {
+     "ends": 0,
+     "hold_start": 0,
+     "long_stop": 0,
+     "objection": "",
+     "paid_at": 0
+    }
+   },
+   "votes": {
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "disagree",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "disagree"
+   },
+   "done_utc": "2026-12-08 19:30:04",
+   "done_dubai": "2026-12-08 23:30:04",
+   "done_at": 1796758204.3264782
+  },
+  {
+   "id": "code-other-date:withdraw-c3",
+   "case": "code-other-date",
+   "contract": "0xe988c5f919aB5Bec0fE57572842964e79d62f7A7",
+   "fn": "withdraw",
+   "args": [
+    0
+   ],
+   "value": "0",
+   "from": "0x9e2CEe8a832c55df54FcC012885bf469c18188e9",
+   "why": "withdraw everything credited",
+   "tx": "0x5d9baefa50253af558bbdeb4484e7d87066b5c401bacea370d2f592157c2b888",
+   "status": "ACCEPTED",
+   "sent_at": 1796758206.7642157,
+   "sent_utc": "2026-12-08 19:30:06",
+   "sent_dubai": "2026-12-08 23:30:06",
+   "execution": "SUCCESS",
+   "result": {
+    "ok": true
+   },
+   "votes": {
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "agree",
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "idle",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree"
+   },
+   "done_utc": "2026-12-08 19:30:13",
+   "done_dubai": "2026-12-08 23:30:13",
+   "done_at": 1796758213.7421317
+  },
+  {
+   "id": "code-other-date:withdraw-b3a",
+   "case": "code-other-date",
+   "contract": "0xe988c5f919aB5Bec0fE57572842964e79d62f7A7",
+   "fn": "withdraw",
+   "args": [
+    0
+   ],
+   "value": "0",
+   "from": "0xE6fD3472230bE5df31665e65bCF93E272Fa18d35",
+   "why": "withdraw everything credited",
+   "tx": "0xdf03952ac1c5b46a60c3f2d22e5b707c1fdbe162d29b3fb0e3ba48fd11416a3f",
+   "status": "ACCEPTED",
+   "sent_at": 1796758214.701898,
+   "sent_utc": "2026-12-08 19:30:14",
+   "sent_dubai": "2026-12-08 23:30:14",
+   "execution": "SUCCESS",
+   "result": {
+    "ok": true
+   },
+   "votes": {
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "idle",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "agree",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "idle",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "agree",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree"
+   },
+   "done_utc": "2026-12-08 19:30:22",
+   "done_dubai": "2026-12-08 23:30:22",
+   "done_at": 1796758222.3712475
+  },
+  {
+   "id": "old-ruling-open:p3",
+   "case": "old-ruling-open",
+   "contract": "0xa82FDC4586397BA751DE8d5D413EEBFe3c35B2F2",
+   "fn": "read_record",
+   "args": [
+    "1"
+   ],
+   "value": "0",
+   "from": "0x3fE5d1E462a1D8C85E23e84CBDaD2a55DBb35eed",
+   "why": "record reading 2",
+   "tx": "0x737d57b367df1de895e90df7e238eceeedbf260329d63d0c36ad80cecf3a9d24",
+   "status": "ACCEPTED",
+   "sent_at": 1796758343.719812,
+   "sent_utc": "2026-12-08 19:32:23",
+   "sent_dubai": "2026-12-08 23:32:23",
+   "readings_before": 3,
+   "execution": "SUCCESS",
+   "result": {
+    "ok": true,
+    "read": true,
+    "reading": {
+     "balance": "PAID_IN_FULL",
+     "kind": "READ",
+     "status": "COMPLETED",
+     "winner": "B-7202"
+    },
+    "state": "SETTLED",
+    "settled_reason": "won by B-7202, balance paid in full",
+    "hold": {
+     "ends": 0,
+     "hold_start": 0,
+     "long_stop": 0,
+     "objection": "",
+     "paid_at": 0
+    }
+   },
+   "votes": {
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "idle",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "agree",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "idle"
+   },
+   "done_utc": "2026-12-08 19:32:55",
+   "done_dubai": "2026-12-08 23:32:55",
+   "done_at": 1796758375.1502283
+  },
+  {
+   "id": "old-ruling-open:withdraw-c1",
+   "case": "old-ruling-open",
+   "contract": "0xa82FDC4586397BA751DE8d5D413EEBFe3c35B2F2",
+   "fn": "withdraw",
+   "args": [
+    0
+   ],
+   "value": "0",
+   "from": "0xeb68CA305011d0f5A4dd43E720015D879740FFd2",
+   "why": "withdraw everything credited",
+   "tx": "0xd0fba72501850a4ff8381a850f14ebbae6293b6b5c4e29f56f7b469f25ceaf95",
+   "status": "ACCEPTED",
+   "sent_at": 1796758377.588848,
+   "sent_utc": "2026-12-08 19:32:57",
+   "sent_dubai": "2026-12-08 23:32:57",
+   "execution": "SUCCESS",
+   "result": {
+    "ok": true
+   },
+   "votes": {
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "agree",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "idle",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "idle"
+   },
+   "done_utc": "2026-12-08 19:33:10",
+   "done_dubai": "2026-12-08 23:33:10",
+   "done_at": 1796758390.227188
+  },
+  {
+   "id": "old-ruling-open:withdraw-b1a",
+   "case": "old-ruling-open",
+   "contract": "0xa82FDC4586397BA751DE8d5D413EEBFe3c35B2F2",
+   "fn": "withdraw",
+   "args": [
+    0
+   ],
+   "value": "0",
+   "from": "0x81FA79F07CE4B86ba2eE667D15c282708ad97a2B",
+   "why": "withdraw everything credited",
+   "tx": "0xd95c97c82bdfd7755f8e99daa51115bbcc09992eb6c21dc795dd3e8d2f14c164",
+   "status": "ACCEPTED",
+   "sent_at": 1796758391.2626328,
+   "sent_utc": "2026-12-08 19:33:11",
+   "sent_dubai": "2026-12-08 23:33:11",
+   "execution": "SUCCESS",
+   "result": {
+    "ok": true
+   },
+   "votes": {
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "agree",
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "agree",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "idle",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "idle",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree"
+   },
+   "done_utc": "2026-12-08 19:33:18",
+   "done_dubai": "2026-12-08 23:33:18",
+   "done_at": 1796758398.4064634
+  },
+  {
+   "id": "code-in-reasons:p5",
+   "case": "code-in-reasons",
+   "contract": "0x1761fD1E22D3b542f3621D31784af12D834ED5b3",
+   "fn": "read_ruling",
+   "args": [
+    "1",
+    "https://brilliantnodes.github.io/auction-deposit/live/v2e/code-in-reasons-r15.html"
+   ],
+   "value": "0",
+   "from": "0xc65A3ba599d8a1Eb1B375a5aA8909DBb180bB995",
+   "why": "ruling reading (main) 2",
+   "tx": "0x233ef54632c47519adfed95cf0a886edcf898655a70e9ad5ed685c6bdd2868a1",
+   "status": "ACCEPTED",
+   "sent_at": 1796758497.2576153,
+   "sent_utc": "2026-12-08 19:34:57",
+   "sent_dubai": "2026-12-08 23:34:57",
+   "readings_before": 5,
+   "execution": "SUCCESS",
+   "result": {
+    "ok": true,
+    "read": true,
+    "effect": "NONE",
+    "why": "another auction of this property (the decision's auction date is 2025-03-12, this auction's is 2026-12-08)",
+    "ruling": {
+     "auction": "",
+     "conditional": false,
+     "date": "2025-03-12",
+     "kaek": "009991805203/0/3",
+     "kind": "READ",
+     "outcome": "GRANTS",
+     "scope": "WHOLE",
+     "share": 100,
+     "type": "ANNULMENT"
+    },
+    "state": "HELD",
+    "settled_reason": "",
+    "hold": {
+     "ends": 1796760501,
+     "hold_start": 1796758101,
+     "long_stop": 1796760501,
+     "objection": "PENDING",
+     "paid_at": 1796758101
+    }
+   },
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "idle",
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "idle",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree"
+   },
+   "done_utc": "2026-12-08 19:35:22",
+   "done_dubai": "2026-12-08 23:35:22",
+   "done_at": 1796758522.767938
+  },
+  {
+   "id": "objection-annulled:p5",
+   "case": "objection-annulled",
+   "contract": "0xe1a55F484b32A2C6E1f2A0965580390c51EA48F8",
+   "fn": "read_ruling",
+   "args": [
+    "1",
+    "https://brilliantnodes.github.io/auction-deposit/live/v2e/objection-annulled-r15.html"
+   ],
+   "value": "0",
+   "from": "0x79c417E8DA713786BaEA5517c301A52f4Ba31cAf",
+   "why": "ruling reading (main) 2",
+   "tx": "0x806bc4b6f2ba7c21bf0844f26f3c027a6d5275ae854679d9df5a43a3ee2c28ac",
+   "status": "ACCEPTED",
+   "sent_at": 1796758504.3642097,
+   "sent_utc": "2026-12-08 19:35:04",
+   "sent_dubai": "2026-12-08 23:35:04",
+   "readings_before": 5,
+   "execution": "SUCCESS",
+   "result": {
+    "ok": true,
+    "read": true,
+    "effect": "ANNULS",
+    "why": "the court annuls the auction",
+    "ruling": {
+     "auction": "EA-25201",
+     "conditional": false,
+     "date": "2026-12-08",
+     "kaek": "009991805201/0/1",
+     "kind": "READ",
+     "outcome": "GRANTS",
+     "scope": "WHOLE",
+     "share": 100,
+     "type": "ANNULMENT"
+    },
+    "state": "SETTLED",
+    "settled_reason": "a confirmed court ruling annulled the auction after winner B-7102",
+    "hold": {
+     "ends": 0,
+     "hold_start": 1796758113,
+     "long_stop": 0,
+     "objection": "PENDING",
+     "paid_at": 1796758113
+    }
+   },
+   "votes": {
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "agree",
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "agree",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "idle",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "idle"
+   },
+   "done_utc": "2026-12-08 19:35:39",
+   "done_dubai": "2026-12-08 23:35:39",
+   "done_at": 1796758539.1113183
+  },
+  {
+   "id": "objection-annulled:withdraw-b0a",
+   "case": "objection-annulled",
+   "contract": "0xe1a55F484b32A2C6E1f2A0965580390c51EA48F8",
+   "fn": "withdraw",
+   "args": [
+    0
+   ],
+   "value": "0",
+   "from": "0xE4A196068A51ddaC3081D069254d040192AF964A",
+   "why": "withdraw everything credited",
+   "tx": "0x4666ad37e73dddf09fda477ef046029eeaede626a5baa583737e037e9b08f2cc",
+   "status": "ACCEPTED",
+   "sent_at": 1796758542.308352,
+   "sent_utc": "2026-12-08 19:35:42",
+   "sent_dubai": "2026-12-08 23:35:42",
+   "execution": "SUCCESS",
+   "result": {
+    "ok": true
+   },
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "agree",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "idle"
+   },
+   "done_utc": "2026-12-08 19:35:49",
+   "done_dubai": "2026-12-08 23:35:49",
+   "done_at": 1796758549.4664145
+  },
+  {
+   "id": "objection-annulled:withdraw-b0b",
+   "case": "objection-annulled",
+   "contract": "0xe1a55F484b32A2C6E1f2A0965580390c51EA48F8",
+   "fn": "withdraw",
+   "args": [
+    0
+   ],
+   "value": "0",
+   "from": "0x3A6A71EfCB9aC8fFaf24017E341C0d0ad42930aA",
+   "why": "withdraw everything credited",
+   "tx": "0xfb48bb296d5fb04a3b5f906165e4e0fb033b800e1864bcf608861c18fbe1a7dc",
+   "status": "ACCEPTED",
+   "sent_at": 1796758550.5828774,
+   "sent_utc": "2026-12-08 19:35:50",
+   "sent_dubai": "2026-12-08 23:35:50",
+   "execution": "SUCCESS",
+   "result": {
+    "ok": true
+   },
+   "votes": {
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "idle",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "idle",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "agree",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+   },
+   "done_utc": "2026-12-08 19:35:58",
+   "done_dubai": "2026-12-08 23:35:58",
+   "done_at": 1796758558.320543
+  },
+  {
+   "id": "code-in-reasons:p6",
+   "case": "code-in-reasons",
+   "contract": "0x1761fD1E22D3b542f3621D31784af12D834ED5b3",
+   "fn": "read_record",
+   "args": [
+    "1"
+   ],
+   "value": "0",
+   "from": "0xc65A3ba599d8a1Eb1B375a5aA8909DBb180bB995",
+   "why": "record reading 5",
+   "tx": "0xf5a3a02aaae6f6b246b3e647be80e8535337765e5b48b089ee2cadacf9ec6ef7",
+   "status": "ACCEPTED",
+   "sent_at": 1796758694.2877994,
+   "sent_utc": "2026-12-08 19:38:14",
+   "sent_dubai": "2026-12-08 23:38:14",
+   "readings_before": 6,
+   "execution": "SUCCESS",
+   "result": {
+    "ok": true,
+    "read": true,
+    "reading": {
+     "balance": "PAID_IN_FULL",
+     "kind": "READ",
+     "objection": "DISMISSED",
+     "registration": "REGISTERED",
+     "status": "COMPLETED",
+     "winner": "B-7302"
+    },
+    "state": "HELD",
+    "settled_reason": "",
+    "hold": {
+     "ends": 1796760501,
+     "hold_start": 1796758101,
+     "long_stop": 1796760501,
+     "objection": "PENDING",
+     "paid_at": 1796758101
+    }
+   },
+   "votes": {
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "idle",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "idle",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+   },
+   "done_utc": "2026-12-08 19:38:40",
+   "done_dubai": "2026-12-08 23:38:40",
+   "done_at": 1796758720.2493818
+  },
+  {
+   "id": "code-in-reasons:p7",
+   "case": "code-in-reasons",
+   "contract": "0x1761fD1E22D3b542f3621D31784af12D834ED5b3",
+   "fn": "read_record",
+   "args": [
+    "1"
+   ],
+   "value": "0",
+   "from": "0xc65A3ba599d8a1Eb1B375a5aA8909DBb180bB995",
+   "why": "record reading 6",
+   "tx": "0x756267f5402696b31666d1380997e302226b1dcc4a1147c8b120eb062a52d309",
+   "status": "ACCEPTED",
+   "sent_at": 1796759080.2497246,
+   "sent_utc": "2026-12-08 19:44:40",
+   "sent_dubai": "2026-12-08 23:44:40",
+   "readings_before": 7,
+   "execution": "SUCCESS",
+   "result": {
+    "ok": true,
+    "read": true,
+    "reading": {
+     "balance": "PAID_IN_FULL",
+     "kind": "READ",
+     "objection": "DISMISSED",
+     "registration": "REGISTERED",
+     "status": "COMPLETED",
+     "winner": "B-7302"
+    },
+    "state": "SETTLED",
+    "settled_reason": "won by B-7302, balance paid in full; the objection ended after the objection period",
+    "hold": {
+     "ends": 0,
+     "hold_start": 1796758101,
+     "long_stop": 0,
+     "objection": "DISMISSED",
+     "paid_at": 1796758101
+    }
+   },
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "agree",
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "idle",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "idle",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+   },
+   "done_utc": "2026-12-08 19:44:57",
+   "done_dubai": "2026-12-08 23:44:57",
+   "done_at": 1796759097.5572855
+  },
+  {
+   "id": "code-in-reasons:withdraw-c2",
+   "case": "code-in-reasons",
+   "contract": "0x1761fD1E22D3b542f3621D31784af12D834ED5b3",
+   "fn": "withdraw",
+   "args": [
+    0
+   ],
+   "value": "0",
+   "from": "0xE33440a34796294C7F1CF6a92eC7A808d8459687",
+   "why": "withdraw everything credited",
+   "tx": "0x1e654ab6f9dbba900498806adebdfb098c2934b15c44ef90e46801b85837cf0b",
+   "status": "ACCEPTED",
+   "sent_at": 1796759099.9272072,
+   "sent_utc": "2026-12-08 19:44:59",
+   "sent_dubai": "2026-12-08 23:44:59",
+   "execution": "SUCCESS",
+   "result": {
+    "ok": true
+   },
+   "votes": {
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "idle",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "idle",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+   },
+   "done_utc": "2026-12-08 19:45:07",
+   "done_dubai": "2026-12-08 23:45:07",
+   "done_at": 1796759107.1321416
+  },
+  {
+   "id": "code-in-reasons:withdraw-b2a",
+   "case": "code-in-reasons",
+   "contract": "0x1761fD1E22D3b542f3621D31784af12D834ED5b3",
+   "fn": "withdraw",
+   "args": [
+    0
+   ],
+   "value": "0",
+   "from": "0x2C65207edC07499498802C95230E7ca2aFb311f8",
+   "why": "withdraw everything credited",
+   "tx": "0xb26fac9d52e7d22a961633e7c1b82d5cfedeff3ae985eec552121829ad1653d9",
+   "status": "ACCEPTED",
+   "sent_at": 1796759108.3189285,
+   "sent_utc": "2026-12-08 19:45:08",
+   "sent_dubai": "2026-12-08 23:45:08",
+   "execution": "SUCCESS",
+   "result": {
+    "ok": true
+   },
+   "votes": {
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "idle",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "agree",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "idle",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree"
+   },
+   "done_utc": "2026-12-08 19:45:15",
+   "done_dubai": "2026-12-08 23:45:15",
+   "done_at": 1796759115.5510368
+  }
+ ],
+ "started_utc": "2026-12-08 18:41:00",
+ "started_dubai": "2026-12-08 22:41:00",
+ "final": {
+  "all_pass": true,
+  "cases": {
+   "objection-annulled": {
+    "pass": true,
+    "got": {
+     "state": "SETTLED",
+     "reason": "a confirmed court ruling annulled the auction after winner B-7102",
+     "to_creditor": 0,
+     "refunded": 16800000000000000000,
+     "held": 0
+    },
+    "want": {
+     "state": "SETTLED",
+     "reason": "a confirmed court ruling annulled the auction after winner B-7102",
+     "to_creditor": 0,
+     "refunded": 16800000000000000000,
+     "held": 0
+    },
+    "winner": "B-7102",
+    "readings": 6,
+    "hold": {
+     "ends": 0,
+     "hold_start": 1796758113,
+     "long_stop": 0,
+     "objection": "PENDING",
+     "paid_at": 1796758113
+    },
+    "log": [
+     {
+      "at": 1796755292,
+      "note": "deposit 8400000000000000000 wei, deposits close at 1796756640",
+      "what": "OPENED"
+     },
+     {
+      "at": 1796755304,
+      "note": "B-7101: 8400000000000000000 wei",
+      "what": "DEPOSIT"
+     },
+     {
+      "at": 1796755304,
+      "note": "B-7102: 8400000000000000000 wei",
+      "what": "DEPOSIT"
+     },
+     {
+      "at": 1796756942,
+      "note": "COMPLETED B-7102 PENDING",
+      "what": "READING"
+     },
+     {
+      "at": 1796757328,
+      "note": "COMPLETED B-7102 PENDING",
+      "what": "READING"
+     },
+     {
+      "at": 1796757328,
+      "note": "B-7102 confirmed",
+      "what": "WINNER"
+     },
+     {
+      "at": 1796757328,
+      "note": "0 wei to the creditor, 8400000000000000000 wei back to 1 bidder(s) (auction won by B-7102: losing deposit back); withdraw with withdraw()",
+      "what": "CREDIT"
+     },
+     {
+      "at": 1796757709,
+      "note": "COMPLETED B-7102 PAID_IN_FULL",
+      "what": "READING"
+     },
+     {
+      "at": 1796758113,
+      "note": "COMPLETED B-7102 PAID_IN_FULL",
+      "what": "READING"
+     },
+     {
+      "at": 1796758113,
+      "note": "balance paid in full: B-7102's deposit is held through the objection period",
+      "what": "HELD"
+     },
+     {
+      "at": 1796758113,
+      "note": "registration of the award summary confirmed: the objection period runs",
+      "what": "REGISTERED"
+     },
+     {
+      "at": 1796758113,
+      "note": "an objection is pending: the hold runs until a confirmed ruling or the long stop",
+      "what": "OBJECTION"
+     },
+     {
+      "at": 1796758130,
+      "note": "GRANTS ANNULMENT WHOLE 100% KAEK 009991805201/0/1 auction EA-25201: ANNULS",
+      "what": "RULING READ"
+     },
+     {
+      "at": 1796758507,
+      "note": "GRANTS ANNULMENT WHOLE 100% KAEK 009991805201/0/1 auction EA-25201: ANNULS",
+      "what": "RULING READ"
+     },
+     {
+      "at": 1796758507,
+      "note": "confirmed: ANNULS (the court annuls the auction)",
+      "what": "RULING"
+     },
+     {
+      "at": 1796758507,
+      "note": "a confirmed court ruling annulled the auction after winner B-7102",
+      "what": "SETTLED"
+     },
+     {
+      "at": 1796758507,
+      "note": "0 wei to the creditor, 8400000000000000000 wei back to 1 bidder(s) (a confirmed ruling annulled the auction: every deposit back); withdraw with withdraw()",
+      "what": "CREDIT"
+     }
+    ],
+    "contract": "0xe1a55F484b32A2C6E1f2A0965580390c51EA48F8",
+    "totals": {
+     "auctions": 1,
+     "credited": "0",
+     "locked": "0"
+    },
+    "balance": "0"
+   },
+   "old-ruling-open": {
+    "pass": true,
+    "got": {
+     "state": "SETTLED",
+     "reason": "won by B-7202, balance paid in full",
+     "to_creditor": 8400000000000000000,
+     "refunded": 8400000000000000000,
+     "held": 0
+    },
+    "want": {
+     "state": "SETTLED",
+     "reason": "won by B-7202, balance paid in full",
+     "to_creditor": 8400000000000000000,
+     "refunded": 8400000000000000000,
+     "held": 0
+    },
+    "winner": "B-7202",
+    "readings": 4,
+    "hold": {
+     "ends": 0,
+     "hold_start": 0,
+     "long_stop": 0,
+     "objection": "",
+     "paid_at": 0
+    },
+    "log": [
+     {
+      "at": 1796755270,
+      "note": "deposit 8400000000000000000 wei, deposits close at 1796756640",
+      "what": "OPENED"
+     },
+     {
+      "at": 1796755282,
+      "note": "B-7202: 8400000000000000000 wei",
+      "what": "DEPOSIT"
+     },
+     {
+      "at": 1796755283,
+      "note": "B-7201: 8400000000000000000 wei",
+      "what": "DEPOSIT"
+     },
+     {
+      "at": 1796756949,
+      "note": "GRANTS SUSPENSION WHOLE 100% KAEK 009991805202/0/2 auction 2025-03-12: NONE",
+      "what": "RULING READ"
+     },
+     {
+      "at": 1796757326,
+      "note": "GRANTS SUSPENSION WHOLE 100% KAEK 009991805202/0/2 auction 2025-03-12: NONE",
+      "what": "RULING READ"
+     },
+     {
+      "at": 1796757326,
+      "note": "confirmed: NONE (another auction of this property (the decision's auction date is 2025-03-12, this auction's is 2026-12-08))",
+      "what": "RULING"
+     },
+     {
+      "at": 1796757326,
+      "note": "nothing moves: another auction of this property (the decision's auction date is 2025-03-12, this auction's is 2026-12-08)",
+      "what": "RULING"
+     },
+     {
+      "at": 1796757970,
+      "note": "COMPLETED B-7202 PAID_IN_FULL",
+      "what": "READING"
+     },
+     {
+      "at": 1796758346,
+      "note": "COMPLETED B-7202 PAID_IN_FULL",
+      "what": "READING"
+     },
+     {
+      "at": 1796758346,
+      "note": "B-7202 confirmed",
+      "what": "WINNER"
+     },
+     {
+      "at": 1796758346,
+      "note": "won by B-7202, balance paid in full",
+      "what": "SETTLED"
+     },
+     {
+      "at": 1796758346,
+      "note": "8400000000000000000 wei to the creditor, 8400000000000000000 wei back to 1 bidder(s) (balance paid in full: the deposit goes to the creditor as part of the price); withdraw with withdraw()",
+      "what": "CREDIT"
+     }
+    ],
+    "contract": "0xa82FDC4586397BA751DE8d5D413EEBFe3c35B2F2",
+    "totals": {
+     "auctions": 1,
+     "credited": "0",
+     "locked": "0"
+    },
+    "balance": "0"
+   },
+   "code-in-reasons": {
+    "pass": true,
+    "got": {
+     "state": "SETTLED",
+     "reason": "won by B-7302, balance paid in full; the objection ended after the objection period",
+     "to_creditor": 8400000000000000000,
+     "refunded": 8400000000000000000,
+     "held": 0
+    },
+    "want": {
+     "state": "SETTLED",
+     "reason": "won by B-7302, balance paid in full; the objection ended after the objection period",
+     "to_creditor": 8400000000000000000,
+     "refunded": 8400000000000000000,
+     "held": 0
+    },
+    "winner": "B-7302",
+    "readings": 8,
+    "hold": {
+     "ends": 0,
+     "hold_start": 1796758101,
+     "long_stop": 0,
+     "objection": "DISMISSED",
+     "paid_at": 1796758101
+    },
+    "log": [
+     {
+      "at": 1796755270,
+      "note": "deposit 8400000000000000000 wei, deposits close at 1796756640",
+      "what": "OPENED"
+     },
+     {
+      "at": 1796755282,
+      "note": "B-7301: 8400000000000000000 wei",
+      "what": "DEPOSIT"
+     },
+     {
+      "at": 1796755283,
+      "note": "B-7302: 8400000000000000000 wei",
+      "what": "DEPOSIT"
+     },
+     {
+      "at": 1796756956,
+      "note": "COMPLETED B-7302 PENDING",
+      "what": "READING"
+     },
+     {
+      "at": 1796757337,
+      "note": "COMPLETED B-7302 PENDING",
+      "what": "READING"
+     },
+     {
+      "at": 1796757337,
+      "note": "B-7302 confirmed",
+      "what": "WINNER"
+     },
+     {
+      "at": 1796757337,
+      "note": "0 wei to the creditor, 8400000000000000000 wei back to 1 bidder(s) (auction won by B-7302: losing deposit back); withdraw with withdraw()",
+      "what": "CREDIT"
+     },
+     {
+      "at": 1796757718,
+      "note": "COMPLETED B-7302 PAID_IN_FULL",
+      "what": "READING"
+     },
+     {
+      "at": 1796758101,
+      "note": "COMPLETED B-7302 PAID_IN_FULL",
+      "what": "READING"
+     },
+     {
+      "at": 1796758101,
+      "note": "balance paid in full: B-7302's deposit is held through the objection period",
+      "what": "HELD"
+     },
+     {
+      "at": 1796758101,
+      "note": "registration of the award summary confirmed: the objection period runs",
+      "what": "REGISTERED"
+     },
+     {
+      "at": 1796758101,
+      "note": "an objection is pending: the hold runs until a confirmed ruling or the long stop",
+      "what": "OBJECTION"
+     },
+     {
+      "at": 1796758123,
+      "note": "GRANTS ANNULMENT WHOLE 100% KAEK 009991805203/0/3 auction 2025-03-12: NONE",
+      "what": "RULING READ"
+     },
+     {
+      "at": 1796758499,
+      "note": "GRANTS ANNULMENT WHOLE 100% KAEK 009991805203/0/3 auction 2025-03-12: NONE",
+      "what": "RULING READ"
+     },
+     {
+      "at": 1796758499,
+      "note": "confirmed: NONE (another auction of this property (the decision's auction date is 2025-03-12, this auction's is 2026-12-08))",
+      "what": "RULING"
+     },
+     {
+      "at": 1796758499,
+      "note": "nothing moves: another auction of this property (the decision's auction date is 2025-03-12, this auction's is 2026-12-08)",
+      "what": "RULING"
+     },
+     {
+      "at": 1796758696,
+      "note": "COMPLETED B-7302 PAID_IN_FULL",
+      "what": "READING"
+     },
+     {
+      "at": 1796759083,
+      "note": "COMPLETED B-7302 PAID_IN_FULL",
+      "what": "READING"
+     },
+     {
+      "at": 1796759083,
+      "note": "the record shows the objection dismissed",
+      "what": "OBJECTION"
+     },
+     {
+      "at": 1796759083,
+      "note": "won by B-7302, balance paid in full; the objection ended after the objection period",
+      "what": "SETTLED"
+     },
+     {
+      "at": 1796759083,
+      "note": "8400000000000000000 wei to the creditor, 0 wei back to 0 bidder(s) (the objection ended after the objection period: the deposit goes to the creditor as part of the price); withdraw with withdraw()",
+      "what": "CREDIT"
+     }
+    ],
+    "contract": "0x1761fD1E22D3b542f3621D31784af12D834ED5b3",
+    "totals": {
+     "auctions": 1,
+     "credited": "0",
+     "locked": "0"
+    },
+    "balance": "16800000000000000000",
+    "balance_after_reconcile": "0",
+    "totals_after_reconcile": {
+     "auctions": 1,
+     "credited": "0",
+     "locked": "0"
+    },
+    "reconciled_dubai": "2026-12-08 23:47:27"
+   },
+   "code-other-date": {
+    "pass": true,
+    "got": {
+     "state": "SETTLED",
+     "reason": "won by B-7402, balance paid in full",
+     "to_creditor": 8400000000000000000,
+     "refunded": 8400000000000000000,
+     "held": 0
+    },
+    "want": {
+     "state": "SETTLED",
+     "reason": "won by B-7402, balance paid in full",
+     "to_creditor": 8400000000000000000,
+     "refunded": 8400000000000000000,
+     "held": 0
+    },
+    "winner": "B-7402",
+    "readings": 4,
+    "hold": {
+     "ends": 0,
+     "hold_start": 0,
+     "long_stop": 0,
+     "objection": "",
+     "paid_at": 0
+    },
+    "log": [
+     {
+      "at": 1796755280,
+      "note": "deposit 8400000000000000000 wei, deposits close at 1796756640",
+      "what": "OPENED"
+     },
+     {
+      "at": 1796755297,
+      "note": "B-7402: 8400000000000000000 wei",
+      "what": "DEPOSIT"
+     },
+     {
+      "at": 1796755297,
+      "note": "B-7401: 8400000000000000000 wei",
+      "what": "DEPOSIT"
+     },
+     {
+      "at": 1796756964,
+      "note": "GRANTS SUSPENSION WHOLE 100% KAEK 009991805204/0/4 auction EA-25204: NONE",
+      "what": "RULING READ"
+     },
+     {
+      "at": 1796757349,
+      "note": "GRANTS SUSPENSION WHOLE 100% KAEK 009991805204/0/4 auction EA-25204: NONE",
+      "what": "RULING READ"
+     },
+     {
+      "at": 1796757349,
+      "note": "confirmed: NONE (the order names this auction's code but another date (2025-03-12; this auction's is 2026-12-08))",
+      "what": "RULING"
+     },
+     {
+      "at": 1796757349,
+      "note": "nothing moves: the order names this auction's code but another date (2025-03-12; this auction's is 2026-12-08)",
+      "what": "RULING"
+     },
+     {
+      "at": 1796757804,
+      "note": "COMPLETED B-7402 PAID_IN_FULL",
+      "what": "READING"
+     },
+     {
+      "at": 1796758185,
+      "note": "COMPLETED B-7402 PAID_IN_FULL",
+      "what": "READING"
+     },
+     {
+      "at": 1796758185,
+      "note": "B-7402 confirmed",
+      "what": "WINNER"
+     },
+     {
+      "at": 1796758185,
+      "note": "won by B-7402, balance paid in full",
+      "what": "SETTLED"
+     },
+     {
+      "at": 1796758185,
+      "note": "8400000000000000000 wei to the creditor, 8400000000000000000 wei back to 1 bidder(s) (balance paid in full: the deposit goes to the creditor as part of the price); withdraw with withdraw()",
+      "what": "CREDIT"
+     }
+    ],
+    "contract": "0xe988c5f919aB5Bec0fE57572842964e79d62f7A7",
+    "totals": {
+     "auctions": 1,
+     "credited": "0",
+     "locked": "0"
+    },
+    "balance": "0"
+   },
+   "long-decision": {
+    "pass": true,
+    "got": {
+     "state": "SETTLED",
+     "reason": "a confirmed court ruling suspended the auction",
+     "to_creditor": 0,
+     "refunded": 16800000000000000000,
+     "held": 0
+    },
+    "want": {
+     "state": "SETTLED",
+     "reason": "a confirmed court ruling suspended the auction",
+     "to_creditor": 0,
+     "refunded": 16800000000000000000,
+     "held": 0
+    },
+    "winner": "",
+    "readings": 3,
+    "hold": {
+     "ends": 0,
+     "hold_start": 0,
+     "long_stop": 0,
+     "objection": "",
+     "paid_at": 0
+    },
+    "log": [
+     {
+      "at": 1796755279,
+      "note": "deposit 8400000000000000000 wei, deposits close at 1796756640",
+      "what": "OPENED"
+     },
+     {
+      "at": 1796755295,
+      "note": "B-7502: 8400000000000000000 wei",
+      "what": "DEPOSIT"
+     },
+     {
+      "at": 1796755295,
+      "note": "B-7501: 8400000000000000000 wei",
+      "what": "DEPOSIT"
+     },
+     {
+      "at": 1796756970,
+      "note": "SCHEDULED",
+      "what": "READING"
+     },
+     {
+      "at": 1796757030,
+      "note": "GRANTS SUSPENSION WHOLE 100% KAEK 009991805205/0/5 auction EA-25205: SUSPENDS",
+      "what": "RULING READ"
+     },
+     {
+      "at": 1796757420,
+      "note": "GRANTS SUSPENSION WHOLE 100% KAEK 009991805205/0/5 auction EA-25205: SUSPENDS",
+      "what": "RULING READ"
+     },
+     {
+      "at": 1796757420,
+      "note": "confirmed: SUSPENDS (the court suspends the auction)",
+      "what": "RULING"
+     },
+     {
+      "at": 1796757420,
+      "note": "a confirmed court ruling suspended the auction",
+      "what": "SETTLED"
+     },
+     {
+      "at": 1796757420,
+      "note": "0 wei to the creditor, 16800000000000000000 wei back to 2 bidder(s) (a confirmed ruling suspended the auction: every deposit back); withdraw with withdraw()",
+      "what": "CREDIT"
+     }
+    ],
+    "contract": "0x8aAB6f673cCC2Add9ae435aF25617Ead2C4ade5B",
+    "totals": {
+     "auctions": 1,
+     "credited": "0",
+     "locked": "0"
+    },
+    "balance": "0"
+   }
+  },
+  "finished_utc": "2026-12-08 19:45:26",
+  "finished_dubai": "2026-12-08 23:45:26",
+  "note": "All five cases passed. The check read the code-in-reasons contract's native balance (16.8 GEN) before its last two withdrawals were final; read again at 23:46 Dubai, every contract's balance, locked and credited amounts are 0 (balance_after_reconcile). Nothing was sent by hand; no spare reading was needed."
+ }
+}

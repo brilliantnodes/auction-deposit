@@ -13,7 +13,7 @@ const studioFees = async (w) => { const f = await w.estimateTransactionFees(); r
 // confirmation 60 s. Record pages: tools/make_try_pages.py.
 // Two visitor contracts: v1.1 (English record) and v2 (Greek record, court ruling, objection hold;
 // tools/deploy_visitor_v2.py, record and ruling host brilliantnodes.github.io; pages: tools/make_try2_pages.py).
-const CONTRACTS = { v11: "0x01bdF97620fFdAe7391df6f98ba8889604d852F0", v2: "0xe5E3868fBEc1CC9ca2a9CC71Ceb80ADf93dDa455" }; // earlier: v1 0xf19d1C798A3D6DBd5D73F60F001A41C630cf15c0; v2 before the audit of 7 Dec 2026 0xDA9A315AAb9e4C39629f378624d42Ae68a6C2835; 0xE7195Fd35181Cd5AECb9950Ad31C2F882e2fb2BA stalled on Studio; 0xB94593E12D90A08669A0aeae59A2144F966A0d5E before the second audit
+const CONTRACTS = { v11: "0x01bdF97620fFdAe7391df6f98ba8889604d852F0", v2: "0xD6625C6a692A2158cc2aFCcEAD64C7C2AD010262" }; // v2.1 (after the third audit). earlier: v1 0xf19d1C798A3D6DBd5D73F60F001A41C630cf15c0; v2 before the audit of 7 Dec 2026 0xDA9A315AAb9e4C39629f378624d42Ae68a6C2835; 0xE7195Fd35181Cd5AECb9950Ad31C2F882e2fb2BA stalled on Studio; 0xB94593E12D90A08669A0aeae59A2144F966A0d5E before the second audit; 0xe5E3868fBEc1CC9ca2a9CC71Ceb80ADf93dDa455 before the third audit
 let ver = (typeof localStorage !== "undefined" && localStorage.getItem("ad.ver")) === "v2" ? "v2" : "v11";
 const contract = () => CONTRACTS[ver];
 const EXPLORER = "https://explorer-studio.genlayer.com";

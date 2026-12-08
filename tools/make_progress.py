@@ -76,7 +76,8 @@ def main():
     for p in sorted((ROOT / "examples" / "probes").glob("ruling-probe-*.json")):
         d = json.loads(p.read_text())
         s = d.get("summary") or {}
-        kind = ("Held-out re-check on the contract after the second audit, run" if d.get("set") == "heldout.json" and d["tag"] not in ("h1", "h2") else
+        kind = ("Held-out re-check on contract v2.1 (after the third audit), run" if d.get("set") == "heldout.json" and d["tag"] >= "h5" else
+                "Held-out re-check on the contract after the second audit, run" if d.get("set") == "heldout.json" and d["tag"] not in ("h1", "h2") else
                 "Held-out probe run" if d.get("set") == "heldout.json" else
                 "Probe run (first 26 decisions, AI instructions without the trap words)" if d.get("set") == "rulings.json" else "Day-1 gate, probe run")
         lines += [f"## {kind} {d['tag']} ({dubai_of(d['started_utc'])} to {dubai_of(d.get('finished_utc', ''))} Dubai)", "",
@@ -90,7 +91,7 @@ def main():
             lines.append(f'| {r["at_dubai"][11:]} | {r["id"]} | {r["round"]} | {tx(r["tx"])} | {r["status"]} | {"yes" if r["exact"] else "**no**"} | {r.get("effect")} | {votes(r["votes"])} |')
         lines.append("")
 
-    order = ["v2b", "v2c", "v2d", "v2d-old"]
+    order = ["v2b", "v2c", "v2d", "v2d-old", "v2e"]
     for p in sorted((ROOT / "examples").glob("live-studio-v2-*.json"), key=lambda q: (order + [q.stem]).index(q.stem[len("live-studio-v2-"):]) if q.stem[len("live-studio-v2-"):] in order else 99):
         d = json.loads(p.read_text())
         fin = d.get("final") or {}

@@ -1,0 +1,17 @@
+{
+ "address": "0xD6625C6a692A2158cc2aFCcEAD64C7C2AD010262",
+ "deploy_tx": "0xada3005abddd4d4708a3ebe15d49c684356238b12163a1cef23b3d81f11638a9",
+ "status": "ACCEPTED",
+ "execution": "SUCCESS",
+ "code_sha256": "ac6a6025e41b475ac4fd9dee23dcb24306946ef98ffbfcb96575b19f956a6a1c",
+ "record_hosts": [
+  "brilliantnodes.github.io"
+ ],
+ "ruling_hosts": [
+  "brilliantnodes.github.io"
+ ],
+ "min_confirm_seconds": 60,
+ "deployed_utc": "2026-12-08 18:42",
+ "deployed_dubai": "2026-12-08 22:42",
+ "note": "v2 visitor contract on the Try it page from 8 Dec 2026, 22:42 Dubai: contract v2.1 after the third audit of 8 Dec 2026 (the auction code only from the order, a date next to the code checked, a long decision keeps its order). Deploy time from the tool run (minute)."
+}

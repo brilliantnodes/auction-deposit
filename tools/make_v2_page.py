@@ -118,7 +118,7 @@ def changed_table(tc, mut):
          "When the objection period ends (counted from registration of the award summary). With an objection pending: at a ruling that ends it, or at the long stop. With no KAEK and a hold of 0, exactly v1.1."),
         ("When record, rulings and deadlines disagree", "Not defined (there were no rulings).", "A written precedence order, tested case by case."),
         ("Contract", "<code>contracts/auction_deposit.py</code>, unchanged byte for byte.",
-         "<code>contracts/auction_deposit_v2.py</code>: new <code>read_ruling()</code>, a new HELD state, Greek tables, six new optional terms in <code>open_auction()</code> (the last, the auction's own day, added after the second audit)."),
+         "<code>contracts/auction_deposit_v2.py</code> (v2.1 since the third audit): new <code>read_ruling()</code>, a new HELD state, Greek tables, six new optional terms in <code>open_auction()</code> (the last, the auction's own day, added after the second audit)."),
         ("Tests", "259 tests; 150 of 150 mutants caught.",
          f"{v2n} new test cases; the 259 v1.1 tests pass unchanged against v2" + (f"; {mut[0]} of {mut[1]} mutants caught" if mut else "") + "."),
         ("Limits list", "«The phrase tables are English: a record in Greek would read UNCLEAR.»", "Removed. New limits added: appeals, the ruling host, procedure not reviewed by a Greek lawyer."),
@@ -176,12 +176,13 @@ def ruling_table(sett, part, pr):
     return "\n".join(out)
 
 
-# Limits of how a decision is read (third audit, 8 Dec 2026: F3 and F4), in the page's Limits list
+# Limits of how a decision is read, after the v2.1 fixes (third audit, 8 Dec 2026: F3 and F4), in the page's Limits list
 LIMITS_READING = (
-    "<li>The auction code may stand anywhere in the decision (the date must stand in the order). If the decision prints an auction code, "
-    "its date is not checked.</li>\n"
-    "<li>A page is read up to 12,000 characters. A full-length decision whose order comes later reads as no reading and moves nothing, "
-    "so the ruling host must serve the order (an excerpt with the court, the date, the case number and the order).</li>")
+    "<li>The auction code counts only where the court's order prints it. A date the order prints next to the code is checked against "
+    "the auction's day, but only when the validators copy it: if every agreeing validator leaves it out, the code alone decides.</li>\n"
+    "<li>A decision longer than 12,000 characters keeps its first 2,500 characters (court, case number, date) and its order, from the "
+    "heading «ΓΙΑ ΤΟΥΣ ΛΟΓΟΥΣ ΑΥΤΟΥΣ» to the end of the page. If that part is longer than about 9,500 characters (a long order, or a long "
+    "page footer after it), the decision reads as no reading and moves nothing.</li>")
 
 # Said next to a run's count, so "as planned" is never read as more than it is (third audit, 8 Dec 2026: F1)
 HEADLINE_NOTES = {
@@ -195,7 +196,7 @@ ROW_NOTES = {
 
 
 def live_section():
-    order = ["v2d", "v2d-old", "v2c", "v2b"]
+    order = ["v2e", "v2d", "v2d-old", "v2c", "v2b"]
     runs = sorted((ROOT / "examples").glob("live-studio-v2-*.json"),
                   key=lambda p: order.index(p.stem[len("live-studio-v2-"):]) if p.stem[len("live-studio-v2-"):] in order else 99)
     if not runs:
@@ -208,7 +209,8 @@ def live_section():
         n_pass = sum(1 for r in res.values() if r.get("pass"))
         n_c = len(rec.get("contracts", {}))
         latest = p == runs[0]
-        when = {"v2d": " (after the second audit; the current contract)", "v2d-old": " (a repeat of case old-ruling on the current contract)",
+        when = {"v2e": " (contract v2.1, after the third audit; the current contract)",
+                "v2d": " (after the second audit; earlier contract)", "v2d-old": " (a repeat of case old-ruling on the second-audit contract)",
                 "v2c": " (after the first audit; earlier contract)", "v2b": " (before the audits; earlier contract)"}.get(rec["tag"], "")
         out.append(f'<h3>Run {E(rec["tag"])} on GenLayer Studio, from {E(rec.get("started_dubai", "")[:16])} Dubai{when}</h3>')
         n_tx = sum(1 for s in rec["steps"] if s.get("tx"))  # a step whose sending failed has no transaction
@@ -296,9 +298,11 @@ def ai_section(sett, hset, base):
                    f'Studio\'s page renderer failed: {failed} ended in an internal error with no reading and {stalled} got no receipt (their probe contracts were blocked). '
                    f'All {sm["exact"]} readings that completed were exactly right.</p>')
             continue
-        rc += (f'<p class="small"><b>Re-check on the contract after the second audit</b> (run {E(d["tag"])}, {E(d.get("started_dubai", "")[:16])} Dubai): the same 25 decisions, '
+        which = "contract v2.1, after the third audit (new instructions for the auction code and date)" if d["tag"] >= "h5" else "the contract after the second audit"
+        rc += (f'<p class="small"><b>Re-check on {which}</b> (run {E(d["tag"])}, {E(d.get("started_dubai", "")[:16])} Dubai): the same 25 decisions, '
                f'read again by the new code: {sm["effect_right"]} of {sm["readings"]} readings with the right money effect, {sm["exact"]} exactly right on every field. '
-               'The set has been public since 7 Dec, so this checks that the new code reads it the same way; it is not a second held-out test.</p>')
+               'The set has been public since 7 Dec, so this checks that the new code reads it the same way; it is not a second held-out test.'
+               + (f' {E(d["note"])}' if d.get("note") else "") + '</p>')
     return f"""
 <h2>Why it needs AI, tested fairly</h2>
 <p class="lede">{head_line}</p>
@@ -337,7 +341,8 @@ def index():
 <div class="card">{changed_table(tc, mut)}</div>
 {ai_section(sett, hset, base)}
 <h2>Which auction a decision is about</h2>
-<p>A property can be auctioned several times. A decision moves money only if it names this property's land-registry code and identifies this auction: by its e-auction code, or, if it prints no code, by the auction's day, written in the court's order itself (not only in its reasons) as a whole date. A suspension of an earlier auction of the same flat, or one that names no auction at all, moves nothing. Live runs v2c and v2d-old read exactly such a decision, a 2025 suspension of the same flat with no code, twice, and nothing moved.</p>
+<p>A property can be auctioned several times. A decision moves money only if it names this property's land-registry code and identifies this auction: by its e-auction code, or, if it prints no code, by the auction's day, written in the court's order itself (not only in its reasons) as a whole date. A suspension of an earlier auction of the same flat, or one that names no auction at all, moves nothing. Live runs v2c and v2d-old read exactly such a decision, a 2025 suspension of the same flat with no code, twice, and nothing moved; run v2e read it while the auction was still open.</p>
+<p>Since v2.1 (after the third audit) the code counts only where the order prints it: a code that appears only in the reasons (for example "a new auction EA-24117 has been set") does not identify the auction. And if the order names this auction's code next to a date, that date must be the auction's day too, or nothing moves. A long decision keeps its start (court, case number, date) and its order, wherever the order sits on the page. Run v2e tests all three live.</p>
 <p>The auction's day is part of the terms. In Greek e-auctions a bidder must declare participation, after paying the guarantee, by 15:00 two working days before the auction day (art. 959 §5 ΚΠολΔ), so deposits close before the auction. In live case "auction-day" deposits close on Tue 8 Dec and the auction is on Thu 10 Dec: a suspension naming 8 Dec moves nothing, one naming 10 Dec refunds everyone. Left empty, the auction's day is the day deposits close, as on the Try it page.</p>
 
 <h2>The objection hold</h2>
@@ -356,7 +361,7 @@ def index():
 
 <h2>Live on GenLayer Studio</h2>
 <p>Fictional auctions, each in its own v2 contract, with Greek records and one English control with hold 0 (exactly v1.1). Time is compressed: the 60-day objection period is 15 minutes, and «seen twice» means two readings at least 5 minutes apart.</p>
-<p class="small">Sent by hand or by script, not by the runner: in run v2c the long-stop case's final settle and its two withdrawals (the container had paused the runner; same code, the case's own accounts; marked "sent by hand" in the table). On the Try it page, the "conditional" click-through of 7 Dec had its last record reading sent from a script account after the page's reading budget ran out. In run v2d nothing was sent by hand: after a workspace restart the runner resumed itself (it checks the chain and resends nothing already there), and the results of three transactions it had stopped waiting for were read from Studio afterwards. Both Try it click-throughs of 8 Dec were sent entirely from the page.</p>
+<p class="small">Sent by hand or by script, not by the runner: in run v2c the long-stop case's final settle and its two withdrawals (the container had paused the runner; same code, the case's own accounts; marked "sent by hand" in the table). On the Try it page, the "conditional" click-through of 7 Dec had its last record reading sent from a script account after the page's reading budget ran out. In run v2d nothing was sent by hand: after a workspace restart the runner resumed itself (it checks the chain and resends nothing already there), and the results of three transactions it had stopped waiting for were read from Studio afterwards. Both Try it click-throughs of 8 Dec were sent entirely from the page (on the contract after the second audit). In run v2e (contract v2.1) nothing was sent by hand and no spare reading was needed. On the Try it contract for v2.1, one story ("suspension") was run by a script with the page's own terms, not clicked in a browser.</p>
 {live_section()}
 
 <h2>The fictional decisions</h2>
@@ -423,7 +428,8 @@ def tests_page():
         rows.append(f'<tr><td><a href="{REPO}/blob/main/tests/v2/{p.name}"><code>{p.name}</code></a></td><td data-label="Test functions">{n}</td>'
                     f'<td class="small" data-label="What it checks">{E(doc[:400])}</td></tr>')
     audit = _git("diff", "631ff88", "21dea47", "--", "tests")
-    audit2 = _git("diff", "21dea47", "HEAD", "--", "tests")
+    audit2 = _git("diff", "21dea47", "b380b2c", "--", "tests")
+    audit3 = _git("diff", "b380b2c", "HEAD", "--", "tests")
 
     def pre(d):
         out = []
@@ -451,8 +457,11 @@ def tests_page():
 <p>Diff of <code>tests/</code> from the audited commit (631ff88) to the second audited commit (21dea47): the new files <code>test_v2_audit2.py</code> (every audit fix, and a test for each of the auditor's five surviving mutants) and <code>test_v2_try2.py</code> (the Try it v2 stories rehearsed), and the existing tests adjusted to the new reading field (the auction date) and the new end-of-hold reasons.</p>
 <div class="card">{pre(audit)}</div>
 <h2>4. Tests changed or added after the second audit of 7 Dec 2026</h2>
-<p>Diff of <code>tests/</code> from the second audited commit (21dea47) to now: the new file <code>test_v2_audit3.py</code> (every fix of the second audit, the auditor's eight-suspension block, and tests for the auditor's three surviving mutants), the live plan rehearsed with run v2d's twelve cases, the baselines with capitals ignored, and one precedence test changed on purpose: a suspension after the record confirmed the winner now moves nothing (it used to refund everyone).</p>
+<p>Diff of <code>tests/</code> from the second audited commit (21dea47) to the third audited commit (b380b2c): the new file <code>test_v2_audit3.py</code> (every fix of the second audit, the auditor's eight-suspension block, and tests for the auditor's three surviving mutants), the live plan rehearsed with run v2d's twelve cases, the baselines with capitals ignored, and one precedence test changed on purpose: a suspension after the record confirmed the winner now moves nothing (it used to refund everyone).</p>
 <div class="card">{pre(audit2)}</div>
+<h2>5. Tests changed or added after the third audit of 8 Dec 2026 (v2.1)</h2>
+<p>Diff of <code>tests/</code> from the third audited commit (b380b2c) to now: the new file <code>test_v2_audit4.py</code> (the auction code only from the order, a date next to the code, long decisions keep their order, tests for the auditor's three surviving mutants, the Try it annulment dates, codes typed with Greek letters), run v2e's five cases rehearsed, and two tests changed on purpose: a printed code with another date in the order now moves nothing, and a reading may carry both a code and a date.</p>
+<div class="card">{pre(audit3)}</div>
 </main>
 <footer>Built by Brilliant Nodes on GenLayer. Fictional demo; test GEN only; not legal advice.</footer>
 </div></body></html>

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Run AuctionDeposit v2's fictional cases live on GenLayer Studio and
-record every transaction (run v2d: twelve cases).
+record every transaction (run v2d: twelve cases; run v2e, contract v2.1
+after the third audit of 8 Dec 2026: five).
 
     python3 tools/make_live_v2.py <tag> <D_unix>          # pages first; commit and push them (GitHub Pages)
     LIVE_KEY_DIR=/home/claude/ic-keys-auctiondeposit /home/claude/live-venv/bin/python tools/live_v2.py <tag> <D_unix>
@@ -197,7 +198,7 @@ def setup_case(i, case):
         log(f"[{k}] contract {addr} ({tx}) {res.get('status')} {res.get('execution')}")
         if res.get("execution") != "SUCCESS":
             return None
-    t, v2 = L.terms(next(c for c in L.CASES + L.NEW_CASES if c["key"] == k), D)
+    t, v2 = L.terms(L.case_by_key(TAG, k), D)
     url = SITE + case["record_path"]
     if i == 0 and len(PLAN["cases"]) > 1:
         step("refused open", cr, addr, "open_auction", [t["auction_id"], t["property_ref"], url, t["deposit"], C, D, t["balance_seconds"],

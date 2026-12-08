@@ -176,6 +176,24 @@ def ruling_table(sett, part, pr):
     return "\n".join(out)
 
 
+# Limits of how a decision is read (third audit, 8 Dec 2026: F3 and F4), in the page's Limits list
+LIMITS_READING = (
+    "<li>The auction code may stand anywhere in the decision (the date must stand in the order). If the decision prints an auction code, "
+    "its date is not checked.</li>\n"
+    "<li>A page is read up to 12,000 characters. A full-length decision whose order comes later reads as no reading and moves nothing, "
+    "so the ruling host must serve the order (an excerpt with the court, the date, the case number and the order).</li>")
+
+# Said next to a run's count, so "as planned" is never read as more than it is (third audit, 8 Dec 2026: F1)
+HEADLINE_NOTES = {
+    "v2d": "; in one of them (old-ruling) the payment was confirmed before the old decision could be read, so that case was "
+           "repeated as run v2d-old, where the decision was read twice and moved nothing",
+}
+ROW_NOTES = {
+    ("v2d", "old-ruling"): "The money and the end reason are as planned, but the old decision was not read in this run: the payment "
+                           "was confirmed first. Run v2d-old repeats the case and reads it.",
+}
+
+
 def live_section():
     order = ["v2d", "v2d-old", "v2c", "v2b"]
     runs = sorted((ROOT / "examples").glob("live-studio-v2-*.json"),
@@ -193,7 +211,10 @@ def live_section():
         when = {"v2d": " (after the second audit; the current contract)", "v2d-old": " (a repeat of case old-ruling on the current contract)",
                 "v2c": " (after the first audit; earlier contract)", "v2b": " (before the audits; earlier contract)"}.get(rec["tag"], "")
         out.append(f'<h3>Run {E(rec["tag"])} on GenLayer Studio, from {E(rec.get("started_dubai", "")[:16])} Dubai{when}</h3>')
-        out.append(f'<p class="small">{len(rec["steps"])} transactions after the {n_c} deploys' + (f'; <b>{n_pass} of {len(res)} cases ended as planned</b>' if res else "; running")
+        n_tx = sum(1 for s in rec["steps"] if s.get("tx"))  # a step whose sending failed has no transaction
+        out.append(f'<p class="small">{n_tx} transaction{"s" if n_tx != 1 else ""} after the {n_c} deploy{"s" if n_c != 1 else ""}'
+                   + (f'; <b>{n_pass} of {len(res)} cases ended with the planned money and end reason</b>' if res else "; running")
+                   + E(HEADLINE_NOTES.get(rec["tag"], ""))
                    + f'. Record: <a href="{REPO}/blob/main/examples/{p.name}">examples/{p.name}</a>; log in Dubai time: <a href="{REPO}/blob/main/PROGRESS.md">PROGRESS.md</a>.</p>')
         if fin.get("note"):
             out.append(f'<p class="small note">{E(fin["note"])}</p>')
@@ -208,9 +229,13 @@ def live_section():
             links = f'<a href="../{E(c["record_path"])}">record</a>' + "".join(
                 f' · <a href="../{E(r["path"])}">{"ruling" if rid == "main" else "ruling " + E(rid)}</a>' for rid, r in rs.items())
             links += f' · <a href="{EXPL}/address/{E(addr)}">contract</a>' if addr else ""
-            bal = f'<br>contract balance at the end: {E(r["balance"])} wei' if r.get("balance") is not None else ""
+            # the balance after the last withdrawals (a late withdrawal is recorded in balance_after_reconcile)
+            end_bal = r.get("balance_after_reconcile", r.get("balance"))
+            bal = f'<br>contract balance at the end: {E(str(end_bal))} wei' if end_bal is not None else ""
+            note = ROW_NOTES.get((rec["tag"], c["key"]), "")
             body.append(f'<tr><td><b>{E(c["title"])}</b><div class="small">{E(c["auction_id"])} · {links}</div></td><td class="small" data-label="What happened">{E(c["plain"])}</td>'
-                        f'<td class="small" data-label="Outcome on chain"><b>{E(ok)}</b><br>{E(got.get("reason", ""))}{bal}</td></tr>')
+                        f'<td class="small" data-label="Outcome on chain"><b>{E(ok)}</b><br>{E(got.get("reason", ""))}{bal}'
+                        + (f'<br><i>{E(note)}</i>' if note else "") + '</td></tr>')
         body.append("</tbody></table>")
         steps = [s for s in rec["steps"] if s.get("fn") in ("read_record", "read_ruling", "settle", "withdraw") or s.get("case") == "refused open"]
         det = ['<details><summary class="small">Every reading, ruling, settle and withdrawal (Dubai time)</summary><table class="stack"><thead><tr><th>Sent (Dubai)</th><th>Case</th><th>Call</th><th>Result</th><th>Tx</th></tr></thead><tbody>']
@@ -312,7 +337,7 @@ def index():
 <div class="card">{changed_table(tc, mut)}</div>
 {ai_section(sett, hset, base)}
 <h2>Which auction a decision is about</h2>
-<p>A property can be auctioned several times. A decision moves money only if it names this property's land-registry code and identifies this auction: by its e-auction code, or, if it prints no code, by the auction's day, written in the court's order itself (not only in its reasons) as a whole date. A suspension of an earlier auction of the same flat, or one that names no auction at all, moves nothing. Live runs v2c and v2d read exactly such a decision, a 2025 suspension of the same flat with no code, and nothing moves.</p>
+<p>A property can be auctioned several times. A decision moves money only if it names this property's land-registry code and identifies this auction: by its e-auction code, or, if it prints no code, by the auction's day, written in the court's order itself (not only in its reasons) as a whole date. A suspension of an earlier auction of the same flat, or one that names no auction at all, moves nothing. Live runs v2c and v2d-old read exactly such a decision, a 2025 suspension of the same flat with no code, twice, and nothing moved.</p>
 <p>The auction's day is part of the terms. In Greek e-auctions a bidder must declare participation, after paying the guarantee, by 15:00 two working days before the auction day (art. 959 §5 ΚΠολΔ), so deposits close before the auction. In live case "auction-day" deposits close on Tue 8 Dec and the auction is on Thu 10 Dec: a suspension naming 8 Dec moves nothing, one naming 10 Dec refunds everyone. Left empty, the auction's day is the day deposits close, as on the Try it page.</p>
 
 <h2>The objection hold</h2>
@@ -347,7 +372,8 @@ def index():
 <li>A suspension the court later lifted cannot undo an auction the record shows completed, but while the auction is still open it would still refund everyone if read twice: the notary or platform must withdraw a lifted suspension from the ruling host.</li>
 <li>A second objection filed after a court ended the first is ignored: the record cannot tell it from a stale line, so the deposit is released at the normal end of the period.</li>
 <li>Conditional, partial and share-only orders move nothing: the record (or a person) decides what happens next.</li>
-<li>The Greek phrase tables are written for this demo and have not been checked against real platform wording. Look-alike letters from another script read as unclear.</li>
+{LIMITS_READING}
+<li>The Greek phrase tables are written for this demo and have not been checked against real platform wording. Look-alike letters from another script read as unclear. An auction code typed with Greek look-alike letters (a Greek Ε or Α in «ΕΑ-24117») is not a valid code, so the whole decision gives no reading and nothing moves.</li>
 <li>The held-out decisions were written by the same team as the contract; an independent set would be a stronger test.</li>
 <li>5 test GEN from abandoned Try it auctions (1 on 0xDA9A…2835, 2 on 0x01bd…52F0, 2 on 0xE719…b2BA) sit credited to temporary browser accounts whose keys were not kept; they cannot be withdrawn.</li>
 <li>Test GEN only; fictional demo; not legal advice.</li>

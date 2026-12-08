@@ -57,6 +57,10 @@ def what(s):
     return out.replace("|", "/")
 
 
+# a case that ended as planned without testing what it was for (third audit, 8 Dec 2026: F1)
+ROW_NOTES = {("v2d", "old-ruling"): " (money and end reason; its decision was not read in this run, see run v2d-old)"}
+
+
 def main():
     lines = ["# AuctionDeposit: progress log", "",
              "Times are Dubai time (UTC+4). Every transaction hash links to GenLayer Studio's explorer. Every auction, property, land-registry code, court decision and party is fictional; only test GEN moved. Not legal advice.", "",
@@ -79,7 +83,7 @@ def main():
                   f"Record: `examples/probes/{p.name}`. Probe built from v2 source sha256 `{d['v2_sha256'][:16]}…`; ruling set sha256 `{d['set_sha256'][:16]}…`. " +
                   (f"Agreed readings: {s['agreed']} of {s['readings']} (a transaction that timed out or was cancelled has no agreed reading and counts as a miss). " if "agreed" in s else "") +
                   f"Result: **{s.get('exact')} of {s.get('readings')} readings exactly the expected structured reading ({s.get('gate_pct')}%"
-                  + ("" if d.get("stopped") else f"; gate 90%: {'passed' if s.get('gate_pass') else 'not passed'}") + ")**; money effect right in {s.get('effect_right')} of {s.get('readings')}." + (f" **Stopped:** {d['stopped']}" if d.get("stopped") else ""), "",
+                  + ("" if d.get("stopped") else f"; gate 90%: {'passed' if s.get('gate_pass') else 'not passed'}") + f")**; money effect right in {s.get('effect_right')} of {s.get('readings')}." + (f" **Stopped:** {d['stopped']}" if d.get("stopped") else ""), "",
                   "Probe contracts: " + ", ".join(f"[`{c['address'][:10]}…`]({EXPL}/address/{c['address']}) (deploy {tx(c['deploy_tx'])})" for c in d["contracts"]), "",
                   "| Dubai | Ruling | Round | Tx | Status | Exactly right | Effect | Validators |", "|---|---|---|---|---|---|---|---|"]
         for r in sorted(d["rows"], key=lambda x: (x["id"], x["round"])):
@@ -99,7 +103,7 @@ def main():
         for k, c in d["contracts"].items():
             r = res.get(k, {})
             lines.append(f'| {k} | [`{(c.get("address") or "")[:10]}…`]({EXPL}/address/{c.get("address")}) | {tx(c.get("deploy_tx"))} | {(r.get("got") or {}).get("reason", "")} | '
-                         f'{"yes" if r.get("pass") else ("**no**" if r else "running")} | {r.get("balance", "")} |')
+                         f'{("yes" + ROW_NOTES.get((d["tag"], k), "")) if r.get("pass") else ("**no**" if r else "running")} | {r.get("balance_after_reconcile", r.get("balance", ""))} |')
         lines += ["", "| Sent (Dubai) | Case | Call | Why | Tx | Status | Result |", "|---|---|---|---|---|---|---|"]
         for s in sorted(d["steps"], key=lambda x: x.get("sent_utc", "")):
             lines.append(f'| {s.get("sent_dubai", "")[11:]} | {s["case"]} | `{s["fn"]}` | {s.get("why", "")} | {tx(s.get("tx"))} | {s.get("status")} / {s.get("execution")} | {what(s)} |')

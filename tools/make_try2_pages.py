@@ -2,6 +2,7 @@
 """Write the record and ruling pages for the "Try it yourself" page's v2 stories.
 
     python3 tools/make_try2_pages.py <out_dir> [--days 10 | --to <unix>] [--from <unix>]
+    python3 tools/make_try2_pages.py <out_dir> --rulings-only      # rebuild the published decisions only
 
 A visitor runs one fictional auction on the v2 visitor contract (GenLayer
 Studio). Deposits close at a slot D (every 15 minutes, UTC). Three stories,
@@ -82,7 +83,10 @@ def ruling(story: str, day: str) -> dict:
     def sub(x: str) -> str:
         for a in (f" με κωδικό πλειστηριασμού {MR.A}", f" με κωδικό {MR.A}"):
             x = x.replace(a, "")
-        return x.replace("25 Νοεμβρίου 2026", day_words(day)).replace(MR.K, s["kaek"]).replace("B-1102", WINNER)
+        x = x.replace("25 Νοεμβρίου 2026", day_words(day)).replace(MR.K, s["kaek"]).replace("B-1102", WINNER)
+        # an annulment is judged after the auction: the court sits on the auction's own day (dates compressed, as every page
+        # says), not on 2 Dec 2026, which is before every Try it auction (third audit, 8 Dec 2026: F11)
+        return x.replace(MR.ANNUL_SITTING, f"στις {day_words(day)}, για να δικάσει") if story == "annulled" else x
 
     r["body"], r["op"] = [sub(x) for x in r["body"]], [sub(x) for x in r["op"]]
     # name the auction by its date in the operative part too, as real orders usually do: on 7 Dec 2026 validators read
@@ -109,6 +113,13 @@ def main():
     rd = out / "rulings" / "try2"
     rd.mkdir(parents=True, exist_ok=True)
     day_set = sorted({MR.greek_day(d) for d in range(first, last + 1, SLOT)})
+    if "--rulings-only" in a:  # rebuild the decisions already published (every story, every day found), and no record page
+        day_set = sorted({f.stem.split("-", 1)[1] for f in rd.glob("*-????-??-??.html")})
+        for day in day_set:
+            for story in STORIES:
+                (rd / f"{story}-{day}.html").write_text(MR.page_html(ruling(story, day)))
+        print(json.dumps({"rulings": len(STORIES) * len(day_set), "days": [day_set[0], day_set[-1]]}))
+        return
     for day in day_set:
         for story in STORIES:
             (rd / f"{story}-{day}.html").write_text(MR.page_html(ruling(story, day)))

@@ -1,0 +1,24 @@
+{
+ "what": "Try it click-through in a real browser (the Claude desktop app's built-in browser, its own tab), every step a click on the page's own buttons. Copied from the page: the label, the transaction hash and the page's note for each step; t is when the step's outcome appeared on the page (the open's was logged a few seconds late, after the logger was installed).",
+ "page": {"url": "https://brilliantnodes.github.io/auction-deposit/app/", "html_sha256": "a82feffe1a93d77c039d920b99a74bdff6c7bbdb5c396458370107bd50a29b9e", "script": "assets/index-BJkgnP0q.js", "script_sha256": "4a500e8a6e684db22865f5f26ae6f9f447b4e735935a446a60738a4db5e3dece", "same_as_repo": "docs/app/index.html and docs/app/assets/index-BJkgnP0q.js, byte for byte"},
+ "contract": "0xD6625C6a692A2158cc2aFCcEAD64C7C2AD010262",
+ "version": "v2 (new), contract v2.1",
+ "story": "suspension",
+ "auction": "2",
+ "auction_id": "TRY2-S-2612082100",
+ "record_url": "https://brilliantnodes.github.io/auction-deposit/record/try2/suspension/try2-s-2612082100.html",
+ "ruling_url": "https://brilliantnodes.github.io/auction-deposit/rulings/try2/suspension-2026-12-08.html",
+ "deposits_close_utc": "2026-12-08 21:00:00",
+ "accounts": {"creditor": "0x1340Aa51fb922848054397fb8780B27AC584D32d", "bidder1": "0x55fCC4F5d5E4D08D2db6a8548A90725B892BCFA5", "bidder2": "0xC92881E6ACDb7f66e0306Ce94a719750b273F995"},
+ "clicks": ["choose v2 (new)", "story: The court suspends the auction; the platform lags (preselected)", "Set up all three accounts", "Open the auction", "Bidder 1: deposit 1 GEN as B-201", "Bidder 2: deposit 1 GEN as B-202", "(wait for the start, 21:00 UTC)", "Read the court's decision", "(wait 2 minutes)", "Read the court's decision", "Withdraw (Bidder 1)", "Withdraw (Bidder 2)"],
+ "steps": [
+  {"t": 1796762555, "what": "Open auction TRY2-S-2612082100", "hash": "0x22638d49e01d342c5cbe940e888b9b9e98e58d086daac4fc9153105491e0db70", "note": "Accepted by a majority of validators."},
+  {"t": 1796762583, "what": "B-201 lodges the deposit", "hash": "0x62c572e6eca5f6c86a117236ffa0b6377e1c33f2b9b7f99f340b0f60406243ce", "note": "Accepted by a majority of validators."},
+  {"t": 1796762607, "what": "B-202 lodges the deposit", "hash": "0x0da70a63c02c4ab7d2953a098d1d61b446a16200f833831e183016fc0a371d48", "note": "Accepted by a majority of validators."},
+  {"t": 1796763705, "what": "Read the court's decision", "hash": "0xc72000effb1ffd9ad3b5ce4dafd67f2c3b4d7833e98df6ccdfd1e727a6d22600", "note": "Validators agreed: the court grants a suspension application, whole property, KAEK 009991809101/0/1, auction 2026-12-08. Effect once seen twice: SUSPENDS (the court suspends the auction)."},
+  {"t": 1796763843, "what": "Read the court's decision", "hash": "0x5c0057ddd7a01fc208a48baf004cc22e18afb98a936d50264a1063d3e428a831", "note": "Validators agreed: the court grants a suspension application, whole property, KAEK 009991809101/0/1, auction 2026-12-08. Effect once seen twice: SUSPENDS (the court suspends the auction)."},
+  {"t": 1796763896, "what": "Withdraw 1 GEN (bidder1)", "hash": "0x18e4c18610b93747d3814d2422aed6e6e9df8472531118e9e22b65ca15582e55", "note": "Accepted: 1 GEN is on its way; it reaches the wallet when the transaction is finalized."},
+  {"t": 1796763943, "what": "Withdraw 1 GEN (bidder2)", "hash": "0x98c258e517148da3df9ab306b20a87be9fc3788b126b86d501e40958454cd185", "note": "Accepted: 1 GEN is on its way; it reaches the wallet when the transaction is finalized."}
+ ],
+ "page_final": "Auction #2: TRY2-S-2612082100 SETTLED. Done: a confirmed court ruling suspended the auction. Money: deposited 2 GEN, held 0, paid to the creditor 0, refunded to bidders 2 GEN; readings 2. Every account credited 0 GEN after the withdrawals."
+}

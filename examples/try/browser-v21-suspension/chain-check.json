@@ -1,0 +1,194 @@
+{
+ "contract": "0xD6625C6a692A2158cc2aFCcEAD64C7C2AD010262",
+ "auction": "2",
+ "story": "suspension",
+ "page": {
+  "url": "https://brilliantnodes.github.io/auction-deposit/app/",
+  "html_sha256": "a82feffe1a93d77c039d920b99a74bdff6c7bbdb5c396458370107bd50a29b9e",
+  "script": "assets/index-BJkgnP0q.js",
+  "script_sha256": "4a500e8a6e684db22865f5f26ae6f9f447b4e735935a446a60738a4db5e3dece",
+  "same_as_repo": "docs/app/index.html and docs/app/assets/index-BJkgnP0q.js, byte for byte"
+ },
+ "accounts": {
+  "creditor": "0x1340Aa51fb922848054397fb8780B27AC584D32d",
+  "bidder1": "0x55fCC4F5d5E4D08D2db6a8548A90725B892BCFA5",
+  "bidder2": "0xC92881E6ACDb7f66e0306Ce94a719750b273F995"
+ },
+ "steps": [
+  {
+   "page_label": "Open auction TRY2-S-2612082100",
+   "page_note": "Accepted by a majority of validators.",
+   "page_time_dubai": "2026-12-09 00:42:35",
+   "tx": "0x22638d49e01d342c5cbe940e888b9b9e98e58d086daac4fc9153105491e0db70",
+   "from": "creditor",
+   "to_contract": true,
+   "status": "FINALIZED",
+   "execution": "SUCCESS",
+   "result": {}
+  },
+  {
+   "page_label": "B-201 lodges the deposit",
+   "page_note": "Accepted by a majority of validators.",
+   "page_time_dubai": "2026-12-09 00:43:03",
+   "tx": "0x62c572e6eca5f6c86a117236ffa0b6377e1c33f2b9b7f99f340b0f60406243ce",
+   "from": "bidder1",
+   "to_contract": true,
+   "status": "FINALIZED",
+   "execution": "SUCCESS",
+   "result": {
+    "ok": true
+   }
+  },
+  {
+   "page_label": "B-202 lodges the deposit",
+   "page_note": "Accepted by a majority of validators.",
+   "page_time_dubai": "2026-12-09 00:43:27",
+   "tx": "0x0da70a63c02c4ab7d2953a098d1d61b446a16200f833831e183016fc0a371d48",
+   "from": "bidder2",
+   "to_contract": true,
+   "status": "FINALIZED",
+   "execution": "SUCCESS",
+   "result": {
+    "ok": true
+   }
+  },
+  {
+   "page_label": "Read the court's decision",
+   "page_note": "Validators agreed: the court grants a suspension application, whole property, KAEK 009991809101/0/1, auction 2026-12-08. Effect once seen twice: SUSPENDS (the court suspends the auction).",
+   "page_time_dubai": "2026-12-09 01:01:45",
+   "tx": "0xc72000effb1ffd9ad3b5ce4dafd67f2c3b4d7833e98df6ccdfd1e727a6d22600",
+   "from": "bidder2",
+   "to_contract": true,
+   "status": "FINALIZED",
+   "execution": "SUCCESS",
+   "result": {
+    "ok": true,
+    "ruling": {
+     "auction": "",
+     "conditional": false,
+     "date": "2026-12-08",
+     "kaek": "009991809101/0/1",
+     "kind": "READ",
+     "outcome": "GRANTS",
+     "scope": "WHOLE",
+     "share": 100,
+     "type": "SUSPENSION"
+    },
+    "effect": "SUSPENDS",
+    "why": "the court suspends the auction"
+   }
+  },
+  {
+   "page_label": "Read the court's decision",
+   "page_note": "Validators agreed: the court grants a suspension application, whole property, KAEK 009991809101/0/1, auction 2026-12-08. Effect once seen twice: SUSPENDS (the court suspends the auction).",
+   "page_time_dubai": "2026-12-09 01:04:03",
+   "tx": "0x5c0057ddd7a01fc208a48baf004cc22e18afb98a936d50264a1063d3e428a831",
+   "from": "bidder2",
+   "to_contract": true,
+   "status": "FINALIZED",
+   "execution": "SUCCESS",
+   "result": {
+    "ok": true,
+    "ruling": {
+     "auction": "",
+     "conditional": false,
+     "date": "2026-12-08",
+     "kaek": "009991809101/0/1",
+     "kind": "READ",
+     "outcome": "GRANTS",
+     "scope": "WHOLE",
+     "share": 100,
+     "type": "SUSPENSION"
+    },
+    "effect": "SUSPENDS",
+    "why": "the court suspends the auction"
+   }
+  },
+  {
+   "page_label": "Withdraw 1 GEN (bidder1)",
+   "page_note": "Accepted: 1 GEN is on its way; it reaches the wallet when the transaction is finalized.",
+   "page_time_dubai": "2026-12-09 01:04:56",
+   "tx": "0x18e4c18610b93747d3814d2422aed6e6e9df8472531118e9e22b65ca15582e55",
+   "from": "bidder1",
+   "to_contract": true,
+   "status": "FINALIZED",
+   "execution": "SUCCESS",
+   "result": {
+    "ok": true,
+    "amount": "1000000000000000000"
+   }
+  },
+  {
+   "page_label": "Withdraw 1 GEN (bidder2)",
+   "page_note": "Accepted: 1 GEN is on its way; it reaches the wallet when the transaction is finalized.",
+   "page_time_dubai": "2026-12-09 01:05:43",
+   "tx": "0x98c258e517148da3df9ab306b20a87be9fc3788b126b86d501e40958454cd185",
+   "from": "bidder2",
+   "to_contract": true,
+   "status": "FINALIZED",
+   "execution": "SUCCESS",
+   "result": {
+    "ok": true,
+    "amount": "1000000000000000000"
+   }
+  }
+ ],
+ "final": {
+  "state": "SETTLED",
+  "reason": "a confirmed court ruling suspended the auction",
+  "money": {
+   "deposited": "2000000000000000000",
+   "held": "0",
+   "refunded": "2000000000000000000",
+   "to_creditor": "0"
+  },
+  "claimable": {
+   "creditor": "0",
+   "bidder1": "0",
+   "bidder2": "0"
+  },
+  "contract_log": [
+   {
+    "at": 1796762540,
+    "note": "deposit 1000000000000000000 wei, deposits close at 1796763600",
+    "what": "OPENED"
+   },
+   {
+    "at": 1796762576,
+    "note": "B-201: 1000000000000000000 wei",
+    "what": "DEPOSIT"
+   },
+   {
+    "at": 1796762600,
+    "note": "B-202: 1000000000000000000 wei",
+    "what": "DEPOSIT"
+   },
+   {
+    "at": 1796763670,
+    "note": "GRANTS SUSPENSION WHOLE 100% KAEK 009991809101/0/1 auction 2026-12-08: SUSPENDS",
+    "what": "RULING READ"
+   },
+   {
+    "at": 1796763817,
+    "note": "GRANTS SUSPENSION WHOLE 100% KAEK 009991809101/0/1 auction 2026-12-08: SUSPENDS",
+    "what": "RULING READ"
+   },
+   {
+    "at": 1796763817,
+    "note": "confirmed: SUSPENDS (the court suspends the auction)",
+    "what": "RULING"
+   },
+   {
+    "at": 1796763817,
+    "note": "a confirmed court ruling suspended the auction",
+    "what": "SETTLED"
+   },
+   {
+    "at": 1796763817,
+    "note": "0 wei to the creditor, 2000000000000000000 wei back to 2 bidder(s) (a confirmed ruling suspended the auction: every deposit back); withdraw with withdraw()",
+    "what": "CREDIT"
+   }
+  ],
+  "read_at_dubai": "2026-12-09 01:07:54"
+ }
+}

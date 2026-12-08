@@ -10,7 +10,13 @@ each copy is broken separately, and the four lines v2 rewrote are broken in
 their v2 form; then the v2 mutants below (Greek folding, the hold, rulings).
 After the audit of 7 Dec 2026 the auditor's five surviving mutants and the
 mutants of every fix (H1 identification by code or date, M2 idle rulings
-giving way, L1 folding, L9 reasons) are added.
+giving way, L1 folding, L9 reasons) are added. After the second audit (also
+7 Dec 2026) the second auditor's three surviving extra mutants and the
+mutants of every fix (M-B the auction day, M-C rule 6 against the current
+state and plain ruling addresses, M-D a suspension once the auction went
+ahead, M-E the date in the operative part as a whole token) are added.
+Resumable: with --log FILE every result is appended to FILE as it comes, and
+a rerun with the same FILE skips the mutants already there.
 Each mutant runs tests/v2 and the whole v1.1 suite (tests/direct) against it
 (AD2_CONTRACT and AD_CONTRACT). contracts/auction_deposit_v2.py itself is
 never modified.
@@ -128,8 +134,8 @@ V2 = [
     ("long stop without bound", '_int_in(t["longstop_seconds"], h + 2 * c, MAX_HORIZON_SECONDS)', '_int_in(t["longstop_seconds"], h + 2 * c, 2**63)'),
     ("hold_from unchecked", '    if t["hold_from"] not in HOLD_FROM:', '    if False:'),
     ("v2 terms unchecked", '            p = _v2_terms_problem(t)', '            p = ""'),
-    ("v2 terms only with a kaek", '        v2 = (kaek, share_percent, hold_seconds, longstop_seconds, hold_from) != ("", 100, 0, 0, "registration")', '        v2 = bool(kaek)'),
-    ("v2 terms always", '        v2 = (kaek, share_percent, hold_seconds, longstop_seconds, hold_from) != ("", 100, 0, 0, "registration")', '        v2 = True'),
+    ("v2 terms only with a kaek", '        v2 = (kaek, share_percent, hold_seconds, longstop_seconds, hold_from, auction_day) != ("", 100, 0, 0, "registration", "")', '        v2 = bool(kaek)'),
+    ("v2 terms always", '        v2 = (kaek, share_percent, hold_seconds, longstop_seconds, hold_from, auction_day) != ("", 100, 0, 0, "registration", "")', '        v2 = True'),
     ("kaek spaces kept in terms", '"kaek": "".join(kaek.split()) if isinstance(kaek, str) else kaek', '"kaek": kaek'),
     # B. reading a ruling
     ("kaek spaces kept", '    s = "".join(v.split())\n    head', '    s = v\n    head'),
@@ -186,10 +192,10 @@ V2 = [
     # B. rulings move money
     ("ruling before close counts", '    if r["kind"] != "READ" or at < t["deposits_close"]:', '    if r["kind"] != "READ":'),
     ("ruling deadline ignored", '    if at >= _due(t, s):\n        _log(s, at, "IGNORED", "a ruling stamped', '    if False:\n        _log(s, at, "IGNORED", "a ruling stamped'),
-    ("ruling run kept after confirming", '            del runs[url]', '            pass'),
+    ("ruling run kept after confirming", '            del runs[slot]', '            pass'),
     ("ruling run limit ignored", '    if run is None and len(runs) >= MAX_RULING_RUNS:', '    if False:'),
     ("ruling run limit blocks waiting rulings", '    if run is None and len(runs) >= MAX_RULING_RUNS:', '    if len(runs) >= MAX_RULING_RUNS:'),
-    ("annulment ignored while held", '    if effect == "ANNULS":', '    if effect == "ANNULS" and s["state"] != "HELD":'),
+    ("annulment ignored while held", '    if effect == "ANNULS":\n        after', '    if effect == "ANNULS" and s["state"] != "HELD":\n        after'),
     ("suspension refunds while held", '    elif effect == "SUSPENDS" and s["state"] == "HELD":', '    elif False:'),
     ("suspension ignored", '    elif effect == "SUSPENDS":\n        after', '    elif False:\n        after'),
     ("objection ruling ignored", '    elif effect == "CLEARS_OBJECTION" and s["state"] == "HELD" and s["objection"] == "PENDING":', '    elif False:'),
@@ -211,8 +217,8 @@ V2 = [
     ("H1: a ruling naming no auction moves money", '    if r["auction"] == "" and r["date"] == "":\n        return "NONE"', '    if False:\n        return "NONE"'),
     ("H1: the auction date not compared", '    if r["auction"] == "" and r["date"] != _auction_day(t):', '    if False:'),
     ("H1: the date read even with a code", '    if auction == "" and d_raw != "":', '    if d_raw != "":'),
-    ("H1: the date not anchored", ' or d_raw not in page_n:', ':'),
-    ("H1: the date text not limited", 'if len(d_raw) > MAX_DATE_TEXT or d_raw', 'if d_raw'),
+    ("H1: the date not anchored", ' or not _token_on_page(op, d_raw):', ':'),
+    ("H1: the date text not limited", 'if len(d_raw) > MAX_DATE_TEXT or not _token_on_page(op, d_raw)', 'if not _token_on_page(op, d_raw)'),
     ("H1: two dates accepted", '        if len(found) != 1:', '        if len(found) == 0:'),
     ("H1: the date not checked from other nodes", ' or (out["date"] != "" and (out["auction"] != "" or _dates_in(out["date"]) != [out["date"]])):', ':'),
     ("H1: the date kept beside a code from other nodes", '(out["auction"] != "" or _dates_in(out["date"]) != [out["date"]])', '(_dates_in(out["date"]) != [out["date"]])'),
@@ -220,15 +226,16 @@ V2 = [
     ("H1: Greek summer time ignored", '    offset = 3 if marks[0] <= ts < marks[1] else 2', '    offset = 2'),
     ("H1: Greek time read as UTC", '    offset = 3 if marks[0] <= ts < marks[1] else 2', '    offset = 0'),
     ("H1: summer time from the wrong Sunday", '(last.weekday() + 1) % 7', 'last.weekday() % 7'),
-    ("H1: the auction day from refund_by", '    return _greek_day(t["deposits_close"])', '    return _greek_day(t["refund_by"])'),
+    ("H1: the auction day from refund_by", '    return t.get("auction_day") or _greek_day(t["deposits_close"])', '    return t.get("auction_day") or _greek_day(t["refund_by"])'),
     ("H1: an impossible date accepted", '    except ValueError:\n        return ""', '    except ValueError:\n        return f"{y}-{m:02d}-{int(d):02d}"'),
     ("H1: a two-digit year accepted", '    if len(y) != 4 or not 1 <= len(d) <= 2', '    if not 1 <= len(d) <= 2'),
     ("H1: month names not read", '        if i + 2 < len(words) and words[i + 1] in MONTHS:', '        if False:'),
     ("H1: ordinal endings not stripped", '                if d.endswith(end) and d[: -len(end)] != "":', '                if False:'),
     ("H1: day and month swapped", '(parts[0], parts[1], parts[2]) if len(parts[0]) == 4 else (parts[2], parts[1], parts[0])', '(parts[0], parts[1], parts[2]) if len(parts[0]) == 4 else (parts[2], parts[0], parts[1])'),
     # ---- M2: rulings that move nothing give way
-    ("M2: idle rulings never give way", '        idle = sorted((x["at"], u) for u, x in runs.items() if x["effect"] == "NONE")', '        idle = []'),
-    ("M2: money-moving rulings give way", '        idle = sorted((x["at"], u) for u, x in runs.items() if x["effect"] == "NONE")', '        idle = sorted((x["at"], u) for u, x in runs.items())'),
+    ("M2: idle rulings never give way", '        idle = sorted((x["at"], u) for u, x in runs.items() if not _moves_money(s, x["effect"]))', '        idle = []'),
+    ("M2: money-moving rulings give way", '        idle = sorted((x["at"], u) for u, x in runs.items() if not _moves_money(s, x["effect"]))', '        idle = sorted((x["at"], u) for u, x in runs.items())'),
+    ("M2: only rulings that never move money give way (as before the second audit)", 'if not _moves_money(s, x["effect"]))', 'if x["effect"] == "NONE")'),
     ("M2: the newest idle ruling gives way", '        del runs[idle[0][1]]', '        del runs[idle[-1][1]]'),
     # ---- L1: folding
     ("L1: polytonic letters not folded", 'GREEK_FOLD.update({POLYTONIC[i]: POLYTONIC[i + 1] for i in range(0, len(POLYTONIC), 2)})', 'pass'),
@@ -236,6 +243,45 @@ V2 = [
     # ---- L9: reasons
     ("L9: ruled objection reason lost", '        elif s["objection"] == "RULED":\n', '        elif False:\n'),
     ("L9: record-dismissed reason lost", '        elif s["objection"] == "DISMISSED":\n', '        elif False:\n'),
+    # ---- after the second audit of 7 Dec 2026: the second auditor's three surviving extra mutants, in the fixed code
+    ("audit2 (a): the month's length unchecked", '                if 1 <= len(m) <= 2 and _ymd(y, int(m), d):', '                if _ymd(y, int(m), d):'),
+    ("audit2 (i): objection rulings always give way", '        return s["state"] == "HELD" and s["objection"] == "PENDING"', '        return False'),
+    ("audit2 (j): the date anchored on the whole page", ' or not _token_on_page(op, d_raw):', ' or not _token_on_page(page_n, d_raw):'),
+    # ---- M-B: the auction's own day
+    ("M-B: auction_day ignored", '    return t.get("auction_day") or _greek_day(t["deposits_close"])', '    return _greek_day(t["deposits_close"])'),
+    ("M-B: auction_day form unchecked", '        if not _is_ymd(d):', '        if False:'),
+    ("M-B: auction_day before the close accepted", '        if not _greek_day(t["deposits_close"]) <= d <= _greek_day(', '        if not d <= _greek_day('),
+    ("M-B: auction_day without an upper bound", ' <= d <= _greek_day(t["deposits_close"] + MAX_AUCTION_DAY_AFTER_CLOSE * 86400):', ' <= d:'),
+    ("M-B: auction_day 30 days after the close at most", 'MAX_AUCTION_DAY_AFTER_CLOSE = 31', 'MAX_AUCTION_DAY_AFTER_CLOSE = 30'),
+    ("M-B: auction_day without a kaek", '        if t["kaek"] == "":\n            return "auction_day needs a kaek"', '        if False:\n            return "auction_day needs a kaek"'),
+    ("M-B: auction_day not in the v2 switch", ', hold_from, auction_day) != ("", 100, 0, 0, "registration", "")', ', hold_from) != ("", 100, 0, 0, "registration")'),
+    ("M-B: the default auction day not stored", '            if t["auction_day"] == "" and t["kaek"]:', '            if False:'),
+    ("M-B: auction_day spaces kept", '"auction_day": auction_day.strip() if isinstance(auction_day, str) else auction_day', '"auction_day": auction_day'),
+    ("M-B: a date of any length accepted as YYYY-MM-DD", '    return (isinstance(d, str) and len(d) == 10 and ', '    return (isinstance(d, str) and '),
+    ("M-B: an impossible YYYY-MM-DD accepted", '            and _ymd(d[:4], int(d[5:7]), d[8:]) == d)', '            and _ymd(d[:4], int(d[5:7]), d[8:]) != "x")'),
+    # ---- M-C: rule 6 against the current state; plain ruling addresses
+    ("M-C: suspensions keep their slot while held or after the auction went ahead", '        return s["state"] == "OPEN" and not _went_ahead(s)', '        return True'),
+    ("M-C: objection rulings never give way", '        return s["state"] == "HELD" and s["objection"] == "PENDING"', '        return True'),
+    ("M-C: annulments give way", '    if effect == "ANNULS":\n        return True', '    if effect == "ANNULS":\n        return False'),
+    ("M-C: ruling address form unchecked", '        p = _ruling_url_problem(url)', '        p = ""'),
+    ("M-C: upper-case host accepted", '    if host != host.lower():', '    if False:'),
+    ("M-C: trailing slash accepted", '    if path == "" or path.endswith("/"):', '    if path == "":'),
+    ("M-C: %-escapes accepted", '    if any(c not in RULING_PATH_CHARS for c in path):', '    if False:'),
+    ("M-C: dot segments accepted", '    if any(seg in ("", ".", "..") for seg in path.split("/")):', '    if any(seg == "" for seg in path.split("/")):'),
+    ("M-C: empty segments accepted", '    if any(seg in ("", ".", "..") for seg in path.split("/")):', '    if any(seg in (".", "..") for seg in path.split("/")):'),
+    ("M-C: waiting slot by the address as written", '    slot = _ruling_slot(url)\n', '    slot = url\n'),
+    ("M-C: run key by the address as written", '    return [_ruling_slot(url), r["outcome"]', '    return [url, r["outcome"]'),
+    ("M-C: .htm not stripped", '    for end in (".html", ".htm"):', '    for end in (".html",):'),
+    ("M-C: /index not stripped", '    if url.endswith("/index"):', '    if False:'),
+    ("M-C: index stripped without its slash", '    if url.endswith("/index"):\n        url = url[: -len("/index")]', '    if url.endswith("index"):\n        url = url[: -len("index")]'),
+    # ---- M-D: a suspension once the auction went ahead
+    ("M-D: suspension refunds after the record showed the auction completed", '    elif effect == "SUSPENDS" and _went_ahead(s):', '    elif False:'),
+    ("M-D: completed reading not recorded", '        s["went_ahead"] = at  #', '        pass  #'),
+    ("M-D: only a confirmed winner counts as went ahead", '    return bool(s.get("went_ahead")) or s["state"] in ("WON_PENDING", "HELD")', '    return s["state"] in ("WON_PENDING", "HELD")'),
+    ("M-D: any reading counts as went ahead", '    if key[0] == "COMPLETED" and "rulings" in s', '    if "rulings" in s'),
+    ("M-D: went ahead counted before deposits close", '    if at < t["deposits_close"]:\n        return  # before the auction: nothing to count', '    if at < t["deposits_close"] and False:\n        return  # before the auction: nothing to count'),
+    # ---- M-E: the date in the operative part, as a whole token
+    ("M-E: the date a substring of the operative part", ' or not _token_on_page(op, d_raw):', ' or d_raw not in op:'),
 ]
 
 EQUIVALENT_V2 = [
@@ -246,7 +292,7 @@ EQUIVALENT_V2 = [
     # Scope and share are tied (WHOLE exactly when share is 100) in every checked reading, so comparing share compares scope.
     ("ruling scope not compared", '    return all(a[k] == b[k] for k in ("outcome", "type", "conditional", "scope", "share", "kaek", "auction", "date"))', '    return all(a[k] == b[k] for k in ("outcome", "type", "conditional", "share", "kaek", "auction", "date"))'),
     # Runs are kept per address, so the address inside the run's key never decides anything.
-    ("ruling key without the address", '    return [url, r["outcome"]', '    return [r["outcome"]'),
+    ("ruling key without the address", '    return [_ruling_slot(url), r["outcome"]', '    return [r["outcome"]'),
     # _release_if_due is only called right after a pending objection ended, so its objection test is belt and braces.
     ("release with an objection pending", ' and s["objection"] != "PENDING" and s["hold_start"] and at >= _hold_end(t, s):', ' and s["hold_start"] and at >= _hold_end(t, s):'),
 ]
@@ -287,11 +333,29 @@ def main() -> int:
         path = tmp / f"mutant_{i:03d}.py"
         path.write_text(nth_replace(SRC, old, new, k))
         work.append((i, name, path))
-    caught = 0
+    logf = Path(sys.argv[sys.argv.index("--log") + 1]) if "--log" in sys.argv else None
+    done = {}
+    if logf and logf.exists():
+        for line in logf.read_text().splitlines():
+            parts = line.split(None, 2)
+            if len(parts) == 3 and parts[0] in ("caught", "MISSED") and parts[1].isdigit():
+                done[(int(parts[1]), parts[2])] = parts[0] == "caught"
+    if "--list" in sys.argv:
+        print(f"{len(work)} mutants ({len(done)} already in the log)")
+        return 0
+    caught = sum(1 for i, name, _p in work if done.get((i, name)))
+    for i, name, _p in work:
+        if (i, name) in done:
+            print(f"{'caught ' if done[(i, name)] else 'MISSED '} {i:3d} {name} (from the log)", flush=True)
+    todo = [w for w in work if (w[0], w[1]) not in done]
     with ThreadPoolExecutor(jobs) as ex:
-        for i, name, ok in ex.map(lambda w: run_one(*w, env), work):
+        for i, name, ok in ex.map(lambda w: run_one(*w, env), todo):
             caught += ok
-            print(f"{'caught ' if ok else 'MISSED '} {i:3d} {name}", flush=True)
+            line = f"{'caught ' if ok else 'MISSED '} {i:3d} {name}"
+            print(line, flush=True)
+            if logf:
+                with logf.open("a") as f:
+                    f.write(line + "\n")
     print(f"\n{len(EQUIVALENT_V2)} further changes listed as equivalent in tools/mutate_v2.py, with the reasons")
     print(f"\n{caught} of {len(work)} mutants caught ({sum(1 for m in mutants if m[0].startswith('v1.1'))} from v1.1, "
           f"{sum(1 for m in mutants if m[0].startswith('v2'))} new in v2)")

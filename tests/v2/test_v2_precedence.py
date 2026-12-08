@@ -6,12 +6,13 @@ highest first (also at the top of contracts/auction_deposit_v2.py):
      that applies does not count;
   3. a confirmed annulling ruling refunds everyone, the winner too, whatever
      the record says;
-  4. a confirmed suspending ruling refunds everyone before the balance is
-     confirmed paid, and moves nothing once it is (HELD);
+  4. a confirmed suspending ruling refunds everyone while the auction is
+     open and the record has not shown it completed; once the record has
+     shown it completed (it went ahead), and while HELD, it moves nothing;
   5. the record (v1.1's rules; while HELD: "Cancelled" refunds, "Suspended"
      and "No bidders" move nothing, an objection pending extends the hold);
-  6. rulings that move nothing never block a later one; among rulings the
-     first confirmed one that moves money decides.
+  6. rulings that move nothing in the current state never block a later
+     one; among rulings the first confirmed one that moves money decides.
 
 Each test is one conflict. Every auction, ruling and party is FICTIONAL.
 """
@@ -52,12 +53,17 @@ def test_annulment_beats_paid_in_full_on_the_record(env):
 
 # 4: a suspension ruling after the award
 
-def test_suspension_after_the_award_before_payment_refunds_the_winner_too(env):
-    ready(env)
+def test_suspension_after_the_award_before_payment_moves_nothing(env):
+    """Since the second audit (M-D): once the record has shown the auction
+    completed, it went ahead, so a suspension (perhaps one the court later
+    lifted) moves nothing; the winner pays and its deposit goes to the creditor."""
+    ready(env, hold=0, longstop=0)
     twice(env, grec(*PENDING), WON)
-    a = rtwice(env, *SUSPENSION, PAY)["auction"]
-    assert a["settled_reason"] == "a confirmed court ruling suspended the auction after winner B-102"
-    everyone_back(env)
+    a = rtwice(env, *SUSPENSION, PAY - 2000)["auction"]
+    assert a["state"] == "WON_PENDING" and a["log"][-1]["what"] == "IGNORED" and "went ahead" in a["log"][-1]["note"]
+    assert claim(env, env.b2) == 0 and claim(env, env.b1) == DEP
+    a = twice(env, grec(*PAID), PAY)["auction"]
+    assert a["state"] == "SETTLED" and a["settled_reason"] == "won by B-102, balance paid in full" and claim(env, env.creditor) == DEP
 
 
 def test_suspension_after_payment_moves_nothing(env):

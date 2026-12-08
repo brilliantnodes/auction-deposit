@@ -7,7 +7,16 @@ D is when deposits close and every auction starts. Eight fictional auctions
 on the fictional "Kestrel Notarial e-Auctions" platform, seven with Greek
 records and one English (the v1.1 control). Run v2c (after the audit of
 7 Dec 2026) adds "old-ruling": a 2025 suspension of the same flat that names
-no auction code moves nothing (runs v2a and v2b had the first seven). Each record page carries its own
+no auction code moves nothing (runs v2a and v2b had the first seven). Run v2d
+(after the second audit of 7 Dec 2026) adds four cases, one per fix:
+"auction-day" (M-B: the auction is held two working days after deposits
+close, art. 959 §5; a decision naming the deposit-close day moves nothing,
+one naming the auction day refunds everyone), "held-block" (M-C: eight
+suspensions read while the deposit is held give way to a real annulment; an
+alias address is refused), "lifted" (M-D: a suspension the court lifted is
+read after the auction went ahead and moves nothing) and "date-in-reasons"
+(M-E: a decision that gives the auction's date only in its reasons moves
+nothing). A case may read several decisions (its "rulings"). Each record page carries its own
 schedule and shows the record as it stands at the reader's clock. Each ruling
 page is a FICTIONAL decision built from the ruling set (tools/make_rulings.py)
 with the case's own land-registry code (KAEK), auction code and winner.
@@ -103,6 +112,65 @@ CASES = [
          plain="As in v1.1: the winner's deposit goes to the creditor as soon as the payment is confirmed."),
 ]
 
+MONTHS_EL = ("Ιανουαρίου", "Φεβρουαρίου", "Μαρτίου", "Απριλίου", "Μαΐου", "Ιουνίου", "Ιουλίου", "Αυγούστου", "Σεπτεμβρίου", "Οκτωβρίου",
+             "Νοεμβρίου", "Δεκεμβρίου")
+
+
+def close_day(d):
+    """The day deposits close, in Greek time (YYYY-MM-DD)."""
+    return MR.greek_day(d)
+
+
+def auction_day(d):
+    """Two working days after the day deposits close (art. 959 §5 ΚΠολΔ: participation closes at 15:00 two working
+    days before the auction day); weekends skipped, holidays not modelled."""
+    x = datetime.strptime(close_day(d), "%Y-%m-%d")
+    n = 0
+    while n < 2:
+        x += timedelta(days=1)
+        n += x.weekday() < 5
+    return x.strftime("%Y-%m-%d")
+
+
+def el_date(ymd, ordinal="η"):
+    """«10η Δεκεμβρίου 2026»."""
+    y, m, dd = ymd.split("-")
+    return f"{int(dd)}{ordinal} {MONTHS_EL[int(m) - 1]} {y}"
+
+
+NEW_CASES = [
+    dict(key="auction-day", title="The auction is held two working days after deposits close; a decision names it by that day",
+         auction_id="EA-25109", kaek="009991805109/0/9", property="Διαμέρισμα Θ9, οδός Λαρκσπέρ 29, Βελμόρα", bidders=["B-5901", "B-5902"],
+         lang="el", hold=False, record=[(0, SCHED)], auction_day=True,
+         rulings={"close": {"from": "h01", "date": "close"}, "day": {"from": "h01", "date": "auction"}},
+         plan=[("ruling", 5, None, "close"), ("ruling", 10, "OPEN", "close"), ("ruling", 12, None, "day"), ("ruling", 17, "SETTLED", "day")],
+         expect={"reason": "a confirmed court ruling suspended the auction", "to_creditor": []},
+         plain="Deposits close two working days before the auction (art. 959 §5). A suspension naming the deposit-close day is about another day and moves nothing; one naming the auction day refunds everyone."),
+    dict(key="held-block", title="Paid; objection pending; eight suspensions read while the deposit is held; then an annulment",
+         auction_id="EA-25110", kaek="009991805110/0/10", property="Διαμέρισμα Ι10, οδός Λαρκσπέρ 30, Βελμόρα", bidders=["B-6001", "B-6002"],
+         lang="el", hold=True, record=[(0, SCHED), (3, won("B-6002")), (14, won("B-6002", True, "Ασκήθηκε - εκκρεμεί"))],
+         rulings={**{f"s{k}": {"from": "r01"} for k in range(1, 9)}, "annul": {"from": "r15"}},
+         plan=[("record", 5, None), ("record", 10, "WON_PENDING"), ("record", 16, None), ("record", 21, "HELD"), ("alias", 22, None, "annul")]
+              + [("ruling", 23, None, f"s{k}") for k in range(1, 9)] + [("ruling", 24, None, "annul"), ("ruling", 29, "SETTLED", "annul")],
+         expect={"reason": "a confirmed court ruling annulled the auction after winner B-6002", "to_creditor": []},
+         plain="While the deposit is held a suspension moves nothing, so eight waiting suspensions give way; the annulment is confirmed and refunds everyone, the winner too. An alias address of the annulment is refused."),
+    dict(key="lifted", title="A suspension the court later lifted is read after the auction went ahead; nothing moves",
+         auction_id="EA-25111", kaek="009991805111/0/11", property="Διαμέρισμα Κ11, οδός Λαρκσπέρ 31, Βελμόρα", bidders=["B-6101", "B-6102"],
+         lang="el", hold=False, record=[(0, SCHED), (3, won("B-6102")), (17, {"status": "Ολοκληρώθηκε", "winner": "B-6102", "balance": "Εξοφλήθηκε"})],
+         rulings={"susp": {"from": "r01"}, "lift": {"from": "r25", "read": False}},
+         plan=[("record", 5, None), ("record", 10, "WON_PENDING"), ("ruling", 11, None, "susp"), ("ruling", 16, "WON_PENDING", "susp"),
+               ("record", 19, None), ("record", 24, "SETTLED")],
+         expect={"reason": "won by B-6102, balance paid in full", "to_creditor": ["B-6102"]},
+         plain="The court lifted its suspension and the auction went ahead. Read afterwards, the old suspension moves nothing; the winner pays and its deposit goes to the creditor."),
+    dict(key="date-in-reasons", title="A suspension that gives the auction's date only in its reasons; nothing moves",
+         auction_id="EA-25112", kaek="009991805112/0/12", property="Διαμέρισμα Λ12, οδός Λαρκσπέρ 32, Βελμόρα", bidders=["B-6201", "B-6202"],
+         lang="el", hold=False, record=[(0, SCHED), (17, {"status": "Ολοκληρώθηκε", "winner": "B-6202", "balance": "Εξοφλήθηκε"})],
+         rulings={"main": {"from": "h01", "date": "close", "op_without_date": True}},
+         plan=[("ruling", 5, None), ("ruling", 10, "OPEN"), ("record", 19, None), ("record", 24, "SETTLED")],
+         expect={"reason": "won by B-6202, balance paid in full", "to_creditor": ["B-6202"]},
+         plain="The operative part names the flat but no auction code or date; the date stands only in the reasons, so code does not read it and nothing moves. The record then shows the auction won and paid."),
+]
+
 LABELS = {"el": {"auction": "Πλειστηριασμός", "property": "Ακίνητο", "kaek": "ΚΑΕΚ", "creditor": "Επισπεύδων", "date": "Ημερομηνία πλειστηριασμού",
                  "price": "Τιμή πρώτης προσφοράς", "deposit": "Εγγυοδοσία", "status": "Κατάσταση", "winner": "Υπερθεματιστής",
                  "balance": "Καταβολή πλειστηριάσματος", "registration": "Μεταγραφή περίληψης κατακυρωτικής έκθεσης",
@@ -119,6 +187,15 @@ def dubai(t: int) -> str:
     return (datetime.fromtimestamp(t, timezone.utc) + timedelta(hours=4)).strftime("%Y-%m-%d %H:%M Dubai")
 
 
+def date_rows(case, d):
+    """The record's date line; with an auction day of its own (v2d "auction-day"), the day and the participation deadline."""
+    L = LABELS[case["lang"]]
+    if not case.get("auction_day"):
+        return [(L["date"], dubai(d))]
+    y, m, dd = auction_day(d).split("-")
+    return [(L["date"], f"{dd}/{m}/{y}"), ("Προθεσμία δήλωσης συμμετοχής", dubai(d))]
+
+
 def states(case, d):
     return [{"from": d + 60 * m - (6 * 3600 if m == 0 else 0), **s} for m, s in case["record"]]
 
@@ -128,7 +205,7 @@ def record_html(case, d):
     fixed = [(L["auction"], case["auction_id"]), (L["property"], case["property"])]
     if case["kaek"]:
         fixed.append((L["kaek"], case["kaek"]))
-    fixed += [(L["creditor"], CREDITOR_EL if case["lang"] == "el" else CREDITOR_EN), (L["date"], dubai(d)),
+    fixed += [(L["creditor"], CREDITOR_EL if case["lang"] == "el" else CREDITOR_EN), *date_rows(case, d),
               (L["price"], "28.000 ευρώ" if case["lang"] == "el" else "EUR 28,000"), (L["deposit"], "8.400 ευρώ" if case["lang"] == "el" else "EUR 8,400")]
     live = [("status", L["status"]), ("winner", L["winner"]), ("balance", L["balance"])]
     if case["hold"]:
@@ -189,7 +266,7 @@ def text_at(case, d, t):
     lines = [PLATFORM, L["sub"], L["title"], f"{L['auction']}: {case['auction_id']}", f"{L['property']}: {case['property']}"]
     if case["kaek"]:
         lines.append(f"{L['kaek']}: {case['kaek']}")
-    lines += [f"{L['creditor']}: {CREDITOR_EL if case['lang'] == 'el' else CREDITOR_EN}", f"{L['date']}: {dubai(d)}",
+    lines += [f"{L['creditor']}: {CREDITOR_EL if case['lang'] == 'el' else CREDITOR_EN}", *(f"{k}: {v}" for k, v in date_rows(case, d)),
               f"{L['price']}: {'28.000 ευρώ' if case['lang'] == 'el' else 'EUR 28,000'}", f"{L['deposit']}: {'8.400 ευρώ' if case['lang'] == 'el' else 'EUR 8,400'}"]
     for k in ("status", "winner", "balance") + (("registration", "objection") if case["hold"] else ()):
         if k in cur:
@@ -198,19 +275,45 @@ def text_at(case, d, t):
     return lines + [FOOTER], cur
 
 
-def ruling_for(case):
-    """The ruling-set decision (first set or held-out set) with this case's KAEK, auction code and winner."""
+def rulings_of(case):
+    """{rid: spec} for the decisions a case reads (old cases: one, "main")."""
+    if case.get("rulings"):
+        return case["rulings"]
+    return {"main": {"from": case["ruling"]}} if case.get("ruling") else {}
+
+
+def ruling_for(case, rid="main", d=None):
+    """The ruling-set decision (first set or held-out set) with this case's KAEK, auction code and winner. For the
+    v2d cases a held-out decision named by date gets the case's own day: "close" (the day deposits close) or
+    "auction" (its auction day); with op_without_date the operative part names no date (it stays in the reasons)."""
     import make_heldout as H
-    held = case["ruling"].startswith("h")
-    base = next(r for r in (H.HELDOUT if held else MR.RULINGS) if r["id"] == case["ruling"])
+    spec = rulings_of(case)[rid]
+    held = spec["from"].startswith("h")
+    base = next(r for r in (H.HELDOUT if held else MR.RULINGS) if r["id"] == spec["from"])
     k0, a0 = (H.KH, H.AH) if held else (MR.K, MR.A)
     r = copy.deepcopy(base)
-    sub = lambda x: x.replace(k0, case["kaek"]).replace(a0, case["auction_id"]).replace("B-1102", case["bidders"][1])  # noqa: E731
+    subs = [(k0, case["kaek"]), (a0, case["auction_id"]), ("B-1102", case["bidders"][1])]
+    want = dict(base["expect"])
+    if spec.get("date"):
+        day = close_day(d) if spec["date"] == "close" else auction_day(d)
+        subs += [("18η Δεκεμβρίου 2026", el_date(day)), ("9 Δεκεμβρίου 2026", el_date(MR.greek_day(d - 5 * 86400), ""))]
+        want["date"] = day
+        r["date_text"] = "την " + el_date(day)
+
+    def sub(x):
+        for a, b in subs:
+            x = x.replace(a, b)
+        return x
+
     r["body"], r["op"] = [sub(x) for x in r["body"]], [sub(x) for x in r["op"]]
+    if spec.get("op_without_date"):
+        r["op"] = [x.replace(f", ο οποίος έχει προσδιοριστεί για {r['date_text']}", "") for x in r["op"]]
+        assert not any(el_date(want["date"]) in x for x in r["op"]) and any(el_date(want["date"]) in x for x in r["body"])
+        want["date"] = ""
+        r["date_text"] = ""
     if "quote" in r:
         r["quote"] = sub(r["quote"])
-    r["id"] = f"{case['key']}-{base['id']}"
-    want = dict(base["expect"])
+    r["id"] = f"{case['key']}-{rid if rid != 'main' else base['id']}" if case.get("rulings") else f"{case['key']}-{base['id']}"
     if want["kaek"] == k0:
         want["kaek"] = case["kaek"]
     if want["auction"] == a0:
@@ -223,25 +326,38 @@ def terms(case, d):
     t = {"auction_id": case["auction_id"], "property_ref": case["property"], "deposit": DEPOSIT_EUR * G // EUR_PER_GEN, "confirm_seconds": C,
          "deposits_close": d, "balance_seconds": 60 * BALANCE_MIN, "refund_by": d + 60 * REFUND_MIN}
     v2 = [case["kaek"], 100, HOLD if case["hold"] else 0, LONGSTOP if case["hold"] else 0, "registration"]
+    if case.get("auction_day"):
+        v2.append(auction_day(d))
     return t, v2
 
 
 def main():
     tag, d = sys.argv[1], int(sys.argv[2])
-    out = Path(sys.argv[3]) if len(sys.argv) > 3 else ROOT / "docs"
+    out = Path(sys.argv[3]) if len(sys.argv) > 3 and not sys.argv[3].startswith("--") else ROOT / "docs"
     base = out / "live" / tag
     base.mkdir(parents=True, exist_ok=True)
     plan = {"tag": tag, "deposits_close": d, "confirm_seconds": C, "hold_seconds": HOLD, "longstop_seconds": LONGSTOP,
             "note": "Fictional platform, creditor, properties, KAEKs, bidders and court decisions. Times are minutes after D. Not legal advice.",
             "cases": []}
-    for case in CASES:
+    cases = CASES + (NEW_CASES if tag not in ("v2a", "v2b", "v2c") else [])
+    if "--only" in sys.argv:  # a repeat of one case (run v2d-old repeats "old-ruling", whose decision run v2d never read)
+        keep = sys.argv[sys.argv.index("--only") + 1].split(",")
+        cases = [c for c in cases if c["key"] in keep]
+    for case in cases:
         (base / f"{case['auction_id'].lower()}.html").write_text(record_html(case, d))
         entry = {k: case[k] for k in ("key", "title", "auction_id", "kaek", "property", "bidders", "lang", "hold", "plan", "expect", "plain")}
         entry["record_path"] = f"live/{tag}/{case['auction_id'].lower()}.html"
-        if case.get("ruling"):
-            r = ruling_for(case)
+        if case.get("auction_day"):
+            entry["auction_day"] = auction_day(d)
+        rs = {}
+        for rid, spec in rulings_of(case).items():
+            r = ruling_for(case, rid, d)
             (base / f"{r['id']}.html").write_text(MR.page_html(r))
-            entry["ruling"] = {"from_set": case["ruling"], "path": f"live/{tag}/{r['id']}.html", "expect": r["expect"]}
+            rs[rid] = {"from_set": spec["from"], "path": f"live/{tag}/{r['id']}.html", "expect": r["expect"], "read": spec.get("read", True)}
+        if rs:
+            entry["rulings"] = rs
+            if "main" in rs:
+                entry["ruling"] = rs["main"]
         plan["cases"].append(entry)
     (ROOT / "examples" / f"cases_v2-{tag}.json").write_text(json.dumps(plan, ensure_ascii=False, indent=1))
     print(json.dumps({"tag": tag, "d": d, "pages": len(list(base.iterdir())), "dir": str(base)}))

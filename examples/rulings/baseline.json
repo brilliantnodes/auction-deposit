@@ -325,9 +325,9 @@
   "word_list_right": 10,
   "verb_table_right": 11,
   "word_list_fair_right": 14,
-  "verb_table_fair_right": 15,
+  "verb_table_fair_right": 16,
   "word_list_tuned_right": 14,
-  "verb_table_tuned_right": 15,
+  "verb_table_tuned_right": 16,
   "rows": [
    {
     "id": "h01",
@@ -337,9 +337,9 @@
     "word_list": "SUSPENDS",
     "verb_table": "NONE",
     "word_list_fair": "SUSPENDS",
-    "verb_table_fair": "NONE",
+    "verb_table_fair": "SUSPENDS",
     "word_list_tuned": "SUSPENDS",
-    "verb_table_tuned": "NONE"
+    "verb_table_tuned": "SUSPENDS"
    },
    {
     "id": "h02",
@@ -361,9 +361,9 @@
     "word_list": "SUSPENDS",
     "verb_table": "NONE",
     "word_list_fair": "SUSPENDS",
-    "verb_table_fair": "NONE",
+    "verb_table_fair": "SUSPENDS",
     "word_list_tuned": "SUSPENDS",
-    "verb_table_tuned": "NONE"
+    "verb_table_tuned": "SUSPENDS"
    },
    {
     "id": "h04",
@@ -469,9 +469,9 @@
     "word_list": "SUSPENDS",
     "verb_table": "NONE",
     "word_list_fair": "SUSPENDS",
-    "verb_table_fair": "NONE",
+    "verb_table_fair": "SUSPENDS",
     "word_list_tuned": "SUSPENDS",
-    "verb_table_tuned": "NONE"
+    "verb_table_tuned": "SUSPENDS"
    },
    {
     "id": "h13",
@@ -529,9 +529,9 @@
     "word_list": "CLEARS_OBJECTION",
     "verb_table": "NONE",
     "word_list_fair": "CLEARS_OBJECTION",
-    "verb_table_fair": "NONE",
+    "verb_table_fair": "CLEARS_OBJECTION",
     "word_list_tuned": "CLEARS_OBJECTION",
-    "verb_table_tuned": "NONE"
+    "verb_table_tuned": "CLEARS_OBJECTION"
    },
    {
     "id": "h18",
@@ -553,9 +553,9 @@
     "word_list": "ANNULS",
     "verb_table": "NONE",
     "word_list_fair": "ANNULS",
-    "verb_table_fair": "NONE",
+    "verb_table_fair": "ANNULS",
     "word_list_tuned": "ANNULS",
-    "verb_table_tuned": "NONE"
+    "verb_table_tuned": "ANNULS"
    },
    {
     "id": "h20",
@@ -577,9 +577,9 @@
     "word_list": "CLEARS_OBJECTION",
     "verb_table": "NONE",
     "word_list_fair": "CLEARS_OBJECTION",
-    "verb_table_fair": "NONE",
+    "verb_table_fair": "CLEARS_OBJECTION",
     "word_list_tuned": "CLEARS_OBJECTION",
-    "verb_table_tuned": "NONE"
+    "verb_table_tuned": "CLEARS_OBJECTION"
    },
    {
     "id": "h22",
@@ -589,9 +589,9 @@
     "word_list": "ANNULS",
     "verb_table": "NONE",
     "word_list_fair": "ANNULS",
-    "verb_table_fair": "NONE",
+    "verb_table_fair": "ANNULS",
     "word_list_tuned": "ANNULS",
-    "verb_table_tuned": "NONE"
+    "verb_table_tuned": "ANNULS"
    },
    {
     "id": "h23",

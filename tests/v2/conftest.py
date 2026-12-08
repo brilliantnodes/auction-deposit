@@ -64,7 +64,7 @@ def mod(env):
     raise RuntimeError("contract module not found")
 
 
-def open_(e, at=T0, prop=PROP, kaek=KAEK, share=100, hold=HOLD, longstop=LONGSTOP, hold_from="registration", **over):
+def open_(e, at=T0, prop=PROP, kaek=KAEK, share=100, hold=HOLD, longstop=LONGSTOP, hold_from="registration", auction_day=None, **over):
     e.vm.warp(iso(at))
     e.vm.sender = e.creditor
     t = dict(auction_id=AID, property_ref=prop, record_url=URL, deposit=DEP, confirm_seconds=C,
@@ -72,7 +72,7 @@ def open_(e, at=T0, prop=PROP, kaek=KAEK, share=100, hold=HOLD, longstop=LONGSTO
     t.update(over)
     args = [t[k] for k in ("auction_id", "property_ref", "record_url", "deposit", "confirm_seconds", "deposits_close",
                            "balance_seconds", "refund_by")]
-    return e.c.open_auction(*args, kaek, share, hold, longstop, hold_from)
+    return e.c.open_auction(*args, kaek, share, hold, longstop, hold_from, *([] if auction_day is None else [auction_day]))
 
 
 def dep(e, who, code, at=T0 + 300, value=DEP, aid="1"):

@@ -118,3 +118,16 @@ def test_baselines_give_the_published_numbers():
     assert (out["word_list_fair_right"], out["verb_table_fair_right"], out["verb_table_tuned_right"]) == (15, 19, 26)
     h = out["heldout"]
     assert h["n"] == len(HELDOUT) and h["verb_table_tuned_right"] < h["n"]
+    # after the second audit: the fair and tuned verb tables fold case (sentence-case verbs count), 16 of 25 held-out
+    assert (h["word_list"+"_right"], h["verb_table_right"], h["word_list_fair_right"], h["verb_table_fair_right"], h["verb_table_tuned_right"]) == (10, 11, 14, 16, 16)
+
+
+def test_the_fair_verb_table_folds_case():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("baseline", ROOT / "tools" / "baseline.py")
+    b = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(b)
+    terms = {"kaek": "009991804017/0/3", "auction_id": "EA-24117", "deposits_close": 0}
+    text = "ΓΙΑ ΤΟΥΣ ΛΟΓΟΥΣ ΑΥΤΟΥΣ\nΔέχεται την αίτηση. Αναστέλλει τον πλειστηριασμό του ακινήτου με ΚΑΕΚ 009991804017/0/3 με κωδικό EA-24117."
+    assert b.verb_table(text, terms) == "NONE"                                   # as first published: capitals only
+    assert b.verb_table(text, terms, check=b.code_checks, fold_case=True) == "SUSPENDS"

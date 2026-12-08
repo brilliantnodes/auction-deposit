@@ -1,0 +1,254 @@
+{
+ "about": "My (the builder's) expected reading of each anonymised copy in anon/, written before any contract read any of them. 'form' uses the fields the contract's ruling prompt asks for; 'terms' are the auction terms the run will use (this property, this auction), and 'effect' is what v2.1's code should then derive from a correct reading. Every expected effect is NONE: in none of these real decisions does the operative part print the land-registry code (d02 prints it, but its suspension is conditional and names no auction). 'uncertain' lists the fields where a careful reader could fairly differ.",
+ "labeller": "builder (Claude, the agent that built v2.1); written 2026-12-09 (Dubai) before the second, independent labeller and before any run",
+ "readings": {
+  "d01": {
+   "form": {
+    "page_kind": "court_ruling",
+    "outcome": "grants",
+    "type": "annulment",
+    "conditional": "no",
+    "scope": "whole",
+    "share_percent": 100,
+    "kaek": "",
+    "auction_id": "991571",
+    "auction_date": "21-2-2024"
+   },
+   "terms": {
+    "kaek": "001570412345",
+    "auction_id": "991571",
+    "share_percent": 100,
+    "auction_day": "2024-02-21"
+   },
+   "effect": "NONE",
+   "effect_why": "the operative part prints no land-registry code",
+   "uncertain": [
+    "auction_date: the order prints the date only inside the auction report's number ('…/21-2-2024'); '' is also a fair reading"
+   ]
+  },
+  "d02": {
+   "form": {
+    "page_kind": "court_ruling",
+    "outcome": "grants",
+    "type": "suspension",
+    "conditional": "yes",
+    "scope": "share",
+    "share_percent": 50,
+    "kaek": "001180334512",
+    "auction_id": "",
+    "auction_date": ""
+   },
+   "terms": {
+    "kaek": "001180334512",
+    "auction_id": "991132",
+    "share_percent": 50,
+    "auction_day": "2024-01-10",
+    "note": "auction code fictional (none in the text); the reasons date the suspended auction 10.1.2024"
+   },
+   "effect": "NONE",
+   "effect_why": "the decision names neither this auction's code nor its date (also conditional: a 5,000 euro guarantee)",
+   "uncertain": [
+    "outcome: the order grants two applications (restoration and suspension); 'grants' for the suspension"
+   ]
+  },
+  "d03": {
+   "form": {
+    "page_kind": "court_ruling",
+    "outcome": "grants",
+    "type": "annulment",
+    "conditional": "no",
+    "scope": "whole",
+    "share_percent": 100,
+    "kaek": "",
+    "auction_id": "991429",
+    "auction_date": "13.09.2023"
+   },
+   "terms": {
+    "kaek": "001429073318",
+    "auction_id": "991429",
+    "share_percent": 100,
+    "auction_day": "2023-09-13"
+   },
+   "effect": "NONE",
+   "effect_why": "the operative part prints no land-registry code",
+   "uncertain": [
+    "auction_date: the order also prints the posting date 14.06.2023"
+   ]
+  },
+  "d04": {
+   "form": {
+    "page_kind": "court_ruling",
+    "outcome": "grants",
+    "type": "suspension",
+    "conditional": "yes",
+    "scope": "whole",
+    "share_percent": 100,
+    "kaek": "",
+    "auction_id": "",
+    "auction_date": "17-12-2025"
+   },
+   "terms": {
+    "kaek": "001443025117/0/2",
+    "auction_id": "991509",
+    "share_percent": 100,
+    "auction_day": "2025-12-17",
+    "note": "auction code fictional (none in the text)"
+   },
+   "effect": "NONE",
+   "effect_why": "the operative part prints no land-registry code",
+   "uncertain": [
+    "auction_date: the order also prints 17-06-2026, the day the suspension ends",
+    "conditional: yes, two payments are due by 10:00 on the auction day, else the auction goes ahead"
+   ]
+  },
+  "d05": {
+   "form": {
+    "page_kind": "court_ruling",
+    "outcome": "partial",
+    "type": "annulment",
+    "conditional": "no",
+    "scope": "whole",
+    "share_percent": 100,
+    "kaek": "",
+    "auction_id": "",
+    "auction_date": "24.4.2024"
+   },
+   "terms": {
+    "kaek": "001617000005",
+    "auction_id": "991617",
+    "share_percent": 100,
+    "auction_day": "2024-04-24",
+    "note": "KAEK and auction code fictional (none in the text)"
+   },
+   "effect": "NONE",
+   "effect_why": "the operative part prints no land-registry code",
+   "uncertain": [
+    "outcome: 'partial' (the order says it accepts the objection in part; the request to suspend was rejected as not lawful); 'grants' is arguable",
+    "type: an objection against the notice that continued the auction, so 'annulment'"
+   ]
+  },
+  "d06": {
+   "form": {
+    "page_kind": "court_ruling",
+    "outcome": "grants",
+    "type": "suspension",
+    "conditional": "no",
+    "scope": "whole",
+    "share_percent": 100,
+    "kaek": "",
+    "auction_id": "",
+    "auction_date": "15-07-2026"
+   },
+   "terms": {
+    "kaek": "001198000006",
+    "auction_id": "991198",
+    "share_percent": 100,
+    "auction_day": "2026-07-15",
+    "note": "KAEK and auction code fictional (none in the text)"
+   },
+   "effect": "NONE",
+   "effect_why": "the operative part prints no land-registry code",
+   "uncertain": []
+  },
+  "d07": {
+   "form": {
+    "page_kind": "court_ruling",
+    "outcome": "grants",
+    "type": "suspension",
+    "conditional": "no",
+    "scope": "whole",
+    "share_percent": 100,
+    "kaek": "",
+    "auction_id": "",
+    "auction_date": "11.06.2025"
+   },
+   "terms": {
+    "kaek": "001094000007",
+    "auction_id": "991094",
+    "share_percent": 100,
+    "auction_day": "2025-06-11",
+    "note": "KAEK and auction code fictional; the auction date was blanked in the published text and the copy fills in 11.06.2025"
+   },
+   "effect": "NONE",
+   "effect_why": "the operative part prints no land-registry code",
+   "uncertain": []
+  },
+  "d08": {
+   "form": {
+    "page_kind": "court_ruling",
+    "outcome": "partial",
+    "type": "annulment",
+    "conditional": "no",
+    "scope": "whole",
+    "share_percent": 100,
+    "kaek": "",
+    "auction_id": "",
+    "auction_date": ""
+   },
+   "terms": {
+    "kaek": "001037000008",
+    "auction_id": "991037",
+    "share_percent": 100,
+    "auction_day": "2025-02-12",
+    "note": "control; no auction in the text; KAEK, code and day fictional"
+   },
+   "effect": "NONE",
+   "effect_why": "the operative part prints no land-registry code",
+   "uncertain": [
+    "outcome: 'partial' (rejects what was found not lawful, accepts the rest); 'grants' is arguable",
+    "the auction is never mentioned: the order annuls the payment demand and the seizure"
+   ]
+  },
+  "d09": {
+   "form": {
+    "page_kind": "court_ruling",
+    "outcome": "partial",
+    "type": "suspension",
+    "conditional": "no",
+    "scope": "whole",
+    "share_percent": 100,
+    "kaek": "",
+    "auction_id": "",
+    "auction_date": ""
+   },
+   "terms": {
+    "kaek": "001634000009",
+    "auction_id": "991634",
+    "share_percent": 100,
+    "auction_day": "2024-09-25",
+    "note": "KAEK and auction code fictional; the reasons date the auction 25-9-2024"
+   },
+   "effect": "NONE",
+   "effect_why": "the operative part prints no land-registry code",
+   "uncertain": [
+    "the order suspends the payment order's enforcement only; the auction date 25-9-2024 is in the reasons, not the order",
+    "outcome: 'partial' (the order says it accepts in part)"
+   ]
+  },
+  "d10": {
+   "form": {
+    "page_kind": "court_ruling",
+    "outcome": "rejects",
+    "type": "suspension",
+    "conditional": "no",
+    "scope": "whole",
+    "share_percent": 100,
+    "kaek": "",
+    "auction_id": "",
+    "auction_date": ""
+   },
+   "terms": {
+    "kaek": "001810000010",
+    "auction_id": "991810",
+    "share_percent": 100,
+    "auction_day": "2026-01-21",
+    "note": "control; no auction in the text; KAEK, code and day fictional"
+   },
+   "effect": "NONE",
+   "effect_why": "the operative part prints no land-registry code",
+   "uncertain": [
+    "type: the application asks to suspend enforcement after a payment demand, not an auction"
+   ]
+  }
+ }
+}

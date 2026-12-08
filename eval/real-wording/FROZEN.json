@@ -1,0 +1,29 @@
+{
+ "frozen_at": "2026-12-09T00:38+04:00 (2026-12-08T20:38Z)",
+ "note": "Taken after the texts, the anonymised copies and the builder's readings were written, and before any contract read any of them.",
+ "sha256": {
+  "eval/real-wording/raw/d01-syros-157-2025.txt": "56b194f7592b2ef26c20d8ee3519a427b22f67fcf0c602eb1080e621f2bbe66e",
+  "eval/real-wording/raw/d02-athens-asfm-860-2024.txt": "ded03b4a3943356c5252f3dd602d6ee7c8829bb7a5847faa44dda50a7dfc77b8",
+  "eval/real-wording/raw/d03-athens-1429-2025.txt": "c652451ba2b989641b9da80cfcb39395cc99d68afc52c8cd24f80995730c8975",
+  "eval/real-wording/raw/d04-rethymno-asfm-443-2025.txt": "17d20c5d96e5105ac62936135912f0eb3a2f02fe6b9f5f01b9e5fff7ec2b983a",
+  "eval/real-wording/raw/d05-patras-asfm-430-2024.txt": "2069b0ca644ed9e1e93c63d5681a79dc510ece0f688d78a617c2c3c7347b7a3d",
+  "eval/real-wording/raw/d06-athens-ppr-144-2026.txt": "811cfc71714f8cf02314e9220401e3bfa292f0e6a54383a2d70ef277224b9946",
+  "eval/real-wording/raw/d07-athens-marousi-asfm-68-2025.txt": "80a489a15c0b46a76d5f18875f04383ba75d4d906096dc53bbf94982e78d2e68",
+  "eval/real-wording/raw/d08-ioannina-24-2025.txt": "174be47525ffacb55656e7b567f9f662c53cd18dce3de840e6758a783e7cb9d3",
+  "eval/real-wording/raw/d09-athens-asfm-5180-2024.txt": "120a2f778d0a3fa36a50d226cbe5b385a684dba8c3b68161ada84d212a052e4d",
+  "eval/real-wording/raw/d10-athens-asfm-7553-2025.txt": "b02826302092666f0a472ce9e4f7497ca8e009e1e2df52467b9ba9f4a06c52f3",
+  "eval/real-wording/anon/d01.txt": "8f426c40d6bfd637ba2f7a324cd66d907ebaaecc1bf2ba05ecc4935e293500b0",
+  "eval/real-wording/anon/d02.txt": "d00049a49cd785ca58aa64a97536f1f877e664f7024ddeb32afb5c3ff0df3a3a",
+  "eval/real-wording/anon/d03.txt": "0497f972000246021eb6919aa13f1e69d42efec32ca3a66d238d7c0d367f2d62",
+  "eval/real-wording/anon/d04.txt": "faed95cb83e5e0446446a23540b21f8b752e2c36aab905c8f4f9f9b955651a69",
+  "eval/real-wording/anon/d05.txt": "f043a77f0b7a2be832c9cd2a3bfb2609cd36bc92fcfd742e6b485495ea2906ca",
+  "eval/real-wording/anon/d06.txt": "c29db0893514ea15178aac55eee8cce3d732820eabab4b3c578ed9236ed3eda3",
+  "eval/real-wording/anon/d07.txt": "c6ce98144c33579a3e95fc4f277bfa4a4b148943bf4f16a7acd40c76ff62afaa",
+  "eval/real-wording/anon/d08.txt": "f219d66c348ec720d4ff9944a19939c77ccfc2faf316a86e4730a801a4ff7473",
+  "eval/real-wording/anon/d09.txt": "b99d519f7253188e13a9bd803df0b20646733d070fcdab654befbdd13594c34b",
+  "eval/real-wording/anon/d10.txt": "a9fba3eba4cb3834ffa08e9b72d777fc6fcbb0bc8deaa66f349c2eca2376f122",
+  "eval/real-wording/sources.json": "a245f64d9cc81320ab3a893eb03ea7b894fcc30af92fa2b1d06cce33f7066e3c",
+  "eval/real-wording/expected.json": "9c7a43043d2dda503d18f4bb0b14b32d627735cc7409d0b292832b2194183c2d",
+  "tools/real_wording/anonymise.py": "e6e98cd65a7437884f9e1602ccc89eecbbd7ae4d1dc9651f3ff3df0412237173"
+ }
+}

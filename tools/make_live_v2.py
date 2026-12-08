@@ -171,6 +171,87 @@ NEW_CASES = [
          plain="The operative part names the flat but no auction code or date; the date stands only in the reasons, so code does not read it and nothing moves. The record then shows the auction won and paid."),
 ]
 
+# Run v2e (after the third audit of 8 Dec 2026, contract v2.1): a short re-run. One plain case (an annulment whose order
+# names the auction by its code and its day), the old 2025 decision read while the auction is still open, the third
+# auditor's probe (this auction's code only in the reasons; the deposit stays held), an order naming this auction's
+# code with another date, and a full-length decision whose order comes after the first 12,000 characters.
+OLD_DAY_EL = "12 Μαρτίου 2025"
+V2E_CASES = [
+    dict(CASES[1], auction_id="EA-25201", kaek="009991805201/0/1", property="Διαμέρισμα Α1, οδός Ιτιάς 41, Βελμόρα", bidders=["B-7101", "B-7102"],
+         record=[(0, SCHED), (3, won("B-7102")), (14, won("B-7102", True, "Ασκήθηκε - εκκρεμεί"))],
+         expect={"reason": "a confirmed court ruling annulled the auction after winner B-7102", "to_creditor": []},
+         title="Paid; an objection is filed; the court annuls the auction, naming its code and its day",
+         plain="The objection keeps the winner's deposit held; the annulment names this auction's code and its day in the order, so it is confirmed and refunds everyone, the winner too."),
+    dict(key="old-ruling-open", title="An old 2025 suspension of the same flat (no auction code) is read while the auction is still open; nothing moves",
+         auction_id="EA-25202", kaek="009991805202/0/2", property="Διαμέρισμα Β2, οδός Ιτιάς 42, Βελμόρα", bidders=["B-7201", "B-7202"],
+         lang="el", hold=False, record=[(0, SCHED), (20, {"status": "Ολοκληρώθηκε", "winner": "B-7202", "balance": "Εξοφλήθηκε"})],
+         ruling="h07", plan=[("ruling", 5, None), ("ruling", 10, "OPEN"), ("record", 22, None), ("record", 27, "SETTLED")],
+         expect={"reason": "won by B-7202, balance paid in full", "to_creditor": ["B-7202"]},
+         plain="The audit's first case, read before anything else: a suspension of an earlier auction of the same flat (set for 12-03-2025, no auction code) moves nothing while the auction is open; the winner then pays."),
+    dict(key="code-in-reasons", title="Paid; objection pending; an annulment of an earlier auction names this auction's code only in its reasons; the deposit stays held",
+         auction_id="EA-25203", kaek="009991805203/0/3", property="Διαμέρισμα Γ3, οδός Ιτιάς 43, Βελμόρα", bidders=["B-7301", "B-7302"],
+         lang="el", hold=True, record=[(0, SCHED), (3, won("B-7302")), (14, won("B-7302", True, "Ασκήθηκε - εκκρεμεί")),
+                                      (32, won("B-7302", True, "Απορρίφθηκε"))],
+         rulings={"main": {"from": "r15", "code_in_reasons": True}},
+         plan=[("record", 5, None), ("record", 10, "WON_PENDING"), ("record", 16, None), ("record", 21, "HELD"),
+               ("ruling", 23, None), ("ruling", 28, "HELD"), ("record", 34, None), ("record", 39, "SETTLED")],
+         expect={"reason": "won by B-7302, balance paid in full; the objection ended after the objection period", "to_creditor": ["B-7302"]},
+         plain="The third audit's probe: the order annuls the auction of 12 March 2025; this auction's code appears only in the reasons. Code takes the code only from the order, so nothing moves and the deposit stays held; the record then shows the objection dismissed and the deposit goes to the creditor."),
+    dict(key="code-other-date", title="A suspension names this auction's code but another date in its order; nothing moves",
+         auction_id="EA-25204", kaek="009991805204/0/4", property="Διαμέρισμα Δ4, οδός Ιτιάς 44, Βελμόρα", bidders=["B-7401", "B-7402"],
+         lang="el", hold=False, record=[(0, SCHED), (17, {"status": "Ολοκληρώθηκε", "winner": "B-7402", "balance": "Εξοφλήθηκε"})],
+         rulings={"main": {"from": "r01", "code_other_date": True}},
+         plan=[("ruling", 5, None), ("ruling", 10, "OPEN"), ("record", 19, None), ("record", 24, "SETTLED")],
+         expect={"reason": "won by B-7402, balance paid in full", "to_creditor": ["B-7402"]},
+         plain="The order names this auction's code but says it was set for 12 March 2025. Code reads the date next to the code and it is not this auction's day, so nothing moves; the record then shows the auction won and paid."),
+    dict(key="long-decision", title="A full-length decision (about 36,000 characters) whose order comes at the end; the court suspends the auction",
+         auction_id="EA-25205", kaek="009991805205/0/5", property="Διαμέρισμα Ε5, οδός Ιτιάς 45, Βελμόρα", bidders=["B-7501", "B-7502"],
+         lang="el", hold=False, record=[(0, SCHED)],
+         rulings={"main": {"from": "r01", "long": True}},
+         plan=[("record", 5, "OPEN"), ("ruling", 6, None), ("ruling", 11, "SETTLED")],
+         expect={"reason": "a confirmed court ruling suspended the auction", "to_creditor": []},
+         plain="Real decisions are long. This one has about 36,000 characters, and its order comes at the end, well past the first 12,000. The contract keeps the court, the number and the date at the start, and the order at the end, so the suspension is read and refunds everyone."),
+]
+OLD_TAGS = ("v2a", "v2b", "v2c", "v2d")   # pages of runs before the third audit are rebuilt exactly as they were
+
+
+def cases_for(tag):
+    """The cases of a run: v2e has its own five; v2d added four to the first eight."""
+    if tag == "v2e":
+        return V2E_CASES
+    return CASES + (NEW_CASES if tag not in ("v2a", "v2b", "v2c") else [])
+
+
+def case_by_key(tag, key):
+    return next(c for c in cases_for(tag) if c["key"] == key)
+
+
+# Fictional reasons for "long-decision": numbered considerations, as a full-length judgment has them
+LONG_REASONS = [
+    "Από την εκτίμηση των εγγράφων που νόμιμα προσκομίζουν και επικαλούνται οι διάδικοι, τα οποία λαμβάνονται υπόψη είτε αυτοτελώς είτε για τη συναγωγή δικαστικών τεκμηρίων, πιθανολογήθηκαν τα ακόλουθα πραγματικά περιστατικά.",
+    "Ο αιτών είναι κύριος του ακινήτου που περιγράφεται στην αίτηση, το οποίο αποκτήθηκε με συμβόλαιο αγοραπωλησίας που μεταγράφηκε νόμιμα, και χρησιμοποιείται ως κύρια κατοικία του ίδιου και της οικογένειάς του.",
+    "Η καθ' ης η αίτηση, ως διαχειρίστρια απαιτήσεων, επισπεύδει αναγκαστική εκτέλεση σε βάρος του αιτούντος με βάση διαταγή πληρωμής, και επέβαλε αναγκαστική κατάσχεση επί του ακινήτου με έκθεση δικαστικού επιμελητή.",
+    "Ο αιτών ισχυρίζεται ότι η απαίτηση είναι εν μέρει ανύπαρκτη, διότι στο κατάλογο της οφειλής περιλαμβάνονται τόκοι υπερημερίας που υπολογίστηκαν επί ανατοκισμένων ποσών, κατά παράβαση των διατάξεων που διέπουν τον ανατοκισμό.",
+    "Περαιτέρω ισχυρίζεται ότι η επιταγή προς εκτέλεση δεν του επιδόθηκε νόμιμα, καθώς η επίδοση έγινε σε διεύθυνση στην οποία δεν διέμενε κατά τον κρίσιμο χρόνο, όπως προκύπτει από βεβαίωση της αρμόδιας δημοτικής υπηρεσίας.",
+    "Η καθ' ης αντιτείνει ότι η επίδοση έγινε στη διεύθυνση που ο ίδιος ο αιτών είχε δηλώσει στη δανειακή σύμβαση, και ότι δεν της γνωστοποιήθηκε ποτέ μεταβολή της διεύθυνσής του, όπως η σύμβαση ρητά απαιτούσε.",
+    "Το Δικαστήριο, κατά την πιθανολογική κρίση που ενδείκνυται στη διαδικασία των ασφαλιστικών μέτρων, εξετάζει αν οι λόγοι της ανακοπής που έχει ασκήσει ο αιτών είναι πιθανό να ευδοκιμήσουν, χωρίς να προδικάζει την οριστική κρίση επί της ουσίας.",
+    "Εξετάζει επίσης αν από τη συνέχιση της εκτέλεσης απειλείται ανεπανόρθωτη βλάβη του αιτούντος, λαμβάνοντας υπόψη την οικογενειακή του κατάσταση, τα εισοδήματά του και το γεγονός ότι το ακίνητο είναι η μόνη κατοικία του.",
+    "Από τις καταθέσεις των μαρτύρων που εξετάστηκαν ανωμοτί στο ακροατήριο προέκυψε ότι ο αιτών κατέβαλλε κανονικά τις δόσεις του δανείου επί σειρά ετών, και ότι η καθυστέρηση ξεκίνησε μετά από σοβαρή μείωση των εισοδημάτων του.",
+    "Ο αιτών προσκόμισε βεβαιώσεις αποδοχών και εκκαθαριστικά σημειώματα φόρου εισοδήματος των τελευταίων ετών, από τα οποία προκύπτει η μείωση αυτή, καθώς και αποδεικτικά καταβολών προς την καθ' ης μετά την καταγγελία της σύμβασης.",
+    "Η καθ' ης προσκόμισε αντίγραφα της δανειακής σύμβασης, των πρόσθετων πράξεων, του λογαριασμού κίνησης και της επιστολής καταγγελίας, καθώς και αναλυτική κατάσταση του υπολοίπου της οφειλής κατά την ημέρα της καταγγελίας.",
+    "Από την αντιπαραβολή των στοιχείων αυτών πιθανολογείται ότι ένα μέρος των τόκων υπολογίστηκε με επιτόκιο υψηλότερο από το συμβατικό, ζήτημα που θα κριθεί οριστικά στη δίκη της ανακοπής με τη διενέργεια λογιστικής πραγματογνωμοσύνης.",
+]
+
+
+def long_reasons(target):
+    """About `target` characters of numbered considerations (fictional), built from LONG_REASONS."""
+    out, k = [], 0
+    while sum(len(x) + 1 for x in out) < target:
+        out.append(f"{k + 1}. {LONG_REASONS[k % len(LONG_REASONS)]}")
+        k += 1
+    return out
+
+
 LABELS = {"el": {"auction": "Πλειστηριασμός", "property": "Ακίνητο", "kaek": "ΚΑΕΚ", "creditor": "Επισπεύδων", "date": "Ημερομηνία πλειστηριασμού",
                  "price": "Τιμή πρώτης προσφοράς", "deposit": "Εγγυοδοσία", "status": "Κατάσταση", "winner": "Υπερθεματιστής",
                  "balance": "Καταβολή πλειστηριάσματος", "registration": "Μεταγραφή περίληψης κατακυρωτικής έκθεσης",
@@ -282,7 +363,7 @@ def rulings_of(case):
     return {"main": {"from": case["ruling"]}} if case.get("ruling") else {}
 
 
-def ruling_for(case, rid="main", d=None):
+def ruling_for(case, rid="main", d=None, fix_day=False):
     """The ruling-set decision (first set or held-out set) with this case's KAEK, auction code and winner. For the
     v2d cases a held-out decision named by date gets the case's own day: "close" (the day deposits close) or
     "auction" (its auction day); with op_without_date the operative part names no date (it stays in the reasons)."""
@@ -305,7 +386,30 @@ def ruling_for(case, rid="main", d=None):
             x = x.replace(a, b)
         return x
 
+    if fix_day and not held:
+        # v2e: the first set's auction day (25 Nov 2026) becomes this auction's own day, and an annulment court sits on
+        # that day, not before it (third audit, 8 Dec 2026: F11); v2.1 reads a date the order prints next to the code
+        day = auction_day(d) if case.get("auction_day") else close_day(d)
+        subs += [("25 Νοεμβρίου 2026", el_date(day, "")), (MR.ANNUL_SITTING, f"στις {el_date(day, '')}, για να δικάσει")]
+        if spec["from"] == "r15":
+            want["date"] = day
     r["body"], r["op"] = [sub(x) for x in r["body"]], [sub(x) for x in r["op"]]
+    if spec.get("code_in_reasons"):
+        # the third audit's probe (F3): the order annuls the auction of 12 March 2025 (another auction of this flat);
+        # this auction's code stands only in the reasons
+        old = f" στις {OLD_DAY_EL}"
+        r["op"] = [x.replace(f" στις {el_date(day, '')} με κωδικό {case['auction_id']}", old).replace(case["bidders"][1], "B-0907") for x in r["op"]]
+        r["body"] = [x.replace(f"στις {el_date(day, '')} με κωδικό πλειστηριασμού {case['auction_id']}", f"στις {OLD_DAY_EL}").replace(case["bidders"][1], "B-0907")
+                     for x in r["body"]]
+        r["body"].insert(len(r["body"]) - 1, f"Σημειώνεται ότι για το ίδιο ακίνητο η επισπεύδουσα έχει ήδη διενεργήσει νέο πλειστηριασμό με κωδικό {case['auction_id']}, που δεν αφορά την κρινόμενη ανακοπή.")
+        assert not any(case["auction_id"] in x for x in r["op"]) and any(case["auction_id"] in x for x in r["body"])
+        want["auction"], want["date"] = "", "2025-03-12"
+    if spec.get("code_other_date"):
+        r["op"] = [x.replace(f"με κωδικό {case['auction_id']},", f"με κωδικό {case['auction_id']}, που είχε οριστεί για τις {OLD_DAY_EL},") for x in r["op"]]
+        assert any(OLD_DAY_EL in x and case["auction_id"] in x for x in r["op"])
+        want["date"] = "2025-03-12"
+    if spec.get("long"):
+        r["body"] = r["body"][:-1] + long_reasons(34000) + r["body"][-1:]
     if spec.get("op_without_date"):
         r["op"] = [x.replace(f", ο οποίος έχει προσδιοριστεί για {r['date_text']}", "") for x in r["op"]]
         assert not any(el_date(want["date"]) in x for x in r["op"]) and any(el_date(want["date"]) in x for x in r["body"])
@@ -339,7 +443,7 @@ def main():
     plan = {"tag": tag, "deposits_close": d, "confirm_seconds": C, "hold_seconds": HOLD, "longstop_seconds": LONGSTOP,
             "note": "Fictional platform, creditor, properties, KAEKs, bidders and court decisions. Times are minutes after D. Not legal advice.",
             "cases": []}
-    cases = CASES + (NEW_CASES if tag not in ("v2a", "v2b", "v2c") else [])
+    cases = cases_for(tag)
     if "--only" in sys.argv:  # a repeat of one case (run v2d-old repeats "old-ruling", whose decision run v2d never read)
         keep = sys.argv[sys.argv.index("--only") + 1].split(",")
         cases = [c for c in cases if c["key"] in keep]
@@ -351,7 +455,7 @@ def main():
             entry["auction_day"] = auction_day(d)
         rs = {}
         for rid, spec in rulings_of(case).items():
-            r = ruling_for(case, rid, d)
+            r = ruling_for(case, rid, d, fix_day=tag not in OLD_TAGS and tag != "v2d-old")
             (base / f"{r['id']}.html").write_text(MR.page_html(r))
             rs[rid] = {"from_set": spec["from"], "path": f"live/{tag}/{r['id']}.html", "expect": r["expect"], "read": spec.get("read", True)}
         if rs:

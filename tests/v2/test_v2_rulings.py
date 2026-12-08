@@ -148,9 +148,11 @@ def test_effect_with_a_share_auction(mod):
 def test_check_ruling(mod):
     good = R()
     assert mod._check_ruling(good) == good
+    both = R(date="2026-11-23")   # v2.1: a code and a date the order prints next to it
+    assert mod._check_ruling(both) == both
     for bad in (R(outcome="MAYBE"), R(type="APPEAL"), R(scope="HALF"), R(conditional="no"), R(share=0), R(scope="SHARE", share=100),
                 R(scope="WHOLE", share=50), R(kaek="12345"), R(kaek=5), R(auction="ea 1"), R(auction=None), {"kind": "MAYBE"},
-                R(date="2026-11-23"), R(auction="", date="23/11/2026"), R(auction="", date="2026-02-30"), R(auction="", date=None),
+                R(date="23/11/2026"), R(auction="", date="23/11/2026"), R(auction="", date="2026-02-30"), R(auction="", date=None),
                 {"kind": "NO_READING", "reason": "N2_FORMAT"}, "text"):
         with pytest.raises(Exception):
             mod._check_ruling(bad)

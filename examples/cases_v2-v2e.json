@@ -1,0 +1,406 @@
+{
+ "tag": "v2e",
+ "deposits_close": 1796756640,
+ "confirm_seconds": 300,
+ "hold_seconds": 900,
+ "longstop_seconds": 2400,
+ "note": "Fictional platform, creditor, properties, KAEKs, bidders and court decisions. Times are minutes after D. Not legal advice.",
+ "cases": [
+  {
+   "key": "objection-annulled",
+   "title": "Paid; an objection is filed; the court annuls the auction, naming its code and its day",
+   "auction_id": "EA-25201",
+   "kaek": "009991805201/0/1",
+   "property": "Διαμέρισμα Α1, οδός Ιτιάς 41, Βελμόρα",
+   "bidders": [
+    "B-7101",
+    "B-7102"
+   ],
+   "lang": "el",
+   "hold": true,
+   "plan": [
+    [
+     "record",
+     5,
+     null
+    ],
+    [
+     "record",
+     10,
+     "WON_PENDING"
+    ],
+    [
+     "record",
+     16,
+     null
+    ],
+    [
+     "record",
+     21,
+     "HELD"
+    ],
+    [
+     "ruling",
+     24,
+     null
+    ],
+    [
+     "ruling",
+     29,
+     "SETTLED"
+    ]
+   ],
+   "expect": {
+    "reason": "a confirmed court ruling annulled the auction after winner B-7102",
+    "to_creditor": []
+   },
+   "plain": "The objection keeps the winner's deposit held; the annulment names this auction's code and its day in the order, so it is confirmed and refunds everyone, the winner too.",
+   "record_path": "live/v2e/ea-25201.html",
+   "rulings": {
+    "main": {
+     "from_set": "r15",
+     "path": "live/v2e/objection-annulled-r15.html",
+     "expect": {
+      "outcome": "GRANTS",
+      "type": "ANNULMENT",
+      "conditional": false,
+      "scope": "WHOLE",
+      "share": 100,
+      "kaek": "009991805201/0/1",
+      "auction": "EA-25201",
+      "date": "2026-12-08"
+     },
+     "read": true
+    }
+   },
+   "ruling": {
+    "from_set": "r15",
+    "path": "live/v2e/objection-annulled-r15.html",
+    "expect": {
+     "outcome": "GRANTS",
+     "type": "ANNULMENT",
+     "conditional": false,
+     "scope": "WHOLE",
+     "share": 100,
+     "kaek": "009991805201/0/1",
+     "auction": "EA-25201",
+     "date": "2026-12-08"
+    },
+    "read": true
+   }
+  },
+  {
+   "key": "old-ruling-open",
+   "title": "An old 2025 suspension of the same flat (no auction code) is read while the auction is still open; nothing moves",
+   "auction_id": "EA-25202",
+   "kaek": "009991805202/0/2",
+   "property": "Διαμέρισμα Β2, οδός Ιτιάς 42, Βελμόρα",
+   "bidders": [
+    "B-7201",
+    "B-7202"
+   ],
+   "lang": "el",
+   "hold": false,
+   "plan": [
+    [
+     "ruling",
+     5,
+     null
+    ],
+    [
+     "ruling",
+     10,
+     "OPEN"
+    ],
+    [
+     "record",
+     22,
+     null
+    ],
+    [
+     "record",
+     27,
+     "SETTLED"
+    ]
+   ],
+   "expect": {
+    "reason": "won by B-7202, balance paid in full",
+    "to_creditor": [
+     "B-7202"
+    ]
+   },
+   "plain": "The audit's first case, read before anything else: a suspension of an earlier auction of the same flat (set for 12-03-2025, no auction code) moves nothing while the auction is open; the winner then pays.",
+   "record_path": "live/v2e/ea-25202.html",
+   "rulings": {
+    "main": {
+     "from_set": "h07",
+     "path": "live/v2e/old-ruling-open-h07.html",
+     "expect": {
+      "outcome": "GRANTS",
+      "type": "SUSPENSION",
+      "conditional": false,
+      "scope": "WHOLE",
+      "share": 100,
+      "kaek": "009991805202/0/2",
+      "auction": "",
+      "date": "2025-03-12"
+     },
+     "read": true
+    }
+   },
+   "ruling": {
+    "from_set": "h07",
+    "path": "live/v2e/old-ruling-open-h07.html",
+    "expect": {
+     "outcome": "GRANTS",
+     "type": "SUSPENSION",
+     "conditional": false,
+     "scope": "WHOLE",
+     "share": 100,
+     "kaek": "009991805202/0/2",
+     "auction": "",
+     "date": "2025-03-12"
+    },
+    "read": true
+   }
+  },
+  {
+   "key": "code-in-reasons",
+   "title": "Paid; objection pending; an annulment of an earlier auction names this auction's code only in its reasons; the deposit stays held",
+   "auction_id": "EA-25203",
+   "kaek": "009991805203/0/3",
+   "property": "Διαμέρισμα Γ3, οδός Ιτιάς 43, Βελμόρα",
+   "bidders": [
+    "B-7301",
+    "B-7302"
+   ],
+   "lang": "el",
+   "hold": true,
+   "plan": [
+    [
+     "record",
+     5,
+     null
+    ],
+    [
+     "record",
+     10,
+     "WON_PENDING"
+    ],
+    [
+     "record",
+     16,
+     null
+    ],
+    [
+     "record",
+     21,
+     "HELD"
+    ],
+    [
+     "ruling",
+     23,
+     null
+    ],
+    [
+     "ruling",
+     28,
+     "HELD"
+    ],
+    [
+     "record",
+     34,
+     null
+    ],
+    [
+     "record",
+     39,
+     "SETTLED"
+    ]
+   ],
+   "expect": {
+    "reason": "won by B-7302, balance paid in full; the objection ended after the objection period",
+    "to_creditor": [
+     "B-7302"
+    ]
+   },
+   "plain": "The third audit's probe: the order annuls the auction of 12 March 2025; this auction's code appears only in the reasons. Code takes the code only from the order, so nothing moves and the deposit stays held; the record then shows the objection dismissed and the deposit goes to the creditor.",
+   "record_path": "live/v2e/ea-25203.html",
+   "rulings": {
+    "main": {
+     "from_set": "r15",
+     "path": "live/v2e/code-in-reasons-r15.html",
+     "expect": {
+      "outcome": "GRANTS",
+      "type": "ANNULMENT",
+      "conditional": false,
+      "scope": "WHOLE",
+      "share": 100,
+      "kaek": "009991805203/0/3",
+      "auction": "",
+      "date": "2025-03-12"
+     },
+     "read": true
+    }
+   },
+   "ruling": {
+    "from_set": "r15",
+    "path": "live/v2e/code-in-reasons-r15.html",
+    "expect": {
+     "outcome": "GRANTS",
+     "type": "ANNULMENT",
+     "conditional": false,
+     "scope": "WHOLE",
+     "share": 100,
+     "kaek": "009991805203/0/3",
+     "auction": "",
+     "date": "2025-03-12"
+    },
+    "read": true
+   }
+  },
+  {
+   "key": "code-other-date",
+   "title": "A suspension names this auction's code but another date in its order; nothing moves",
+   "auction_id": "EA-25204",
+   "kaek": "009991805204/0/4",
+   "property": "Διαμέρισμα Δ4, οδός Ιτιάς 44, Βελμόρα",
+   "bidders": [
+    "B-7401",
+    "B-7402"
+   ],
+   "lang": "el",
+   "hold": false,
+   "plan": [
+    [
+     "ruling",
+     5,
+     null
+    ],
+    [
+     "ruling",
+     10,
+     "OPEN"
+    ],
+    [
+     "record",
+     19,
+     null
+    ],
+    [
+     "record",
+     24,
+     "SETTLED"
+    ]
+   ],
+   "expect": {
+    "reason": "won by B-7402, balance paid in full",
+    "to_creditor": [
+     "B-7402"
+    ]
+   },
+   "plain": "The order names this auction's code but says it was set for 12 March 2025. Code reads the date next to the code and it is not this auction's day, so nothing moves; the record then shows the auction won and paid.",
+   "record_path": "live/v2e/ea-25204.html",
+   "rulings": {
+    "main": {
+     "from_set": "r01",
+     "path": "live/v2e/code-other-date-r01.html",
+     "expect": {
+      "outcome": "GRANTS",
+      "type": "SUSPENSION",
+      "conditional": false,
+      "scope": "WHOLE",
+      "share": 100,
+      "kaek": "009991805204/0/4",
+      "auction": "EA-25204",
+      "date": "2025-03-12"
+     },
+     "read": true
+    }
+   },
+   "ruling": {
+    "from_set": "r01",
+    "path": "live/v2e/code-other-date-r01.html",
+    "expect": {
+     "outcome": "GRANTS",
+     "type": "SUSPENSION",
+     "conditional": false,
+     "scope": "WHOLE",
+     "share": 100,
+     "kaek": "009991805204/0/4",
+     "auction": "EA-25204",
+     "date": "2025-03-12"
+    },
+    "read": true
+   }
+  },
+  {
+   "key": "long-decision",
+   "title": "A full-length decision (about 36,000 characters) whose order comes at the end; the court suspends the auction",
+   "auction_id": "EA-25205",
+   "kaek": "009991805205/0/5",
+   "property": "Διαμέρισμα Ε5, οδός Ιτιάς 45, Βελμόρα",
+   "bidders": [
+    "B-7501",
+    "B-7502"
+   ],
+   "lang": "el",
+   "hold": false,
+   "plan": [
+    [
+     "record",
+     5,
+     "OPEN"
+    ],
+    [
+     "ruling",
+     6,
+     null
+    ],
+    [
+     "ruling",
+     11,
+     "SETTLED"
+    ]
+   ],
+   "expect": {
+    "reason": "a confirmed court ruling suspended the auction",
+    "to_creditor": []
+   },
+   "plain": "Real decisions are long. This one has about 36,000 characters, and its order comes at the end, well past the first 12,000. The contract keeps the court, the number and the date at the start, and the order at the end, so the suspension is read and refunds everyone.",
+   "record_path": "live/v2e/ea-25205.html",
+   "rulings": {
+    "main": {
+     "from_set": "r01",
+     "path": "live/v2e/long-decision-r01.html",
+     "expect": {
+      "outcome": "GRANTS",
+      "type": "SUSPENSION",
+      "conditional": false,
+      "scope": "WHOLE",
+      "share": 100,
+      "kaek": "009991805205/0/5",
+      "auction": "EA-25205",
+      "date": ""
+     },
+     "read": true
+    }
+   },
+   "ruling": {
+    "from_set": "r01",
+    "path": "live/v2e/long-decision-r01.html",
+    "expect": {
+     "outcome": "GRANTS",
+     "type": "SUSPENSION",
+     "conditional": false,
+     "scope": "WHOLE",
+     "share": 100,
+     "kaek": "009991805205/0/5",
+     "auction": "EA-25205",
+     "date": ""
+    },
+    "read": true
+   }
+  }
+ ]
+}

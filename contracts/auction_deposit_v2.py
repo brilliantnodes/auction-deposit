@@ -9,6 +9,12 @@ read (English): same terms, same digest, same readings, same payouts. A Greek
 record, which v1.1 reads as UNCLEAR, now reads. With a land-registry code and
 hold 0, a confirmed ruling can still refund everyone before the payment.
 
+v2.1 (after the third independent audit, 8 Dec 2026): the auction code
+counts only where the court's order (the operative part) prints it, and a
+date the order prints next to the code must be this auction's day, or
+nothing moves; a long decision keeps its order, wherever it sits on the
+page (see B below).
+
 AuctionDeposit: a safe way to put down a bid deposit at a distressed-property
 auction, settled on GenLayer from the official auction record.
 
@@ -92,16 +98,22 @@ v2
      operative part. Code checks that the sentence and the KAEK stand in the
      operative part (after the last "ΓΙΑ ΤΟΥΣ ΛΟΓΟΥΣ ΑΥΤΟΥΣ" / "FOR THESE
      REASONS") of its own copy, that the KAEK has the form of 12 digits
-     (optionally /n/n for a flat), that the auction code stands on the page
-     and the date in the operative part (each as a whole token: 8/12/2026
-     does not match inside 18/12/2026), reads the date itself (18/12/2026,
-     «18 Δεκεμβρίου 2026», ...), and validators must agree exactly on every
-     field. Code alone derives the effect: the decision moves money only if
-     its KAEK equals the terms' KAEK exactly, it identifies THIS auction (it
-     names this auction's code, or, if it names no code, an auction date
-     equal to the terms' auction_day), it covers this auction's scope, and it
-     is unconditional. auction_day is the day the auction is held, in Greek
-     time. In Greek e-auctions bidders must declare participation, after
+     (optionally /n/n for a flat), that the auction code and the date stand
+     in the operative part (each as a whole token: 8/12/2026 does not match
+     inside 18/12/2026; a code printed only in the reasons is not taken),
+     reads the date itself (18/12/2026, «18 Δεκεμβρίου 2026», ...), and
+     validators must agree exactly on every field. Code alone derives the
+     effect: the decision moves money only if its KAEK equals the terms'
+     KAEK exactly, it identifies THIS auction (its operative part names this
+     auction's code, or an auction date equal to the terms' auction_day, and
+     any date it names next to the code is that day too), it covers this
+     auction's scope, and it is unconditional. A page longer than
+     PAGE_CHARS keeps its first RULING_HEAD_CHARS characters (court, case
+     number, date), the operative part from the last operative heading to
+     the end, and as much of the text just before it as fits; if it has no
+     operative heading, or its operative part does not fit, it reads as no
+     reading (see _clean_ruling_page). auction_day is the day the auction is
+     held, in Greek time. In Greek e-auctions bidders must declare participation, after
      paying the guarantee, by 15:00 two working days before the auction day
      (art. 959 §5 ΚΠολΔ), so deposits close before the auction: a real
      deployment sets auction_day itself; left empty it is the day deposits
@@ -114,8 +126,8 @@ v2
                                winner's deposit is final
        rejects or dismisses an annulment objection -> a pending objection ends
        anything else (conditional, partial, a share only, another property,
-       another auction, no auction identified, a rejected suspension) ->
-       nothing moves.
+       another auction, no auction identified, this auction's code with
+       another date, a rejected suspension) -> nothing moves.
      Like a record state, a ruling counts once the same reading of the same
      address is seen twice, in readings stamped confirm_seconds apart. One
      page is one address: a ruling_url must be written in its plain form
@@ -177,6 +189,7 @@ MIN_CONFIRM_FLOOR = 60
 MAX_HORIZON_SECONDS = 2 * 366 * 86400
 GRACE_SECONDS = 1800  # deadlines take effect this late, so a reading stamped just before one still counts
 PAGE_CHARS = 12000
+RULING_HEAD_CHARS = 2500  # v2.1: a long decision keeps this much of its start (court, case number, date, parties)
 ANCHOR_CHARS = 80
 RENDER_WAIT = "2s"
 MAX_LOG = 40
@@ -449,6 +462,75 @@ def _clean_page(text) -> str:
         nl = text.rfind("\n")
         text = (text[:nl] if nl >= 0 else "") + "\n(cut)"
     return text
+
+
+CUT = "\n(cut)\n"
+TOO_LONG = "(cut: this decision's operative part is longer than this contract reads, so it is not read)"
+
+
+def _operative_start(text: str) -> int:
+    """v2.1: where the last operative heading ("ΓΙΑ ΤΟΥΣ ΛΟΓΟΥΣ ΑΥΤΟΥΣ" /
+    "FOR THESE REASONS") starts in the raw text, -1 if there is none. Text
+    is compared as _norm compares it: lower case, accents and combining
+    marks dropped, final sigma as sigma, every run of white space as one
+    space."""
+    chars, where = [], []
+    space = True
+    for i, c in enumerate(text):
+        if c.isspace():
+            if not space:
+                chars.append(" ")
+                where.append(i)
+                space = True
+            continue
+        f = _fold(c.lower())
+        for x in f:
+            chars.append(x)
+            where.append(i)
+        if f:
+            space = False
+    flat = "".join(chars)
+    h = max(flat.rfind(x) for x in OPERATIVE_HEADINGS)
+    return where[h] if h >= 0 else -1
+
+
+def _line_cut(text: str, keep_end: bool) -> str:
+    """A piece of text cut at a line break (or a space), so no word is cut in
+    half: keep_end keeps the end of the text (it starts at a line start),
+    otherwise its start (it ends at a line end)."""
+    for sep in ("\n", " "):
+        i = text.find(sep) if keep_end else text.rfind(sep)
+        if i >= 0:
+            return text[i + 1:] if keep_end else text[:i]
+    return ""
+
+
+def _clean_ruling_page(text) -> str:
+    """v2.1: a court decision's page as validators read it. A page of up to
+    PAGE_CHARS characters is read whole, as a record page is. A longer one
+    keeps what decides the money, wherever it sits: its first
+    RULING_HEAD_CHARS characters (court, case number, date, parties), the
+    operative part from the last operative heading to the end of the page,
+    and as much of the text just before that heading as still fits; "(cut)"
+    marks the gap. With no operative heading, or an operative part too long
+    to keep, no operative heading is kept at all: the decision then reads
+    R2_NO_OPERATIVE_PART and moves nothing (it fails safe)."""
+    if isinstance(text, (bytes, bytearray)):
+        text = bytes(text).decode("utf-8", errors="replace")
+    text = str(text or "").replace(PAGE_BEGIN, " ").replace(PAGE_END, " ").replace("=====", " ")
+    if len(text) <= PAGE_CHARS:
+        return text
+    h = _operative_start(text)
+    if h < 0:
+        return _clean_page(text)  # no operative heading anywhere: nothing to keep
+    op = text[h:]
+    head = _line_cut(text[:min(RULING_HEAD_CHARS, h)], keep_end=False)
+    room = PAGE_CHARS - len(head) - len(CUT) - len(op)
+    if room < 0:
+        return TOO_LONG
+    # the text just before the heading, as far as it fits (it never reaches the head: the page is too long for that)
+    before = _line_cut(text[max(len(head), h - room):h], keep_end=True) if room > 0 else ""
+    return head + CUT + before + op
 
 
 def _parse_llm_json(raw) -> dict:
@@ -781,6 +863,14 @@ def _fetch(url: str) -> str:
         return ""
 
 
+def _fetch_ruling(url: str) -> str:
+    """v2.1: a court decision's page, cut by _clean_ruling_page."""
+    try:
+        return _clean_ruling_page(gl.nondet.web.render(url, mode="text", wait_after_loaded=RENDER_WAIT))
+    except Exception:
+        return ""
+
+
 def _read(t: dict) -> dict:
     """Runs inside a non-deterministic block on every node."""
     page = _fetch(t["record_url"])
@@ -897,8 +987,8 @@ Fill in:
 - "scope": "share" if what the court decides covers only part of the ownership of the property; "whole" otherwise.
 - "share_percent": that part as a whole number of percent; 100 when scope is "whole".
 - "kaek": the land-registry code (ΚΑΕΚ) of the property the operative part decides about, copied exactly as the operative part prints it; "" if the operative part prints none.
-- "auction_id": the e-auction code the decision gives for the auction it concerns, copied exactly as printed; "" if it gives none.
-- "auction_date": the date on which the auction the decision concerns was held or is to be held, copied exactly as the decision prints it; "" if it gives none.
+- "auction_id": the e-auction code of the auction the operative part decides about, copied exactly as the operative part prints it; "" if the operative part prints none.
+- "auction_date": the date on which that auction was held or is to be held, copied exactly as the operative part prints it; "" if the operative part prints none.
 
 Respond with JSON only:
 {{"page_kind": "court_ruling" | "other", "operative_quote": "...", "outcome": "grants" | "rejects" | "partial" | "inadmissible", "type": "suspension" | "annulment" | "other", "conditional": "yes" | "no", "scope": "whole" | "share", "share_percent": 100, "kaek": "...", "auction_id": "...", "auction_date": "..."}}"""
@@ -940,18 +1030,23 @@ def _interpret_ruling(ans: dict, page: str) -> dict:
         if auction == "":
             return {"kind": "NO_READING", "reason": "R2_FORMAT"}
         if not _token_on_page(page_n, a_raw):
-            return {"kind": "NO_READING", "reason": "R2_NOT_ANCHORED"}
+            return {"kind": "NO_READING", "reason": "R2_NOT_ANCHORED"}  # a code the page does not print
+        if not _token_on_page(op, a_raw):
+            auction = ""  # v2.1: a code printed only in the reasons does not identify the auction; the order must
     date = ""
     d_raw = _norm(ans.get("auction_date"))
-    if auction == "" and d_raw != "":
-        # only a decision that prints no auction code is matched by its date; the
-        # date must stand in the operative part as a whole token, like the KAEK
-        if len(d_raw) > MAX_DATE_TEXT or not _token_on_page(op, d_raw):
+    if d_raw != "":
+        # the date must stand in the operative part as a whole token, like the KAEK. With a code from
+        # the order, a date the order does not print is only the reasons' and is not read; one it
+        # prints is read and must be this auction's day too (v2.1)
+        in_op = len(d_raw) <= MAX_DATE_TEXT and _token_on_page(op, d_raw)
+        if auction == "" and not in_op:
             return {"kind": "NO_READING", "reason": "R2_NOT_ANCHORED"}
-        found = _dates_in(d_raw)
-        if len(found) != 1:
-            return {"kind": "NO_READING", "reason": "R2_FORMAT"}
-        date = found[0]
+        if in_op:
+            found = _dates_in(d_raw)
+            if len(found) != 1:
+                return {"kind": "NO_READING", "reason": "R2_FORMAT"}
+            date = found[0]
     return {"kind": "READ", "outcome": outcome, "type": kind, "conditional": cond == "yes", "scope": scope, "share": share,
             "kaek": kaek, "auction": auction, "date": date}
 
@@ -973,7 +1068,7 @@ def _check_ruling(r) -> dict:
         raise ValueError("bad kaek")
     if not isinstance(out["auction"], str) or (out["auction"] != "" and _code(out["auction"]) != out["auction"]):
         raise ValueError("bad auction code")
-    if not isinstance(out["date"], str) or (out["date"] != "" and (out["auction"] != "" or _dates_in(out["date"]) != [out["date"]])):
+    if not isinstance(out["date"], str) or (out["date"] != "" and _dates_in(out["date"]) != [out["date"]]):
         raise ValueError("bad auction date")
     return {"kind": "READ", **out}
 
@@ -999,6 +1094,8 @@ def _ruling_effect(t: dict, r: dict) -> tuple:
         return "NONE", f"another auction ({r['auction']})"
     if r["auction"] == "" and r["date"] == "":
         return "NONE", "the decision names neither this auction's code nor its date"
+    if r["auction"] != "" and r["date"] != "" and r["date"] != _auction_day(t):
+        return "NONE", f"the order names this auction's code but another date ({r['date']}; this auction's is {_auction_day(t)})"
     if r["auction"] == "" and r["date"] != _auction_day(t):
         return "NONE", f"another auction of this property (the decision's auction date is {r['date']}, this auction's is {_auction_day(t)})"
     if r["type"] == "ANNULMENT" and r["outcome"] in ("REJECTS", "INADMISSIBLE"):
@@ -1018,7 +1115,7 @@ def _ruling_effect(t: dict, r: dict) -> tuple:
 
 def _read_ruling(url: str) -> dict:
     """Runs inside a non-deterministic block on every node."""
-    page = _fetch(url)
+    page = _fetch_ruling(url)
     if page.strip() == "":
         return {"kind": "NO_READING", "reason": "R1_PAGE_DARK"}
     try:
@@ -1792,7 +1889,8 @@ class AuctionDeposit(gl.Contract):
                 "ruling_outcomes": list(RULING_OUTCOMES),
                 "ruling_types": list(RULING_TYPES),
                 "ruling_agreement": "exact: kind, outcome, type, conditional, scope, share, KAEK, auction code and auction date",
-                "ruling_identification": "a ruling moves money only if it names this auction's code, or names no code and, in its operative part, an auction date equal to the terms' auction_day (Greek calendar; by default the day deposits close)",
+                "ruling_identification": "a ruling moves money only if its operative part names this auction's code, or names no code and an auction date equal to the terms' auction_day (Greek calendar; by default the day deposits close); a code printed only in the reasons does not count, and a date the operative part prints next to the code must be auction_day too",
+                "ruling_pages": f"up to {PAGE_CHARS} characters read whole; a longer page keeps its first {RULING_HEAD_CHARS} characters and the operative part from the last operative heading to the end (plus the text just before it, as room allows); an operative part that does not fit reads as no reading",
                 "ruling_urls": "plain form only (lower-case host; no %-escapes, empty, . or .. segments, trailing /); r.html, r.htm, r and x/index.html, x are one address",
                 "ruling_effects": {"SUSPENDS": "while the auction is open and the record has not shown it completed, every deposit back",
                                    "ANNULS": "every deposit back, the winner's too, until the winner's deposit is final",

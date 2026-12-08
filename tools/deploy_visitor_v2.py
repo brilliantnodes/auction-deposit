@@ -5,7 +5,8 @@
 
 The first v2 visitor contract (0xDA9A…2835, 6 Dec 2026) used the tag ad-visitor-v2; the one deployed after the audit of
 7 Dec 2026 uses ad-visitor-v2c (record: examples/try/visitor-v2c-deploy.json); the one after the second audit
-(0xe5E3…a455, 8 Dec 2026) uses ad-visitor-v2e (record: examples/try/visitor-v2e-deploy.json).
+(0xe5E3…a455, 8 Dec 2026) uses ad-visitor-v2e (record: examples/try/visitor-v2e-deploy.json); the one for contract v2.1, after
+the third audit (0xD662…0262, 8 Dec 2026), uses ad-visitor-v21 (record: examples/try/visitor-v21-deploy.json).
 
 The v2 source as committed, deployed with the GitHub Pages host as its only record and ruling host and a
 60-second minimum confirmation (the v1.1 visitor contract is tools/deploy_visitor.py). Since late

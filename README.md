@@ -145,6 +145,7 @@ A third independent audit (verdict "ready after fixes") re-ran the tests, the ba
 | F10. The reviewers' check list covered v1.1 only | Three v2 steps added: the v2 rules on chain, one v2 case's log, the v2 tests |
 | F11. The Try it annulment decisions were dated before the auctions they annul | The court now sits on the auction's own day (dates compressed, as stated on every page); the 57 decision pages were rebuilt, only the sitting date changed |
 | F12. An auction code typed with Greek look-alike letters gives no reading | In Limits (it fails safe) |
+| Review branch | `v2-code` updated to v2.1 (it now also carries the Try it decisions a new test reads); from a clean copy of the branch: 920 passed, 28 skipped |
 
 ## How it decides
 - Validators read the auction's record page; the model only **copies** the status, winning bidder and balance lines with their labels.

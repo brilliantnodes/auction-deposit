@@ -152,3 +152,76 @@ def test_auction_day_is_two_working_days_later(close, day):
     from datetime import datetime, timezone
     ts = int(datetime.strptime(close + " 10:00", "%Y-%m-%d %H:%M").replace(tzinfo=timezone.utc).timestamp())
     assert L.close_day(ts) == close and L.auction_day(ts) == day
+
+
+# ------------------------------------------------------------------ run v2e (contract v2.1, after the third audit of 8 Dec 2026)
+
+
+def v2e_answer(case, rid="main"):
+    """A model answer that copies the code and the date as the operative part prints them; for "code-in-reasons" it
+    also copies this auction's code from the reasons (the worst case: code must still refuse it)."""
+    r = L.ruling_for(case, rid, D, fix_day=True)
+    text = MR.text_of(r)
+    op = text[text.rfind("ΓΙΑ ΤΟΥΣ ΛΟΓΟΥΣ ΑΥΤΟΥΣ"):]
+    e = r["expect"]
+    printed = next((x for x in (L.OLD_DAY_EL, "12-03-2025", L.el_date(L.close_day(D), "")) if x in op), "")
+    a = {"page_kind": "court_ruling", "operative_quote": next(x for x in op.split("\n") if x.startswith(("ΔΕΧΕΤΑΙ", "ΑΠΟΡΡΙΠΤΕΙ"))),
+         "outcome": e["outcome"].lower(), "type": e["type"].lower(), "conditional": "yes" if e["conditional"] else "no",
+         "scope": e["scope"].lower(), "share_percent": e["share"], "kaek": e["kaek"],
+         "auction_id": case["auction_id"] if case["key"] == "code-in-reasons" else e["auction"], "auction_date": printed}
+    return r, text, json.dumps(a, ensure_ascii=False)
+
+
+def test_v2e_cases_in_one_contract(direct_vm, direct_deploy, direct_alice, direct_bob, direct_charlie):
+    vm, cases = direct_vm, L.V2E_CASES
+    vm.warp(iso(D - 1800))
+    c = direct_deploy(CONTRACT, json.dumps([HOST]), 60)
+    ids = {}
+    for case in cases:
+        t, v2 = L.terms(case, D)
+        vm.sender = direct_alice
+        url = SITE + f"live/rehearse/{case['auction_id'].lower()}.html"
+        a = c.open_auction(t["auction_id"], t["property_ref"], url, t["deposit"], t["confirm_seconds"], t["deposits_close"],
+                           t["balance_seconds"], t["refund_by"], *v2)
+        ids[case["key"]] = (a["id"], url)
+        for who, code in ((direct_bob, case["bidders"][0]), (direct_charlie, case["bidders"][1])):
+            vm.sender, vm.value = who, t["deposit"]
+            assert c.deposit(a["id"], code, a["digest"])["ok"]
+            vm.value = 0
+    steps = sorted((p[1], i, p[0], p[2], p[3] if len(p) > 3 else "main") for i, case in enumerate(cases) for p in case["plan"])
+    for m, i, kind, want, rid in steps:
+        case = cases[i]
+        aid, url = ids[case["key"]]
+        if kind != "ruling":
+            a = step(vm, c, case, aid, url, kind, m, rid)
+        else:
+            r, text, ans = v2e_answer(case, rid)
+            vm.clear_mocks()
+            vm.warp(iso(D + 60 * m))
+            vm.sender = bytes.fromhex("55" * 20)
+            rurl = SITE + f"live/rehearse/{r['id']}.html"
+            vm.mock_web(re.escape(rurl), {"status": 200, "body": text})
+            vm.mock_llm(r"(?s).*court decision.*", ans)
+            out = c.read_ruling(aid, rurl)
+            assert out["ruling"]["kind"] == "READ" and {k: out["ruling"][k] for k in r["expect"]} == r["expect"], (case["key"], out["ruling"])
+            a = out["auction"]
+        if want:
+            assert a["state"] == want, (case["key"], kind, m, a["state"], a["log"][-3:])
+    for case in cases:
+        check_end(c, case, ids[case["key"]][0], None)
+    assert c.totals()["locked"] == "0"
+
+
+def test_v2e_pages_show_each_fix():
+    by = {c["key"]: c for c in L.V2E_CASES}
+    ann = L.ruling_for(by["objection-annulled"], "main", D, fix_day=True)
+    assert L.el_date(L.close_day(D), "") in " ".join(ann["op"]) and ann["expect"]["date"] == L.close_day(D)
+    assert f"στις {L.el_date(L.close_day(D), '')}, για να δικάσει" in MR.text_of(ann)          # the court sits on the auction's day
+    cr = L.ruling_for(by["code-in-reasons"], "main", D, fix_day=True)
+    assert "EA-25203" not in " ".join(cr["op"]) and "EA-25203" in " ".join(cr["body"]) and cr["expect"]["auction"] == ""
+    od = L.ruling_for(by["code-other-date"], "main", D, fix_day=True)
+    assert any("EA-25204" in x and L.OLD_DAY_EL in x for x in od["op"]) and od["expect"]["date"] == "2025-03-12"
+    long = MR.text_of(L.ruling_for(by["long-decision"], "main", D, fix_day=True))
+    assert len(long) > 30000 and long.rfind("ΓΙΑ ΤΟΥΣ ΛΟΓΟΥΣ ΑΥΤΟΥΣ") > 12000
+    # pages of earlier runs are rebuilt as they were: no day substitution before v2e
+    assert "25 Νοεμβρίου 2026" in " ".join(L.ruling_for(L.CASES[1], "main", D)["op"])

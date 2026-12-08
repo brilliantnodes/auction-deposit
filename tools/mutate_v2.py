@@ -15,6 +15,10 @@ giving way, L1 folding, L9 reasons) are added. After the second audit (also
 mutants of every fix (M-B the auction day, M-C rule 6 against the current
 state and plain ruling addresses, M-D a suspension once the auction went
 ahead, M-E the date in the operative part as a whole token) are added.
+After the third audit (8 Dec 2026, v2.1) the third auditor's three surviving
+mutants (F6) and the mutants of the two code fixes (F3 the auction code in
+the order only and a date next to it, F4 a long decision keeps its order)
+are added.
 Resumable: with --log FILE every result is appended to FILE as it comes, and
 a rerun with the same FILE skips the mutants already there.
 Each mutant runs tests/v2 and the whole v1.1 suite (tests/direct) against it
@@ -216,12 +220,11 @@ V2 = [
     # ---- H1: which auction
     ("H1: a ruling naming no auction moves money", '    if r["auction"] == "" and r["date"] == "":\n        return "NONE"', '    if False:\n        return "NONE"'),
     ("H1: the auction date not compared", '    if r["auction"] == "" and r["date"] != _auction_day(t):', '    if False:'),
-    ("H1: the date read even with a code", '    if auction == "" and d_raw != "":', '    if d_raw != "":'),
-    ("H1: the date not anchored", ' or not _token_on_page(op, d_raw):', ':'),
-    ("H1: the date text not limited", 'if len(d_raw) > MAX_DATE_TEXT or not _token_on_page(op, d_raw)', 'if not _token_on_page(op, d_raw)'),
+    ("H1/F3: the date not read when the order prints a code (as before v2.1)", '    if d_raw != "":\n        # the date must stand', '    if auction == "" and d_raw != "":\n        # the date must stand'),
+    ("H1: the date not anchored", ' and _token_on_page(op, d_raw)', ''),
+    ("H1: the date text not limited", '        in_op = len(d_raw) <= MAX_DATE_TEXT and ', '        in_op = '),
     ("H1: two dates accepted", '        if len(found) != 1:', '        if len(found) == 0:'),
-    ("H1: the date not checked from other nodes", ' or (out["date"] != "" and (out["auction"] != "" or _dates_in(out["date"]) != [out["date"]])):', ':'),
-    ("H1: the date kept beside a code from other nodes", '(out["auction"] != "" or _dates_in(out["date"]) != [out["date"]])', '(_dates_in(out["date"]) != [out["date"]])'),
+    ("H1: the date not checked from other nodes", ' or (out["date"] != "" and _dates_in(out["date"]) != [out["date"]]):', ':'),
     ("H1: the date not in the ruling's key", ' r["auction"], r["date"]]', ' r["auction"]]'),
     ("H1: Greek summer time ignored", '    offset = 3 if marks[0] <= ts < marks[1] else 2', '    offset = 2'),
     ("H1: Greek time read as UTC", '    offset = 3 if marks[0] <= ts < marks[1] else 2', '    offset = 0'),
@@ -246,7 +249,7 @@ V2 = [
     # ---- after the second audit of 7 Dec 2026: the second auditor's three surviving extra mutants, in the fixed code
     ("audit2 (a): the month's length unchecked", '                if 1 <= len(m) <= 2 and _ymd(y, int(m), d):', '                if _ymd(y, int(m), d):'),
     ("audit2 (i): objection rulings always give way", '        return s["state"] == "HELD" and s["objection"] == "PENDING"', '        return False'),
-    ("audit2 (j): the date anchored on the whole page", ' or not _token_on_page(op, d_raw):', ' or not _token_on_page(page_n, d_raw):'),
+    ("audit2 (j): the date anchored on the whole page", ' and _token_on_page(op, d_raw)', ' and _token_on_page(page_n, d_raw)'),
     # ---- M-B: the auction's own day
     ("M-B: auction_day ignored", '    return t.get("auction_day") or _greek_day(t["deposits_close"])', '    return _greek_day(t["deposits_close"])'),
     ("M-B: auction_day form unchecked", '        if not _is_ymd(d):', '        if False:'),
@@ -281,7 +284,33 @@ V2 = [
     ("M-D: any reading counts as went ahead", '    if key[0] == "COMPLETED" and "rulings" in s', '    if "rulings" in s'),
     ("M-D: went ahead counted before deposits close", '    if at < t["deposits_close"]:\n        return  # before the auction: nothing to count', '    if at < t["deposits_close"] and False:\n        return  # before the auction: nothing to count'),
     # ---- M-E: the date in the operative part, as a whole token
-    ("M-E: the date a substring of the operative part", ' or not _token_on_page(op, d_raw):', ' or d_raw not in op:'),
+    ("M-E: the date a substring of the operative part", ' and _token_on_page(op, d_raw)', ' and d_raw in op'),
+    # ---- after the third audit of 8 Dec 2026 (v2.1): the third auditor's three surviving mutants (F6)
+    ("audit3 A5: a ruling stamped exactly at the deadline counts", '    if at >= _due(t, s):\n        _log(s, at, "IGNORED", "a ruling stamped', '    if at > _due(t, s):\n        _log(s, at, "IGNORED", "a ruling stamped'),
+    ("audit3 A13: the long-stop reason lost after a late registration", ' or _hold_end(t, s) == _longstop(t, s):', ':'),
+    ("audit3 A16: the auction day stored without a kaek", 'if t["auction_day"] == "" and t["kaek"]:', 'if t["auction_day"] == "":'),
+    # ---- F3: the auction code in the order only; a date next to the code
+    ("F3: a code from the reasons accepted", '        if not _token_on_page(op, a_raw):\n            auction = ""', '        if False:\n            auction = ""'),
+    ("F3: a code from the reasons refused as no reading", '        if not _token_on_page(op, a_raw):\n            auction = ""', '        if not _token_on_page(op, a_raw):\n            return ' + NR + '"R2_NOT_ANCHORED"}'),
+    ("F3: with a code, a date from the reasons refused", '        if auction == "" and not in_op:', '        if not in_op:'),
+    ("F3: with a code, a date from the reasons read", '        if in_op:\n            found = _dates_in(d_raw)', '        if True:\n            found = _dates_in(d_raw)'),
+    ("F3: this code with another date moves money", '    if r["auction"] != "" and r["date"] != "" and r["date"] != _auction_day(t):', '    if False:'),
+    ("F3: a reading with a code and a date refused", '(out["date"] != "" and _dates_in(out["date"]) != [out["date"]])', '(out["date"] != "" and (out["auction"] != "" or _dates_in(out["date"]) != [out["date"]]))'),
+    ("F3: the prompt asks for the code from the whole decision", 'code of the auction the operative part decides about, copied exactly as the operative part prints it', 'code the decision gives for the auction it concerns, copied exactly as printed'),
+    ("F3: the prompt asks for the date from the whole decision", 'held or is to be held, copied exactly as the operative part prints it', 'held or is to be held, copied exactly as the decision prints it'),
+    # ---- F4: a long decision keeps its order
+    ("F4: rulings cut like records", '    page = _fetch_ruling(url)', '    page = _fetch(url)'),
+    ("F4: a long page kept whole", '    if len(text) <= PAGE_CHARS:\n        return text\n    h = _operative_start(text)', '    if True:\n        return text\n    h = _operative_start(text)'),
+    ("F4: a page with no heading kept whole", '        return _clean_page(text)  # no operative heading', '        return text  # no operative heading'),
+    ("F4: an order too long to keep is cut", '    if room < 0:\n        return TOO_LONG', '    if room < 0:\n        return head + CUT + op'),
+    ("F4: the start not kept", '    head = _line_cut(text[:min(RULING_HEAD_CHARS, h)], keep_end=False)', '    head = ""'),
+    ("F4: the text before the heading not kept", '    before = _line_cut(text[max(len(head), h - room):h], keep_end=True) if room > 0 else ""', '    before = ""'),
+    ("F4: the first heading taken, not the last", '    h = max(flat.rfind(x) for x in OPERATIVE_HEADINGS)', '    h = max(flat.find(x) for x in OPERATIVE_HEADINGS)'),
+    ("F4: the heading's place in the folded text, not the raw text", '    return where[h] if h >= 0 else -1', '    return h if h >= 0 else -1'),
+    ("F4: white space not collapsed", '            if not space:\n                chars.append(" ")', '            if True:\n                chars.append(" ")'),
+    ("F4: the heading compared without folding", '        f = _fold(c.lower())\n', '        f = c\n'),
+    ("F4: a piece cut mid-line at its start", '            return text[i + 1:] if keep_end else text[:i]', '            return text[i - 5:] if keep_end else text[:i]'),
+    ("F4: the kept start ten times longer", 'RULING_HEAD_CHARS = 2500', 'RULING_HEAD_CHARS = 25000'),
 ]
 
 EQUIVALENT_V2 = [

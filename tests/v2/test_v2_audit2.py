@@ -108,13 +108,16 @@ def test_a_rejected_objection_about_another_auction_does_not_end_this_one(env):
     assert a["hold"]["objection"] == "RULED" and a["hold"]["ends"] == PAY + C + HOLD
 
 
-def test_a_printed_auction_code_decides_and_the_date_is_not_read(mod):
+def test_a_printed_auction_code_with_another_date_in_the_order_moves_nothing(mod):
+    """Changed on purpose in v2.1 (third audit, 8 Dec 2026, F3): until then a printed code decided and the date was
+    not read, so this order, which names this auction's code but a 2025 date, suspended the auction. Now the date
+    the order prints is read too and must be this auction's day, or nothing moves."""
     pg = rpage(["ΔΕΧΕΤΑΙ την αίτηση.", f"ΑΝΑΣΤΕΛΛΕΙ τον πλειστηριασμό του ακινήτου με ΚΑΕΚ {KAEK} με κωδικό {AID}, που είχε οριστεί για την 12-03-2025."])
     r = mod._interpret_ruling(json.loads(ranswer(date="12-03-2025")), pg)
-    assert r["auction"] == AID and r["date"] == ""
-    assert mod._ruling_effect(TERMS, r)[0] == "SUSPENDS"
-    r = mod._interpret_ruling(json.loads(ranswer(date="not a date at all")), pg)   # ignored too
-    assert r["kind"] == "READ" and r["date"] == ""
+    assert r["auction"] == AID and r["date"] == "2025-03-12"
+    assert mod._ruling_effect(TERMS, r) == ("NONE", "the order names this auction's code but another date (2025-03-12; this auction's is 2026-11-23)")
+    r = mod._interpret_ruling(json.loads(ranswer(date="not a date at all")), pg)   # not printed in the order: not read
+    assert r["kind"] == "READ" and r["date"] == "" and mod._ruling_effect(TERMS, r)[0] == "SUSPENDS"
 
 
 @pytest.mark.parametrize("date,reason", [

@@ -1,5 +1,5 @@
 {
- "frozen_at": "2026-12-09T00:51+04:00 (2026-12-08T20:51Z)",
+ "frozen_at": "2026-12-09T00:45+04:00 (2026-12-08T20:45Z); timestamps corrected at 00:47, still before any reading (the first version said 00:51 and 00:50 by mistake)",
  "note": "The second, independent labeller's readings, committed unchanged as received (it saw only the ten texts in anon/, whose hashes it matched; never expected.json or the repository), the scoring rules (tools/real_wording/compare.py) and the agreement between the two readings. Taken before any contract read any of the decisions.",
  "labeller2_texts_sha256_checked": {
   "d01": "8f426c40d6bfd637ba2f7a324cd66d907ebaaecc1bf2ba05ecc4935e293500b0",
@@ -15,8 +15,8 @@
  },
  "sha256": {
   "eval/real-wording/labels-2.json": "bb6230ce238ea5aac692000de57b0ae910ace429d13f151f1476be064d072139",
-  "eval/real-wording/agreement.json": "526da0a395a4d13a471e2c83d71d1d244a48229ec9d6c1895f539852d6f96f50",
-  "tools/real_wording/compare.py": "92680460921dd581a4e0dc973808e35bfabf1c0f649d783c20e8dd5793f0fe6c",
+  "eval/real-wording/agreement.json": "a32bdcd8f01370288ffa5f46f93a44aff9bded9c17981cf347a2bc137168ffbc",
+  "tools/real_wording/compare.py": "a8042503d213414438e28f763adbba17cde5d3cf45a5d6b1874f8f9ced9b3e9c",
   "eval/real-wording/FROZEN.json": "486c02f3d171a4ede33d7a78fc2bc80ea1bc470099f201af2753e80772ab50b1"
  }
 }

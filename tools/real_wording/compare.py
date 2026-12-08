@@ -4,7 +4,7 @@
     python3 tools/real_wording/compare.py                 # builder (expected.json) vs labeller 2 (labels-2.json)
     python3 tools/real_wording/compare.py RUN.json        # also the contract's agreed readings from one run
 
-The rules, fixed before any contract reading (9 Dec 2026, 00:50 Dubai):
+The rules, fixed before any contract reading (9 Dec 2026, 00:45 Dubai):
 - fields compared: outcome, type, conditional, scope and share, kaek, auction code, auction date;
 - conventions mapped, not judged: "court_ruling" and "court_decision" both mean a court decision page;
   share_percent null with scope "whole" means 100; "yes"/"no" and true/false are the same;

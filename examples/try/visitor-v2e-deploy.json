@@ -1,1 +1,17 @@
-{"address": "0xe5E3868fBEc1CC9ca2a9CC71Ceb80ADf93dDa455", "deploy_tx": "0x93b13e645764992b1bbf6553624a97e5a36bd022637c60b68d024b177af6fbff", "status": "ACCEPTED", "execution": "SUCCESS", "code_sha256": "9712c1f81da33d81ffd2ec401bfe6ed82b3a109d2d75086cf8a16b8249cb3612", "record_hosts": ["brilliantnodes.github.io"], "ruling_hosts": ["brilliantnodes.github.io"], "min_confirm_seconds": 60}
+{
+ "address": "0xe5E3868fBEc1CC9ca2a9CC71Ceb80ADf93dDa455",
+ "deploy_tx": "0x93b13e645764992b1bbf6553624a97e5a36bd022637c60b68d024b177af6fbff",
+ "status": "ACCEPTED",
+ "execution": "SUCCESS",
+ "code_sha256": "9712c1f81da33d81ffd2ec401bfe6ed82b3a109d2d75086cf8a16b8249cb3612",
+ "record_hosts": [
+  "brilliantnodes.github.io"
+ ],
+ "ruling_hosts": [
+  "brilliantnodes.github.io"
+ ],
+ "min_confirm_seconds": 60,
+ "deployed_utc": "2026-12-07 20:49",
+ "deployed_dubai": "2026-12-08 00:49",
+ "note": "v2 visitor contract on the Try it page from 8 Dec 2026, after the second audit of 7 Dec 2026 (auction day, rule 6 against the current state, lifted suspensions, the date in the operative part). Deploy time from the tool run (minute)."
+}

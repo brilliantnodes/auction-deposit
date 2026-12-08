@@ -268,7 +268,8 @@ def run_case(i, case):
         label = f"{kind} reading" if kind == "record" else f"ruling reading ({rid})"
         n[label] = n.get(label, 0) + 1
         read(kind, minute, f"{label} {n[label]}", rid, f"{k}:p{j}")
-        if want:
+        later_done = any(find(f"{k}:p{j2}") for j2 in range(j + 1, len(case["plan"])))  # resumed past this step: no spare for it now
+        if want and not later_done:
             for spare in (1, 2):
                 st = state_of(addr, aid)
                 if st == want or st == "SETTLED":

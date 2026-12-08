@@ -1,0 +1,44 @@
+{
+ "note": "Test GEN that cannot be withdrawn, after the second audit of 7 Dec 2026 (finding L-A). settle() needs no key and no model, so a fresh throwaway account called it on the two Try it auctions that were still open. Each refund is now credited to a temporary browser account of the Try it page whose key was not kept, so it stays unclaimed. Fictional auctions; test GEN only.",
+ "settles": [
+  {
+   "contract": "0x01bdF97620fFdAe7391df6f98ba8889604d852F0",
+   "what": "v1.1 visitor contract",
+   "auction": "1 (TRY-P-2611210645, left open since 21 Nov 2026)",
+   "tx": "0x2614856fe572d37b377e1f55ee5e19bfb4962f9c5f5132c798ab4e5c9684777e",
+   "status": "FINALIZED / SUCCESS",
+   "created_utc": "2026-12-07 20:42:15",
+   "created_dubai": "2026-12-08 00:42:15",
+   "after": {
+    "auctions": 3,
+    "locked": "0",
+    "credited": "2000000000000000000",
+    "state": "SETTLED",
+    "reason": "no confirmed outcome by refund_by"
+   }
+  },
+  {
+   "contract": "0xE7195Fd35181Cd5AECb9950Ad31C2F882e2fb2BA",
+   "what": "first v2 visitor contract after the audit (stalled on 7 Dec)",
+   "auction": "1 (TRY2-K-2612070645)",
+   "tx": "0x65ae9389265e76770f42fd718a21732d0b26459bfe1ccb551afd533432c1ba37",
+   "status": "FINALIZED / SUCCESS",
+   "created_utc": "2026-12-07 20:42:24",
+   "created_dubai": "2026-12-08 00:42:24",
+   "after": {
+    "auctions": 1,
+    "locked": "0",
+    "credited": "2000000000000000000",
+    "state": "SETTLED",
+    "reason": "no confirmed outcome by refund_by"
+   }
+  }
+ ],
+ "also": {
+  "contract": "0xDA9A315AAb9e4C39629f378624d42Ae68a6C2835",
+  "credited": "1000000000000000000",
+  "record": "examples/try/aborted-auction-1-settled.json"
+ },
+ "total_unclaimable_test_gen": 5,
+ "settler_from": "0x1759249B38B2093D831CE2b1C8aE1BC078f704c8 (throwaway account; key kept outside the repository)"
+}

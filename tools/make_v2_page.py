@@ -111,14 +111,14 @@ def changed_table(tc, mut):
          "English and Greek. Code drops Greek accents and reads a final ς as σ before comparing, so «ΑΝΕΣΤΑΛΗ», «Ανεστάλη» and «ανεσταλη» match."),
         ("What validators read", "The auction record only.", "The auction record, and court decisions about the property: new call <code>read_ruling()</code>."),
         ("A court suspends the auction", "Money moves only when the platform's status word says «Suspended».",
-         "A confirmed, unconditional suspension of this auction refunds everyone, even while the platform still says «Scheduled». It must name this property's land-registry code (KAEK) and this auction, by its code or by its date. A conditional one, a 50% share only, another property, another auction of the same property or a rejected application moves nothing."),
+         "A confirmed, unconditional suspension of this auction refunds everyone, even while the platform still says «Scheduled», until the record shows the auction went ahead. It must name this property's land-registry code (KAEK) and this auction, by its code or by its day. A conditional one, a 50% share only, another property, another auction of the same property or a rejected application moves nothing."),
         ("The sale is annulled after payment", "Too late: the winner's deposit was already credited to the creditor.",
          "The winner's deposit is held through the objection period. A confirmed annulment refunds the winner too."),
         ("When the winner's deposit reaches the creditor", "As soon as «Paid in full» is seen twice.",
          "When the objection period ends (counted from registration of the award summary). With an objection pending: at a ruling that ends it, or at the long stop. With no KAEK and a hold of 0, exactly v1.1."),
         ("When record, rulings and deadlines disagree", "Not defined (there were no rulings).", "A written precedence order, tested case by case."),
         ("Contract", "<code>contracts/auction_deposit.py</code>, unchanged byte for byte.",
-         "<code>contracts/auction_deposit_v2.py</code>: new <code>read_ruling()</code>, a new HELD state, Greek tables, five new optional terms in <code>open_auction()</code>."),
+         "<code>contracts/auction_deposit_v2.py</code>: new <code>read_ruling()</code>, a new HELD state, Greek tables, six new optional terms in <code>open_auction()</code> (the last, the auction's own day, added after the second audit)."),
         ("Tests", "259 tests; 150 of 150 mutants caught.",
          f"{v2n} new test cases; the 259 v1.1 tests pass unchanged against v2" + (f"; {mut[0]} of {mut[1]} mutants caught" if mut else "") + "."),
         ("Limits list", "«The phrase tables are English: a record in Greek would read UNCLEAR.»", "Removed. New limits added: appeals, the ruling host, procedure not reviewed by a Greek lawyer."),
@@ -132,8 +132,8 @@ def changed_table(tc, mut):
 LABELS = {"word_list": ("Word list, as first published", "Looks for words like «suspends» or «annuls»; only checks the property code is somewhere on the page."),
           "verb_table": ("Verb table, as first published", "Reads the operative verbs in capitals (ΑΚΥΡΩΝΕΙ, ΑΝΑΣΤΕΛΛΕΙ, ΑΠΟΡΡΙΠΤΕΙ); only checks the property code is somewhere on the page."),
           "word_list_fair": ("Word list, with the contract's code checks", "Plus the same property-code and auction checks the contract applies to the AI's reading."),
-          "verb_table_fair": ("Verb table, with the contract's code checks", "Plus the same property-code and auction checks the contract applies to the AI's reading."),
-          "verb_table_tuned": ("Verb table, checks + 7 phrases", "Plus seven condition and share phrases written after seeing the first 26 decisions (υπό τον όρο, εφόσον, εγγυοδοσία, εξ αδιαιρέτου, ποσοστό, εν μέρει, μόνο ως προς).")}
+          "verb_table_fair": ("Verb table, with the contract's code checks", "Plus the same property-code and auction checks the contract applies to the AI's reading; capitals and small letters count alike."),
+          "verb_table_tuned": ("Verb table, checks + 7 phrases", "Capitals and small letters alike, plus seven condition and share phrases written after seeing the first 26 decisions (υπό τον όρο, εφόσον, εγγυοδοσία, εξ αδιαιρέτου, ποσοστό, εν μέρει, μόνο ως προς).")}
 
 
 def bars(rows, aria):
@@ -177,7 +177,9 @@ def ruling_table(sett, part, pr):
 
 
 def live_section():
-    runs = sorted((ROOT / "examples").glob("live-studio-v2-*.json"), reverse=True)
+    order = ["v2d", "v2d-old", "v2c", "v2b"]
+    runs = sorted((ROOT / "examples").glob("live-studio-v2-*.json"),
+                  key=lambda p: order.index(p.stem[len("live-studio-v2-"):]) if p.stem[len("live-studio-v2-"):] in order else 99)
     if not runs:
         return "<p class='small'>The live run's record is not published yet.</p>"
     out = []
@@ -188,10 +190,13 @@ def live_section():
         n_pass = sum(1 for r in res.values() if r.get("pass"))
         n_c = len(rec.get("contracts", {}))
         latest = p == runs[0]
-        out.append(f'<h3>Run {E(rec["tag"])} on GenLayer Studio, from {E(rec.get("started_dubai", "")[:16])} Dubai'
-                   + (" (after the audit; the current contract)" if latest else " (before the audit; earlier contract)") + "</h3>")
+        when = {"v2d": " (after the second audit; the current contract)", "v2d-old": " (a repeat of case old-ruling on the current contract)",
+                "v2c": " (after the first audit; earlier contract)", "v2b": " (before the audits; earlier contract)"}.get(rec["tag"], "")
+        out.append(f'<h3>Run {E(rec["tag"])} on GenLayer Studio, from {E(rec.get("started_dubai", "")[:16])} Dubai{when}</h3>')
         out.append(f'<p class="small">{len(rec["steps"])} transactions after the {n_c} deploys' + (f'; <b>{n_pass} of {len(res)} cases ended as planned</b>' if res else "; running")
                    + f'. Record: <a href="{REPO}/blob/main/examples/{p.name}">examples/{p.name}</a>; log in Dubai time: <a href="{REPO}/blob/main/PROGRESS.md">PROGRESS.md</a>.</p>')
+        if fin.get("note"):
+            out.append(f'<p class="small note">{E(fin["note"])}</p>')
         plan = load(f"examples/cases_v2-{rec['tag']}.json", {"cases": []})
         body = ['<table class="stack"><thead><tr><th>Case (fictional)</th><th>What happened</th><th>Outcome on chain</th></tr></thead><tbody>']
         for c in plan["cases"]:
@@ -199,7 +204,9 @@ def live_section():
             got = r.get("got", {})
             ok = "✓ as planned" if r.get("pass") else ("✗ not as planned" if r else "running")
             addr = (rec.get("contracts", {}).get(c["key"]) or {}).get("address") or ""
-            links = f'<a href="../{E(c["record_path"])}">record</a>' + (f' · <a href="../{E(c["ruling"]["path"])}">ruling</a>' if c.get("ruling") else "")
+            rs = c.get("rulings") or ({"main": c["ruling"]} if c.get("ruling") else {})
+            links = f'<a href="../{E(c["record_path"])}">record</a>' + "".join(
+                f' · <a href="../{E(r["path"])}">{"ruling" if rid == "main" else "ruling " + E(rid)}</a>' for rid, r in rs.items())
             links += f' · <a href="{EXPL}/address/{E(addr)}">contract</a>' if addr else ""
             bal = f'<br>contract balance at the end: {E(r["balance"])} wei' if r.get("balance") is not None else ""
             body.append(f'<tr><td><b>{E(c["title"])}</b><div class="small">{E(c["auction_id"])} · {links}</div></td><td class="small" data-label="What happened">{E(c["plain"])}</td>'
@@ -230,12 +237,14 @@ def live_section():
         if latest:
             out += body + det
         else:
-            out.append('<details><summary class="small">Show the earlier run</summary>' + "\n".join(body + det) + "</details>")
+            out.append(f'<details><summary class="small">Show run {E(rec["tag"])}{E(when)}</summary>' + "\n".join(body + det) + "</details>")
     return "\n".join(out)
 
 
 def ai_section(sett, hset, base):
-    pr1, prh = probes("rulings.json"), probes("heldout.json")
+    pr1, prh_all = probes("rulings.json"), probes("heldout.json")
+    prh = [(n, d) for n, d in prh_all if d["tag"] in ("h1", "h2")]       # the held-out test (7 Dec 2026, the contract after the first audit)
+    rechk = [(n, d) for n, d in prh_all if d["tag"] not in ("h1", "h2")]  # re-checks on later contracts (the set was public by then)
     old = [(n, d) for n, d in pr1 if d["tag"] in ("g1", "g2")]
     new1 = [(n, d) for n, d in pr1 if d["tag"] not in ("g1", "g2")]
     h = base["heldout"]
@@ -252,6 +261,19 @@ def ai_section(sett, hset, base):
                  f"({100 * hx / hn:.0f}%): every reading they agreed on was right" + (f", and {hn - agreed} ended with no agreement on a busy Studio, so nothing moved" if hn > agreed else "")
                  + f". The best rule list got {h['verb_table_tuned_right']} of {h['n']} decisions ({100 * h['verb_table_tuned_right'] / h['n']:.0f}%)."
                  if hn else "The held-out run has not been published yet.")
+    rc = ""
+    for _n, d in rechk:
+        sm = d["summary"]
+        if d.get("stopped"):
+            failed = sum(1 for r in d["rows"] if r.get("execution") == "ERROR")
+            stalled = sum(1 for r in d["rows"] if r.get("status") == "SEND_FAILED")
+            rc += (f'<p class="small">A first re-check attempt (run {E(d["tag"])}, {E(d.get("started_dubai", "")[:16])} Dubai) was stopped after {sm["readings"]} transactions when '
+                   f'Studio\'s page renderer failed: {failed} ended in an internal error with no reading and {stalled} got no receipt (their probe contracts were blocked). '
+                   f'All {sm["exact"]} readings that completed were exactly right.</p>')
+            continue
+        rc += (f'<p class="small"><b>Re-check on the contract after the second audit</b> (run {E(d["tag"])}, {E(d.get("started_dubai", "")[:16])} Dubai): the same 25 decisions, '
+               f'read again by the new code: {sm["effect_right"]} of {sm["readings"]} readings with the right money effect, {sm["exact"]} exactly right on every field. '
+               'The set has been public since 7 Dec, so this checks that the new code reads it the same way; it is not a second held-out test.</p>')
     return f"""
 <h2>Why it needs AI, tested fairly</h2>
 <p class="lede">{head_line}</p>
@@ -260,11 +282,12 @@ def ai_section(sett, hset, base):
 <div class="card">{chart(h, prh)}
 <p class="small">Rule bars count decisions; validator bars count agreed readings (every decision read twice). Exactly right on every field (outcome, type, condition, share, land-registry code, auction code or date): {he} of {hn} readings. Hover or tap a bar for details.</p></div>
 <div class="card" style="overflow-x:auto">{ruling_table(hset, h, prh)}</div>
+{rc}
 <h3>The first 26 decisions</h3>
 <div class="card">{chart(base, new1 + old)}
 <p class="small">On these 26 the seven-phrase rule list is perfect by construction: it was written after seeing them. Runs g1 and g2 (6 Dec) used the first AI instructions, which named the trick words ({ox} of {on} readings exactly right); run g3 uses the instructions without them ({g3x} of {g3n} effects right).</p></div>
 <details><summary class="small">Decision by decision (first 26)</summary><div class="card" style="overflow-x:auto">{ruling_table(sett, base, new1 + old)}</div></details>
-<p class="small">Fine print. The held-out decisions were written by the same team that wrote the contract and the rules, so they are not independent; their expected readings were committed (commit 9f4b25d) before the run. Day-1 gate, set before the first run: at least 90% of agreed readings exactly the expected reading. Scripts: <a href="{REPO}/blob/main/tools/baseline.py">tools/baseline.py</a>, <a href="{REPO}/blob/main/tools/make_heldout.py">tools/make_heldout.py</a>, records in <a href="{REPO}/tree/main/examples/probes">examples/probes</a>.</p>
+<p class="small">Fine print. The held-out decisions were written by the same team that wrote the contract and the rules, so they are not independent; their expected readings were committed (commit 9f4b25d) before the run. The new AI instructions and the held-out set were written in the same session and committed together in that commit, so the instructions were not frozen before the set was written. After the second audit the rule tables count capitals and small letters alike, which raised the best held-out rule score from 15 to 16. Day-1 gate, set before the first run: at least 90% of agreed readings exactly the expected reading. Scripts: <a href="{REPO}/blob/main/tools/baseline.py">tools/baseline.py</a>, <a href="{REPO}/blob/main/tools/make_heldout.py">tools/make_heldout.py</a>, records in <a href="{REPO}/tree/main/examples/probes">examples/probes</a>.</p>
 """
 
 
@@ -289,7 +312,8 @@ def index():
 <div class="card">{changed_table(tc, mut)}</div>
 {ai_section(sett, hset, base)}
 <h2>Which auction a decision is about</h2>
-<p>A property can be auctioned several times. A decision moves money only if it names this property's land-registry code and identifies this auction: by its e-auction code, or, if it prints no code, by the auction's date (the day deposits close, in Greek time). A suspension of an earlier auction of the same flat, or one that names no auction at all, moves nothing. Live run v2c reads exactly such a decision, a 2025 suspension of the same flat with no code, and nothing moves.</p>
+<p>A property can be auctioned several times. A decision moves money only if it names this property's land-registry code and identifies this auction: by its e-auction code, or, if it prints no code, by the auction's day, written in the court's order itself (not only in its reasons) as a whole date. A suspension of an earlier auction of the same flat, or one that names no auction at all, moves nothing. Live runs v2c and v2d read exactly such a decision, a 2025 suspension of the same flat with no code, and nothing moves.</p>
+<p>The auction's day is part of the terms. In Greek e-auctions a bidder must declare participation, after paying the guarantee, by 15:00 two working days before the auction day (art. 959 §5 ΚΠολΔ), so deposits close before the auction. In live case "auction-day" deposits close on Tue 8 Dec and the auction is on Thu 10 Dec: a suspension naming 8 Dec moves nothing, one naming 10 Dec refunds everyone. Left empty, the auction's day is the day deposits close, as on the Try it page.</p>
 
 <h2>The objection hold</h2>
 <div class="timeline"><div><b>Paid in full</b><br>seen twice: the winner's deposit is <b>held</b>, not paid out</div><div><b>Registration</b><br>of the award summary seen twice: the objection period starts (60 days in law; minutes in the demo)</div><div><b>Objection pending?</b><br>the hold runs on until a ruling or the long stop</div><div><b>End</b><br>period over, objection rejected, or long stop: the deposit goes to the creditor. Annulment confirmed: everyone is refunded</div></div>
@@ -299,14 +323,15 @@ def index():
 <li>Money already paid out stays paid out: a settled auction reads nothing more.</li>
 <li>Deadlines first: a reading or ruling stamped at or after the deadline that applies does not count.</li>
 <li>A confirmed annulment refunds everyone, the winner too, whatever the record says («Paid in full» included).</li>
-<li>A confirmed suspension refunds everyone before the payment is confirmed; once the deposit is held, it moves nothing.</li>
+<li>A confirmed suspension refunds everyone while the auction is open and the record has not shown it completed. Once the record has shown the auction completed (it went ahead, so a suspension the court lifted cannot undo it), and while the deposit is held, it moves nothing.</li>
 <li>The record: v1.1's rules; while held, «Cancelled» refunds everyone, «Suspended» and «No bidders» move nothing, an objection pending extends the hold, an objection dismissed ends it.</li>
-<li>Rulings that move nothing never block a later one: at most 8 rulings wait for their second reading, and one that would move nothing gives way to a new one. Among rulings, the first confirmed one that moves money decides.</li>
+<li>Rulings that move nothing never block a later one: at most 8 rulings wait for their second reading, and one that would move nothing in the auction's current state gives way to a new one (a suspension once the auction went ahead or while the deposit is held; a ruling that ends an objection while none is pending). One decision is one address: alias addresses of the same page share one place. Among rulings, the first confirmed one that moves money decides.</li>
 </ol>
-<p class="small">Each line has its own test in <a href="{REPO}/blob/main/tests/v2/test_v2_precedence.py">tests/v2/test_v2_precedence.py</a> and <a href="{REPO}/blob/main/tests/v2/test_v2_audit2.py">tests/v2/test_v2_audit2.py</a>.</p>
+<p class="small">Each line has its own test in <a href="{REPO}/blob/main/tests/v2/test_v2_precedence.py">tests/v2/test_v2_precedence.py</a>, <a href="{REPO}/blob/main/tests/v2/test_v2_audit2.py">tests/v2/test_v2_audit2.py</a> and <a href="{REPO}/blob/main/tests/v2/test_v2_audit3.py">tests/v2/test_v2_audit3.py</a>.</p>
 
 <h2>Live on GenLayer Studio</h2>
 <p>Fictional auctions, each in its own v2 contract, with Greek records and one English control with hold 0 (exactly v1.1). Time is compressed: the 60-day objection period is 15 minutes, and «seen twice» means two readings at least 5 minutes apart.</p>
+<p class="small">Sent by hand or by script, not by the runner: in run v2c the long-stop case's final settle and its two withdrawals (the container had paused the runner; same code, the case's own accounts; marked "sent by hand" in the table). On the Try it page, the "conditional" click-through of 7 Dec had its last record reading sent from a script account after the page's reading budget ran out. In run v2d nothing was sent by hand: after a workspace restart the runner resumed itself (it checks the chain and resends nothing already there), and the results of three transactions it had stopped waiting for were read from Studio afterwards. Both Try it click-throughs of 8 Dec were sent entirely from the page.</p>
 {live_section()}
 
 <h2>The fictional decisions</h2>
@@ -318,10 +343,13 @@ def index():
 <li>Appeals: v2 treats a confirmed first-instance annulment as final. Some routes allow an appeal; that is not modelled.</li>
 <li>Many suspensions are not court rulings (out-of-court debt settlement, creditor withdrawals). The record's status still covers those, as in v1.1.</li>
 <li>Greek first-instance rulings are not published online in a consistent way, and published copies hide the land-registry code. A real deployment needs the notary or the platform to attach the ruling to the auction record. In the demo the ruling host is the same site as the record, so the escrow trusts that one host.</li>
-<li>A ruling whose operative part prints no land-registry code moves nothing; so does one that names neither this auction's code nor its date. An auction adjourned to a new date keeps its first date in the terms, so a decision naming only the new date moves nothing (the record still decides).</li>
+<li>A ruling whose operative part prints no land-registry code moves nothing; so does one that names neither this auction's code nor its day. In Greece deposits close at 15:00 two working days before the auction (art. 959 §5 ΚΠολΔ), so a real deployment must set the auction's day as its own term. A date given only in the decision's reasons is not read, nor are some date forms (two-digit years, short month names, «18 Δεκεμβρίου του 2026», dates in words): such a decision moves nothing. An auction adjourned to a new date keeps its first date in the terms, so a decision naming only the new date moves nothing (the record still decides).</li>
+<li>A suspension the court later lifted cannot undo an auction the record shows completed, but while the auction is still open it would still refund everyone if read twice: the notary or platform must withdraw a lifted suspension from the ruling host.</li>
+<li>A second objection filed after a court ended the first is ignored: the record cannot tell it from a stale line, so the deposit is released at the normal end of the period.</li>
 <li>Conditional, partial and share-only orders move nothing: the record (or a person) decides what happens next.</li>
 <li>The Greek phrase tables are written for this demo and have not been checked against real platform wording. Look-alike letters from another script read as unclear.</li>
 <li>The held-out decisions were written by the same team as the contract; an independent set would be a stronger test.</li>
+<li>5 test GEN from abandoned Try it auctions (1 on 0xDA9A…2835, 2 on 0x01bd…52F0, 2 on 0xE719…b2BA) sit credited to temporary browser accounts whose keys were not kept; they cannot be withdrawn.</li>
 <li>Test GEN only; fictional demo; not legal advice.</li>
 </ul>
 </main>
@@ -368,7 +396,8 @@ def tests_page():
         doc = (src.split('"""')[1].strip().split("\n\n")[0].replace("\n", " ") if src.startswith('"""') else "")
         rows.append(f'<tr><td><a href="{REPO}/blob/main/tests/v2/{p.name}"><code>{p.name}</code></a></td><td data-label="Test functions">{n}</td>'
                     f'<td class="small" data-label="What it checks">{E(doc[:400])}</td></tr>')
-    audit = _git("diff", "631ff88", "HEAD", "--", "tests")
+    audit = _git("diff", "631ff88", "21dea47", "--", "tests")
+    audit2 = _git("diff", "21dea47", "HEAD", "--", "tests")
 
     def pre(d):
         out = []
@@ -388,13 +417,16 @@ def tests_page():
 <main>
 {counts}
 <h2>1. The v1.1 suite (tests/direct): unchanged</h2>
-<p>Since the accepted v1.1 (commit 717ab88) the only change to the v1.1 tests is that two files read which build to test from an environment variable, so the same tests also run against v2 and on GenVM v0.6. No assertion changed. The whole diff:</p>
+<p>Since the last v1.1 commit (717ab88, 24 Nov; its contract is identical to the one accepted on 23 Nov, only the Try it page changed) the only change to the v1.1 tests is that two files read which build to test from an environment variable, so the same tests also run against v2 and on GenVM v0.6. No assertion changed. The whole diff:</p>
 <div class="card">{pre(v11) if v11.strip() else "<p>No change.</p>"}</div>
 <h2>2. The v2 suite (tests/v2), file by file</h2>
 <div class="card"><table class="stack"><thead><tr><th>File</th><th>Test functions</th><th>What it checks</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>
 <h2>3. Tests changed or added after the audit of 7 Dec 2026</h2>
-<p>Diff of <code>tests/</code> from the audited commit (631ff88) to now: the new files <code>test_v2_audit2.py</code> (every audit fix, and a test for each of the auditor's five surviving mutants) and <code>test_v2_try2.py</code> (the Try it v2 stories rehearsed), and the existing tests adjusted to the new reading field (the auction date) and the new end-of-hold reasons.</p>
+<p>Diff of <code>tests/</code> from the audited commit (631ff88) to the second audited commit (21dea47): the new files <code>test_v2_audit2.py</code> (every audit fix, and a test for each of the auditor's five surviving mutants) and <code>test_v2_try2.py</code> (the Try it v2 stories rehearsed), and the existing tests adjusted to the new reading field (the auction date) and the new end-of-hold reasons.</p>
 <div class="card">{pre(audit)}</div>
+<h2>4. Tests changed or added after the second audit of 7 Dec 2026</h2>
+<p>Diff of <code>tests/</code> from the second audited commit (21dea47) to now: the new file <code>test_v2_audit3.py</code> (every fix of the second audit, the auditor's eight-suspension block, and tests for the auditor's three surviving mutants), the live plan rehearsed with run v2d's twelve cases, the baselines with capitals ignored, and one precedence test changed on purpose: a suspension after the record confirmed the winner now moves nothing (it used to refund everyone).</p>
+<div class="card">{pre(audit2)}</div>
 </main>
 <footer>Built by Brilliant Nodes on GenLayer. Fictional demo; test GEN only; not legal advice.</footer>
 </div></body></html>

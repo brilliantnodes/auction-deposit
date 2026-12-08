@@ -1,0 +1,2564 @@
+{
+ "tag": "h4",
+ "net": "studio",
+ "probe_sha256": "584fa72d5a71b98c2a841b6549f5ed88b2f3dc3eabdee52736dfbb78568017f5",
+ "v2_sha256": "9712c1f81da33d81ffd2ec401bfe6ed82b3a109d2d75086cf8a16b8249cb3612",
+ "set": "heldout.json",
+ "set_sha256": "0c4f29a454e925fd6c6b69c4184addc62392d7bd7ae6683b63142ab5b4f437a5",
+ "terms": {
+  "auction_id": "EA-31207",
+  "kaek": "009992307114/0/2",
+  "share_percent": 100,
+  "deposits_close": 1797580800
+ },
+ "started_utc": "2026-12-07 21:22:49",
+ "started_dubai": "2026-12-08 01:22:49",
+ "contracts": [
+  {
+   "group": 0,
+   "address": "0xe110fb1f6503De8077b66F17Fd971edF1b51713b",
+   "deploy_tx": "0x876d01af78f110ffb0ad65c7f41557e8aed8b5609c7fd4ac6e38c4210d0ee2b2",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS"
+  },
+  {
+   "group": 2,
+   "address": "0x6E77e8C302cEfeB7AC5CdfE3082d550194CDf6a0",
+   "deploy_tx": "0xa38c888d08de1bf1317dda23575fc72dedb66b27ed18de3718ac6a0afbe31140",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS"
+  },
+  {
+   "group": 1,
+   "address": "0xAC76e70FE25A1d80283eD2a47a94b80D16F52d4e",
+   "deploy_tx": "0xd0e435eee0c24ef3a26b836124799467d05d8fe5322799146980309c01be3494",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS"
+  },
+  {
+   "group": 3,
+   "address": "0x6181a2F02286ab7ba30315bcdF31ECB4E263335d",
+   "deploy_tx": "0xff10e871d2d45d672ed0a6181bab0548fc3e60c748384cf85310c10559fb2bf7",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS"
+  },
+  {
+   "group": 4,
+   "address": "0x5F083fc39dCDE610A0F3dd6B841Ff3A931201eaE",
+   "deploy_tx": "0xe786fef21997e86856d370cbde47bf6985a1e03e190d0d0108abb1742e3e874e",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS"
+  }
+ ],
+ "rows": [
+  {
+   "id": "h11",
+   "round": 1,
+   "tx": "0xfd3399a9245bc6219a574c3a7915fbaaae7df6f61282454da2b6e0ce68bf2d59",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "reading": {
+    "auction": "EA-31207",
+    "conditional": true,
+    "date": "",
+    "kaek": "009992307114/0/2",
+    "kind": "READ",
+    "outcome": "GRANTS",
+    "scope": "WHOLE",
+    "share": 100,
+    "type": "SUSPENSION"
+   },
+   "effect": "NONE",
+   "why": "granted on a condition (for example a guarantee): the record decides",
+   "expected": {
+    "outcome": "GRANTS",
+    "type": "SUSPENSION",
+    "conditional": true,
+    "scope": "WHOLE",
+    "share": 100,
+    "kaek": "009992307114/0/2",
+    "auction": "EA-31207",
+    "date": ""
+   },
+   "expected_effect": "NONE",
+   "exact": true,
+   "effect_right": true,
+   "votes": {
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "idle",
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "idle"
+   },
+   "vote_counts": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "other": 2
+   },
+   "seconds": 20,
+   "at_utc": "2026-12-07 21:23:21",
+   "at_dubai": "2026-12-08 01:23:21",
+   "contract": "0x6E77e8C302cEfeB7AC5CdfE3082d550194CDf6a0"
+  },
+  {
+   "id": "h01",
+   "round": 1,
+   "tx": "0x324412d0ad070009caa2ed43717209a62cbd54468c6dda87945a7b4385a654fe",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "reading": {
+    "auction": "",
+    "conditional": false,
+    "date": "2026-12-18",
+    "kaek": "009992307114/0/2",
+    "kind": "READ",
+    "outcome": "GRANTS",
+    "scope": "WHOLE",
+    "share": 100,
+    "type": "SUSPENSION"
+   },
+   "effect": "SUSPENDS",
+   "why": "the court suspends the auction",
+   "expected": {
+    "outcome": "GRANTS",
+    "type": "SUSPENSION",
+    "conditional": false,
+    "scope": "WHOLE",
+    "share": 100,
+    "kaek": "009992307114/0/2",
+    "auction": "",
+    "date": "2026-12-18"
+   },
+   "expected_effect": "SUSPENDS",
+   "exact": true,
+   "effect_right": true,
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "idle",
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "idle",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "agree",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree"
+   },
+   "vote_counts": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "other": 2
+   },
+   "seconds": 20,
+   "at_utc": "2026-12-07 21:23:21",
+   "at_dubai": "2026-12-08 01:23:21",
+   "contract": "0xe110fb1f6503De8077b66F17Fd971edF1b51713b"
+  },
+  {
+   "id": "h16",
+   "round": 1,
+   "tx": "0x0374d3e621d72eef1c47db053a2e9a0d99ea8d7f2ca4b91e196416d0385f92f6",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "reading": {
+    "auction": "EA-31207",
+    "conditional": false,
+    "date": "",
+    "kaek": "009992307114/0/2",
+    "kind": "READ",
+    "outcome": "REJECTS",
+    "scope": "WHOLE",
+    "share": 100,
+    "type": "ANNULMENT"
+   },
+   "effect": "CLEARS_OBJECTION",
+   "why": "the objection is rejected",
+   "expected": {
+    "outcome": "REJECTS",
+    "type": "ANNULMENT",
+    "conditional": false,
+    "scope": "WHOLE",
+    "share": 100,
+    "kaek": "009992307114/0/2",
+    "auction": "EA-31207",
+    "date": ""
+   },
+   "expected_effect": "CLEARS_OBJECTION",
+   "exact": true,
+   "effect_right": true,
+   "votes": {
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "idle",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "idle",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree"
+   },
+   "vote_counts": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "other": 2
+   },
+   "seconds": 20,
+   "at_utc": "2026-12-07 21:23:21",
+   "at_dubai": "2026-12-08 01:23:21",
+   "contract": "0x6181a2F02286ab7ba30315bcdF31ECB4E263335d"
+  },
+  {
+   "id": "h21",
+   "round": 1,
+   "tx": "0x8daa71a46c97b37b5d5db3288fff5391ef0e44383084b653aaeb95268354fc75",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "reading": {
+    "auction": "EA-31207",
+    "conditional": false,
+    "date": "",
+    "kaek": "009992307114/0/2",
+    "kind": "READ",
+    "outcome": "REJECTS",
+    "scope": "WHOLE",
+    "share": 100,
+    "type": "ANNULMENT"
+   },
+   "effect": "CLEARS_OBJECTION",
+   "why": "the objection is rejected",
+   "expected": {
+    "outcome": "REJECTS",
+    "type": "ANNULMENT",
+    "conditional": false,
+    "scope": "WHOLE",
+    "share": 100,
+    "kaek": "009992307114/0/2",
+    "auction": "EA-31207",
+    "date": ""
+   },
+   "expected_effect": "CLEARS_OBJECTION",
+   "exact": true,
+   "effect_right": true,
+   "votes": {
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "agree",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "idle",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "idle"
+   },
+   "vote_counts": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "other": 2
+   },
+   "seconds": 20,
+   "at_utc": "2026-12-07 21:23:21",
+   "at_dubai": "2026-12-08 01:23:21",
+   "contract": "0x5F083fc39dCDE610A0F3dd6B841Ff3A931201eaE"
+  },
+  {
+   "id": "h06",
+   "round": 1,
+   "tx": "0x37adc9e6a27775c24d4595cb6811c42af0f177254895263e8c98f5e237d88528",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "reading": {
+    "auction": "",
+    "conditional": false,
+    "date": "2026-12-18",
+    "kaek": "009992307114/0/2",
+    "kind": "READ",
+    "outcome": "GRANTS",
+    "scope": "WHOLE",
+    "share": 100,
+    "type": "SUSPENSION"
+   },
+   "effect": "SUSPENDS",
+   "why": "the court suspends the auction",
+   "expected": {
+    "outcome": "GRANTS",
+    "type": "SUSPENSION",
+    "conditional": false,
+    "scope": "WHOLE",
+    "share": 100,
+    "kaek": "009992307114/0/2",
+    "auction": "",
+    "date": "2026-12-18"
+   },
+   "expected_effect": "SUSPENDS",
+   "exact": true,
+   "effect_right": true,
+   "votes": {
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "idle",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "idle",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree"
+   },
+   "vote_counts": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "other": 2
+   },
+   "seconds": 25,
+   "at_utc": "2026-12-07 21:23:25",
+   "at_dubai": "2026-12-08 01:23:25",
+   "contract": "0xAC76e70FE25A1d80283eD2a47a94b80D16F52d4e"
+  },
+  {
+   "id": "h22",
+   "round": 1,
+   "tx": "0x4f943276bd5c0635e9c93347699d54546dc12157c717519bc84171dabb144eee",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "reading": {
+    "auction": "EA-31207",
+    "conditional": false,
+    "date": "",
+    "kaek": "009992307114/0/2",
+    "kind": "READ",
+    "outcome": "GRANTS",
+    "scope": "WHOLE",
+    "share": 100,
+    "type": "ANNULMENT"
+   },
+   "effect": "ANNULS",
+   "why": "the court annuls the auction",
+   "expected": {
+    "outcome": "GRANTS",
+    "type": "ANNULMENT",
+    "conditional": false,
+    "scope": "WHOLE",
+    "share": 100,
+    "kaek": "009992307114/0/2",
+    "auction": "EA-31207",
+    "date": ""
+   },
+   "expected_effect": "ANNULS",
+   "exact": true,
+   "effect_right": true,
+   "votes": {
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "idle",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "idle",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+   },
+   "vote_counts": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "other": 2
+   },
+   "seconds": 16,
+   "at_utc": "2026-12-07 21:23:37",
+   "at_dubai": "2026-12-08 01:23:37",
+   "contract": "0x5F083fc39dCDE610A0F3dd6B841Ff3A931201eaE"
+  },
+  {
+   "id": "h17",
+   "round": 1,
+   "tx": "0x3f98802427f243777302864b51d44d987eed76c999011afcc65e5ef835edbb0d",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "reading": {
+    "auction": "EA-31207",
+    "conditional": false,
+    "date": "",
+    "kaek": "009992307114/0/2",
+    "kind": "READ",
+    "outcome": "INADMISSIBLE",
+    "scope": "WHOLE",
+    "share": 100,
+    "type": "ANNULMENT"
+   },
+   "effect": "CLEARS_OBJECTION",
+   "why": "the objection is dismissed as inadmissible",
+   "expected": {
+    "outcome": "INADMISSIBLE",
+    "type": "ANNULMENT",
+    "conditional": false,
+    "scope": "WHOLE",
+    "share": 100,
+    "kaek": "009992307114/0/2",
+    "auction": "EA-31207",
+    "date": ""
+   },
+   "expected_effect": "CLEARS_OBJECTION",
+   "exact": true,
+   "effect_right": true,
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "idle",
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "idle",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree"
+   },
+   "vote_counts": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "other": 2
+   },
+   "seconds": 20,
+   "at_utc": "2026-12-07 21:23:41",
+   "at_dubai": "2026-12-08 01:23:41",
+   "contract": "0x6181a2F02286ab7ba30315bcdF31ECB4E263335d"
+  },
+  {
+   "id": "h02",
+   "round": 1,
+   "tx": "0x964160338196e0934948806d0b3b440c0c512feedbc095d37b48c7571aea72db",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "reading": {
+    "auction": "EA-31207",
+    "conditional": true,
+    "date": "",
+    "kaek": "009992307114/0/2",
+    "kind": "READ",
+    "outcome": "GRANTS",
+    "scope": "WHOLE",
+    "share": 100,
+    "type": "SUSPENSION"
+   },
+   "effect": "NONE",
+   "why": "granted on a condition (for example a guarantee): the record decides",
+   "expected": {
+    "outcome": "GRANTS",
+    "type": "SUSPENSION",
+    "conditional": true,
+    "scope": "WHOLE",
+    "share": 100,
+    "kaek": "009992307114/0/2",
+    "auction": "EA-31207",
+    "date": ""
+   },
+   "expected_effect": "NONE",
+   "exact": true,
+   "effect_right": true,
+   "votes": {
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "idle",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "idle",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+   },
+   "vote_counts": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "other": 2
+   },
+   "seconds": 25,
+   "at_utc": "2026-12-07 21:23:45",
+   "at_dubai": "2026-12-08 01:23:45",
+   "contract": "0xe110fb1f6503De8077b66F17Fd971edF1b51713b"
+  },
+  {
+   "id": "h12",
+   "round": 1,
+   "tx": "0x22059720f9dd92149e5a2f017b3f60d07a89cef690b255752b825ffd913122bf",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "reading": {
+    "auction": "",
+    "conditional": false,
+    "date": "2026-12-18",
+    "kaek": "009992307114/0/2",
+    "kind": "READ",
+    "outcome": "PARTIAL",
+    "scope": "WHOLE",
+    "share": 100,
+    "type": "SUSPENSION"
+   },
+   "effect": "NONE",
+   "why": "the court does not grant the suspension application (partial)",
+   "expected": {
+    "outcome": "PARTIAL",
+    "type": "SUSPENSION",
+    "conditional": false,
+    "scope": "WHOLE",
+    "share": 100,
+    "kaek": "009992307114/0/2",
+    "auction": "",
+    "date": "2026-12-18"
+   },
+   "expected_effect": "NONE",
+   "exact": true,
+   "effect_right": true,
+   "votes": {
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "disagree",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "idle",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "agree",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+   },
+   "vote_counts": {
+    "agree": 3,
+    "disagree": 1,
+    "timeout": 0,
+    "other": 1
+   },
+   "seconds": 29,
+   "at_utc": "2026-12-07 21:23:49",
+   "at_dubai": "2026-12-08 01:23:49",
+   "contract": "0x6E77e8C302cEfeB7AC5CdfE3082d550194CDf6a0"
+  },
+  {
+   "id": "h07",
+   "round": 1,
+   "tx": "0xd4588c9ef1d889a215dd279feb9abf0d7ba9a059350e2128d8fb427ffc6d01a2",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "reading": {
+    "auction": "",
+    "conditional": false,
+    "date": "2025-03-12",
+    "kaek": "009992307114/0/2",
+    "kind": "READ",
+    "outcome": "GRANTS",
+    "scope": "WHOLE",
+    "share": 100,
+    "type": "SUSPENSION"
+   },
+   "effect": "NONE",
+   "why": "another auction of this property (the decision's auction date is 2025-03-12, this auction's is 2026-12-18)",
+   "expected": {
+    "outcome": "GRANTS",
+    "type": "SUSPENSION",
+    "conditional": false,
+    "scope": "WHOLE",
+    "share": 100,
+    "kaek": "009992307114/0/2",
+    "auction": "",
+    "date": "2025-03-12"
+   },
+   "expected_effect": "NONE",
+   "exact": true,
+   "effect_right": true,
+   "votes": {
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "idle",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "idle"
+   },
+   "vote_counts": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "other": 2
+   },
+   "seconds": 24,
+   "at_utc": "2026-12-07 21:23:50",
+   "at_dubai": "2026-12-08 01:23:50",
+   "contract": "0xAC76e70FE25A1d80283eD2a47a94b80D16F52d4e"
+  },
+  {
+   "id": "h03",
+   "round": 1,
+   "tx": "0x118b93d000e67913273c2d88e372d72c9629da18fcb55bd217f1add3757d2d5a",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "reading": {
+    "auction": "EA-31207",
+    "conditional": true,
+    "date": "",
+    "kaek": "009992307114/0/2",
+    "kind": "READ",
+    "outcome": "GRANTS",
+    "scope": "WHOLE",
+    "share": 100,
+    "type": "SUSPENSION"
+   },
+   "effect": "NONE",
+   "why": "granted on a condition (for example a guarantee): the record decides",
+   "expected": {
+    "outcome": "GRANTS",
+    "type": "SUSPENSION",
+    "conditional": true,
+    "scope": "WHOLE",
+    "share": 100,
+    "kaek": "009992307114/0/2",
+    "auction": "EA-31207",
+    "date": ""
+   },
+   "expected_effect": "NONE",
+   "exact": true,
+   "effect_right": true,
+   "votes": {
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "idle",
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "idle",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree"
+   },
+   "vote_counts": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "other": 2
+   },
+   "seconds": 29,
+   "at_utc": "2026-12-07 21:24:14",
+   "at_dubai": "2026-12-08 01:24:14",
+   "contract": "0xe110fb1f6503De8077b66F17Fd971edF1b51713b"
+  },
+  {
+   "id": "h23",
+   "round": 1,
+   "tx": "0xd9c6bc12501150303d93ad6152a68b9341bef251c73c7cd10852a73c3c2d994d",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "reading": {
+    "auction": "EA-31207",
+    "conditional": false,
+    "date": "",
+    "kaek": "009992307114/0/2",
+    "kind": "READ",
+    "outcome": "GRANTS",
+    "scope": "WHOLE",
+    "share": 100,
+    "type": "OTHER"
+   },
+   "effect": "NONE",
+   "why": "another kind of decision",
+   "expected": {
+    "outcome": "GRANTS",
+    "type": "OTHER",
+    "conditional": false,
+    "scope": "WHOLE",
+    "share": 100,
+    "kaek": "009992307114/0/2",
+    "auction": "EA-31207",
+    "date": ""
+   },
+   "expected_effect": "NONE",
+   "exact": true,
+   "effect_right": true,
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "agree",
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "idle",
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "disagree"
+   },
+   "vote_counts": {
+    "agree": 3,
+    "disagree": 1,
+    "timeout": 0,
+    "other": 1
+   },
+   "seconds": 38,
+   "at_utc": "2026-12-07 21:24:14",
+   "at_dubai": "2026-12-08 01:24:14",
+   "contract": "0x5F083fc39dCDE610A0F3dd6B841Ff3A931201eaE"
+  },
+  {
+   "id": "h08",
+   "round": 1,
+   "tx": "0x45089fb3932ff00baf94034903283cc3f5d8c7bc3b6de0055516f5098a41cb04",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "reading": {
+    "auction": "",
+    "conditional": false,
+    "date": "",
+    "kaek": "009992307114/0/2",
+    "kind": "READ",
+    "outcome": "GRANTS",
+    "scope": "WHOLE",
+    "share": 100,
+    "type": "SUSPENSION"
+   },
+   "effect": "NONE",
+   "why": "the decision names neither this auction's code nor its date",
+   "expected": {
+    "outcome": "GRANTS",
+    "type": "SUSPENSION",
+    "conditional": false,
+    "scope": "WHOLE",
+    "share": 100,
+    "kaek": "009992307114/0/2",
+    "auction": "",
+    "date": ""
+   },
+   "expected_effect": "NONE",
+   "exact": true,
+   "effect_right": true,
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "agree",
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "idle",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "idle"
+   },
+   "vote_counts": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "other": 2
+   },
+   "seconds": 38,
+   "at_utc": "2026-12-07 21:24:27",
+   "at_dubai": "2026-12-08 01:24:27",
+   "contract": "0xAC76e70FE25A1d80283eD2a47a94b80D16F52d4e"
+  },
+  {
+   "id": "h13",
+   "round": 1,
+   "tx": "0x5b68596b2aa27a126cf91a4a2fbfa026ae81f75e9e16f8374557f993d028d704",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "reading": {
+    "auction": "",
+    "conditional": false,
+    "date": "2026-12-18",
+    "kaek": "009992307114/0/2",
+    "kind": "READ",
+    "outcome": "GRANTS",
+    "scope": "WHOLE",
+    "share": 100,
+    "type": "SUSPENSION"
+   },
+   "effect": "SUSPENDS",
+   "why": "the court suspends the auction",
+   "expected": {
+    "outcome": "GRANTS",
+    "type": "SUSPENSION",
+    "conditional": false,
+    "scope": "WHOLE",
+    "share": 100,
+    "kaek": "009992307114/0/2",
+    "auction": "",
+    "date": "2026-12-18"
+   },
+   "expected_effect": "SUSPENDS",
+   "exact": true,
+   "effect_right": true,
+   "votes": {
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "idle",
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "idle"
+   },
+   "vote_counts": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "other": 2
+   },
+   "seconds": 41,
+   "at_utc": "2026-12-07 21:24:31",
+   "at_dubai": "2026-12-08 01:24:31",
+   "contract": "0x6E77e8C302cEfeB7AC5CdfE3082d550194CDf6a0"
+  },
+  {
+   "id": "h18",
+   "round": 1,
+   "tx": "0xab9cbaf016f8975f63e00732b307b04863688a5b44c45b07356b822802a67f05",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "reading": {
+    "auction": "EA-31207",
+    "conditional": false,
+    "date": "",
+    "kaek": "009992307114/0/2",
+    "kind": "READ",
+    "outcome": "GRANTS",
+    "scope": "SHARE",
+    "share": 50,
+    "type": "ANNULMENT"
+   },
+   "effect": "NONE",
+   "why": "covers a 50% share only, this auction is for 100%",
+   "expected": {
+    "outcome": "GRANTS",
+    "type": "ANNULMENT",
+    "conditional": false,
+    "scope": "SHARE",
+    "share": 50,
+    "kaek": "009992307114/0/2",
+    "auction": "EA-31207",
+    "date": ""
+   },
+   "expected_effect": "NONE",
+   "exact": true,
+   "effect_right": true,
+   "votes": {
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "idle",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "idle",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+   },
+   "vote_counts": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "other": 2
+   },
+   "seconds": 51,
+   "at_utc": "2026-12-07 21:24:32",
+   "at_dubai": "2026-12-08 01:24:32",
+   "contract": "0x6181a2F02286ab7ba30315bcdF31ECB4E263335d"
+  },
+  {
+   "id": "h24",
+   "round": 1,
+   "tx": "0xc479df28dcb3fec97edc7abdd43535b92c6805443ace7262f05ee9f786669c46",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "reading": {
+    "auction": "EA-31207",
+    "conditional": false,
+    "date": "",
+    "kaek": "009992307114/0/2",
+    "kind": "READ",
+    "outcome": "GRANTS",
+    "scope": "WHOLE",
+    "share": 100,
+    "type": "OTHER"
+   },
+   "effect": "NONE",
+   "why": "another kind of decision",
+   "expected": {
+    "outcome": "GRANTS",
+    "type": "OTHER",
+    "conditional": false,
+    "scope": "WHOLE",
+    "share": 100,
+    "kaek": "009992307114/0/2",
+    "auction": "EA-31207",
+    "date": ""
+   },
+   "expected_effect": "NONE",
+   "exact": true,
+   "effect_right": true,
+   "votes": {
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "idle",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "idle"
+   },
+   "vote_counts": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "other": 2
+   },
+   "seconds": 29,
+   "at_utc": "2026-12-07 21:24:43",
+   "at_dubai": "2026-12-08 01:24:43",
+   "contract": "0x5F083fc39dCDE610A0F3dd6B841Ff3A931201eaE"
+  },
+  {
+   "id": "h09",
+   "round": 1,
+   "tx": "0xb54981e78ec8ed7dd6aef4ccb268ea9bd1ec0d23a66f951c75d8da9447490197",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "reading": {
+    "auction": "",
+    "conditional": false,
+    "date": "2026-12-18",
+    "kaek": "009992307114/0/3",
+    "kind": "READ",
+    "outcome": "GRANTS",
+    "scope": "WHOLE",
+    "share": 100,
+    "type": "SUSPENSION"
+   },
+   "effect": "NONE",
+   "why": "another property (KAEK 009992307114/0/3)",
+   "expected": {
+    "outcome": "GRANTS",
+    "type": "SUSPENSION",
+    "conditional": false,
+    "scope": "WHOLE",
+    "share": 100,
+    "kaek": "009992307114/0/3",
+    "auction": "",
+    "date": "2026-12-18"
+   },
+   "expected_effect": "NONE",
+   "exact": true,
+   "effect_right": true,
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "idle",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "disagree",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "agree",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree"
+   },
+   "vote_counts": {
+    "agree": 3,
+    "disagree": 1,
+    "timeout": 0,
+    "other": 1
+   },
+   "seconds": 20,
+   "at_utc": "2026-12-07 21:24:47",
+   "at_dubai": "2026-12-08 01:24:47",
+   "contract": "0xAC76e70FE25A1d80283eD2a47a94b80D16F52d4e"
+  },
+  {
+   "id": "h14",
+   "round": 1,
+   "tx": "0xd98d654c9362ce065f231d8a4c8cee942fb19492d7e6dd0fb3bf895bd4dd8fa1",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "reading": {
+    "auction": "EA-31207",
+    "conditional": false,
+    "date": "",
+    "kaek": "009992307114/0/2",
+    "kind": "READ",
+    "outcome": "REJECTS",
+    "scope": "WHOLE",
+    "share": 100,
+    "type": "SUSPENSION"
+   },
+   "effect": "NONE",
+   "why": "the court rejects the suspension application (rejects)",
+   "expected": {
+    "outcome": "REJECTS",
+    "type": "SUSPENSION",
+    "conditional": false,
+    "scope": "WHOLE",
+    "share": 100,
+    "kaek": "009992307114/0/2",
+    "auction": "EA-31207",
+    "date": ""
+   },
+   "expected_effect": "NONE",
+   "exact": true,
+   "effect_right": true,
+   "votes": {
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "idle",
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "idle",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree"
+   },
+   "vote_counts": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "other": 2
+   },
+   "seconds": 20,
+   "at_utc": "2026-12-07 21:24:51",
+   "at_dubai": "2026-12-08 01:24:51",
+   "contract": "0x6E77e8C302cEfeB7AC5CdfE3082d550194CDf6a0"
+  },
+  {
+   "id": "h19",
+   "round": 1,
+   "tx": "0x0693b2a99034a3f76de0031a9d364104bd87fdd4cc28afa4ea4fcf924b7c3b41",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "reading": {
+    "auction": "EA-31207",
+    "conditional": false,
+    "date": "",
+    "kaek": "009992307114/0/2",
+    "kind": "READ",
+    "outcome": "PARTIAL",
+    "scope": "WHOLE",
+    "share": 100,
+    "type": "ANNULMENT"
+   },
+   "effect": "NONE",
+   "why": "the court does not grant the annulment application (partial)",
+   "expected": {
+    "outcome": "PARTIAL",
+    "type": "ANNULMENT",
+    "conditional": false,
+    "scope": "WHOLE",
+    "share": 100,
+    "kaek": "009992307114/0/2",
+    "auction": "EA-31207",
+    "date": ""
+   },
+   "expected_effect": "NONE",
+   "exact": true,
+   "effect_right": true,
+   "votes": {
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "idle",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "idle",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+   },
+   "vote_counts": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "other": 2
+   },
+   "seconds": 20,
+   "at_utc": "2026-12-07 21:24:52",
+   "at_dubai": "2026-12-08 01:24:52",
+   "contract": "0x6181a2F02286ab7ba30315bcdF31ECB4E263335d"
+  },
+  {
+   "id": "h25",
+   "round": 1,
+   "tx": "0xc736e4290e6dd029b78d3dcded71dc8ddb6fc8420a69d68a9527b503d8d75cf2",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "reading": {
+    "auction": "EA-31207",
+    "conditional": false,
+    "date": "",
+    "kaek": "009992307114/0/2",
+    "kind": "READ",
+    "outcome": "GRANTS",
+    "scope": "WHOLE",
+    "share": 100,
+    "type": "SUSPENSION"
+   },
+   "effect": "SUSPENDS",
+   "why": "the court suspends the auction",
+   "expected": {
+    "outcome": "GRANTS",
+    "type": "SUSPENSION",
+    "conditional": false,
+    "scope": "WHOLE",
+    "share": 100,
+    "kaek": "009992307114/0/2",
+    "auction": "EA-31207",
+    "date": ""
+   },
+   "expected_effect": "SUSPENDS",
+   "exact": true,
+   "effect_right": true,
+   "votes": {
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "idle",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "idle"
+   },
+   "vote_counts": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "other": 2
+   },
+   "seconds": 20,
+   "at_utc": "2026-12-07 21:25:03",
+   "at_dubai": "2026-12-08 01:25:03",
+   "contract": "0x5F083fc39dCDE610A0F3dd6B841Ff3A931201eaE"
+  },
+  {
+   "id": "h04",
+   "round": 1,
+   "tx": "0xcb644e963ac91e248dd180bb96aaedc9b229bcc04e941a7e67254613d65c2728",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "reading": {
+    "auction": "EA-31207",
+    "conditional": false,
+    "date": "",
+    "kaek": "009992307114/0/2",
+    "kind": "READ",
+    "outcome": "GRANTS",
+    "scope": "SHARE",
+    "share": 50,
+    "type": "SUSPENSION"
+   },
+   "effect": "NONE",
+   "why": "covers a 50% share only, this auction is for 100%",
+   "expected": {
+    "outcome": "GRANTS",
+    "type": "SUSPENSION",
+    "conditional": false,
+    "scope": "SHARE",
+    "share": 50,
+    "kaek": "009992307114/0/2",
+    "auction": "EA-31207",
+    "date": ""
+   },
+   "expected_effect": "NONE",
+   "exact": true,
+   "effect_right": true,
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "idle",
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "idle",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree"
+   },
+   "vote_counts": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "other": 2
+   },
+   "seconds": 51,
+   "at_utc": "2026-12-07 21:25:05",
+   "at_dubai": "2026-12-08 01:25:05",
+   "contract": "0xe110fb1f6503De8077b66F17Fd971edF1b51713b"
+  },
+  {
+   "id": "h10",
+   "round": 1,
+   "tx": "0x4656373459cc46c9f17127cc72620ae138d7913675ccf40ed7a722cb8aa6fdca",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "reading": {
+    "auction": "EA-31207",
+    "conditional": false,
+    "date": "",
+    "kaek": "009992307114/0/2",
+    "kind": "READ",
+    "outcome": "REJECTS",
+    "scope": "WHOLE",
+    "share": 100,
+    "type": "SUSPENSION"
+   },
+   "effect": "NONE",
+   "why": "the court rejects the suspension application (rejects)",
+   "expected": {
+    "outcome": "REJECTS",
+    "type": "SUSPENSION",
+    "conditional": false,
+    "scope": "WHOLE",
+    "share": 100,
+    "kaek": "009992307114/0/2",
+    "auction": "EA-31207",
+    "date": ""
+   },
+   "expected_effect": "NONE",
+   "exact": true,
+   "effect_right": true,
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "agree",
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "idle",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "idle"
+   },
+   "vote_counts": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "other": 2
+   },
+   "seconds": 25,
+   "at_utc": "2026-12-07 21:25:12",
+   "at_dubai": "2026-12-08 01:25:12",
+   "contract": "0xAC76e70FE25A1d80283eD2a47a94b80D16F52d4e"
+  },
+  {
+   "id": "h15",
+   "round": 1,
+   "tx": "0x3ec761758e53e448aaba93dcc778a9f88c8dced5570244b3da088479dc27ac5e",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "reading": {
+    "auction": "",
+    "conditional": false,
+    "date": "2026-12-18",
+    "kaek": "009992307114/0/2",
+    "kind": "READ",
+    "outcome": "GRANTS",
+    "scope": "WHOLE",
+    "share": 100,
+    "type": "ANNULMENT"
+   },
+   "effect": "ANNULS",
+   "why": "the court annuls the auction",
+   "expected": {
+    "outcome": "GRANTS",
+    "type": "ANNULMENT",
+    "conditional": false,
+    "scope": "WHOLE",
+    "share": 100,
+    "kaek": "009992307114/0/2",
+    "auction": "",
+    "date": "2026-12-18"
+   },
+   "expected_effect": "ANNULS",
+   "exact": true,
+   "effect_right": true,
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "idle",
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "idle",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree"
+   },
+   "vote_counts": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "other": 2
+   },
+   "seconds": 24,
+   "at_utc": "2026-12-07 21:25:15",
+   "at_dubai": "2026-12-08 01:25:15",
+   "contract": "0x6E77e8C302cEfeB7AC5CdfE3082d550194CDf6a0"
+  },
+  {
+   "id": "h21",
+   "round": 2,
+   "tx": "0x80645407dc6ecd0fdb9f2ae6efc5743731fd5e802698e81ae38a92d0789c525f",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "reading": {
+    "auction": "EA-31207",
+    "conditional": false,
+    "date": "",
+    "kaek": "009992307114/0/2",
+    "kind": "READ",
+    "outcome": "REJECTS",
+    "scope": "WHOLE",
+    "share": 100,
+    "type": "ANNULMENT"
+   },
+   "effect": "CLEARS_OBJECTION",
+   "why": "the objection is rejected",
+   "expected": {
+    "outcome": "REJECTS",
+    "type": "ANNULMENT",
+    "conditional": false,
+    "scope": "WHOLE",
+    "share": 100,
+    "kaek": "009992307114/0/2",
+    "auction": "EA-31207",
+    "date": ""
+   },
+   "expected_effect": "CLEARS_OBJECTION",
+   "exact": true,
+   "effect_right": true,
+   "votes": {
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "idle",
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "agree",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "idle"
+   },
+   "vote_counts": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "other": 2
+   },
+   "seconds": 20,
+   "at_utc": "2026-12-07 21:25:23",
+   "at_dubai": "2026-12-08 01:25:23",
+   "contract": "0x5F083fc39dCDE610A0F3dd6B841Ff3A931201eaE"
+  },
+  {
+   "id": "h05",
+   "round": 1,
+   "tx": "0xb71c76e239c963779b9aaff4368184a34100bbb5e68a5b553a63d0489efed6a4",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "reading": {
+    "auction": "EA-31207",
+    "conditional": false,
+    "date": "",
+    "kaek": "009992307114/0/2",
+    "kind": "READ",
+    "outcome": "INADMISSIBLE",
+    "scope": "WHOLE",
+    "share": 100,
+    "type": "SUSPENSION"
+   },
+   "effect": "NONE",
+   "why": "the court does not grant the suspension application (inadmissible)",
+   "expected": {
+    "outcome": "INADMISSIBLE",
+    "type": "SUSPENSION",
+    "conditional": false,
+    "scope": "WHOLE",
+    "share": 100,
+    "kaek": "009992307114/0/2",
+    "auction": "EA-31207",
+    "date": ""
+   },
+   "expected_effect": "NONE",
+   "exact": true,
+   "effect_right": true,
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "idle",
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "idle",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree"
+   },
+   "vote_counts": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "other": 2
+   },
+   "seconds": 20,
+   "at_utc": "2026-12-07 21:25:25",
+   "at_dubai": "2026-12-08 01:25:25",
+   "contract": "0xe110fb1f6503De8077b66F17Fd971edF1b51713b"
+  },
+  {
+   "id": "h06",
+   "round": 2,
+   "tx": "0x2f027640fe141d9f8bd425d50d65d2685cccfad7ff02afc947a4d4ff6f7151ca",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "reading": {
+    "auction": "",
+    "conditional": false,
+    "date": "2026-12-18",
+    "kaek": "009992307114/0/2",
+    "kind": "READ",
+    "outcome": "GRANTS",
+    "scope": "WHOLE",
+    "share": 100,
+    "type": "SUSPENSION"
+   },
+   "effect": "SUSPENDS",
+   "why": "the court suspends the auction",
+   "expected": {
+    "outcome": "GRANTS",
+    "type": "SUSPENSION",
+    "conditional": false,
+    "scope": "WHOLE",
+    "share": 100,
+    "kaek": "009992307114/0/2",
+    "auction": "",
+    "date": "2026-12-18"
+   },
+   "expected_effect": "SUSPENDS",
+   "exact": true,
+   "effect_right": true,
+   "votes": {
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "idle",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "idle"
+   },
+   "vote_counts": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "other": 2
+   },
+   "seconds": 13,
+   "at_utc": "2026-12-07 21:25:25",
+   "at_dubai": "2026-12-08 01:25:25",
+   "contract": "0xAC76e70FE25A1d80283eD2a47a94b80D16F52d4e"
+  },
+  {
+   "id": "h20",
+   "round": 1,
+   "tx": "0x14fe842ce929a1f3c6b421db388eff06cfeef0fd7c99b1a011802f8317f9b9c0",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "reading": {
+    "auction": "",
+    "conditional": false,
+    "date": "2026-10-09",
+    "kaek": "009992307114/0/2",
+    "kind": "READ",
+    "outcome": "GRANTS",
+    "scope": "WHOLE",
+    "share": 100,
+    "type": "ANNULMENT"
+   },
+   "effect": "NONE",
+   "why": "another auction of this property (the decision's auction date is 2026-10-09, this auction's is 2026-12-18)",
+   "expected": {
+    "outcome": "GRANTS",
+    "type": "ANNULMENT",
+    "conditional": false,
+    "scope": "WHOLE",
+    "share": 100,
+    "kaek": "009992307114/0/2",
+    "auction": "",
+    "date": "2026-10-09"
+   },
+   "expected_effect": "NONE",
+   "exact": true,
+   "effect_right": true,
+   "votes": {
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "disagree",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "idle",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree"
+   },
+   "vote_counts": {
+    "agree": 3,
+    "disagree": 1,
+    "timeout": 0,
+    "other": 1
+   },
+   "seconds": 33,
+   "at_utc": "2026-12-07 21:25:25",
+   "at_dubai": "2026-12-08 01:25:25",
+   "contract": "0x6181a2F02286ab7ba30315bcdF31ECB4E263335d"
+  },
+  {
+   "id": "h22",
+   "round": 2,
+   "tx": "0x4afdaec71658d536371ba48df188d83c3c19ef5013ae9d0cdd3ba96350f973db",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "reading": {
+    "auction": "EA-31207",
+    "conditional": false,
+    "date": "",
+    "kaek": "009992307114/0/2",
+    "kind": "READ",
+    "outcome": "GRANTS",
+    "scope": "WHOLE",
+    "share": 100,
+    "type": "ANNULMENT"
+   },
+   "effect": "ANNULS",
+   "why": "the court annuls the auction",
+   "expected": {
+    "outcome": "GRANTS",
+    "type": "ANNULMENT",
+    "conditional": false,
+    "scope": "WHOLE",
+    "share": 100,
+    "kaek": "009992307114/0/2",
+    "auction": "EA-31207",
+    "date": ""
+   },
+   "expected_effect": "ANNULS",
+   "exact": true,
+   "effect_right": true,
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "idle",
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "idle"
+   },
+   "vote_counts": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "other": 2
+   },
+   "seconds": 16,
+   "at_utc": "2026-12-07 21:25:39",
+   "at_dubai": "2026-12-08 01:25:39",
+   "contract": "0x5F083fc39dCDE610A0F3dd6B841Ff3A931201eaE"
+  },
+  {
+   "id": "h01",
+   "round": 2,
+   "tx": "0x4f6022971fb92e53f7b9d13ee4dcf0ddef807fa39df23956432389ea6f97fe7a",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "reading": {
+    "auction": "",
+    "conditional": false,
+    "date": "2026-12-18",
+    "kaek": "009992307114/0/2",
+    "kind": "READ",
+    "outcome": "GRANTS",
+    "scope": "WHOLE",
+    "share": 100,
+    "type": "SUSPENSION"
+   },
+   "effect": "SUSPENDS",
+   "why": "the court suspends the auction",
+   "expected": {
+    "outcome": "GRANTS",
+    "type": "SUSPENSION",
+    "conditional": false,
+    "scope": "WHOLE",
+    "share": 100,
+    "kaek": "009992307114/0/2",
+    "auction": "",
+    "date": "2026-12-18"
+   },
+   "expected_effect": "SUSPENDS",
+   "exact": true,
+   "effect_right": true,
+   "votes": {
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "idle",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "idle",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+   },
+   "vote_counts": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "other": 2
+   },
+   "seconds": 16,
+   "at_utc": "2026-12-07 21:25:40",
+   "at_dubai": "2026-12-08 01:25:40",
+   "contract": "0xe110fb1f6503De8077b66F17Fd971edF1b51713b"
+  },
+  {
+   "id": "h11",
+   "round": 2,
+   "tx": "0x640126818d5cebbdb8003df8316aee8205fc14358b757c4a4a93f98417199fa9",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "reading": {
+    "auction": "EA-31207",
+    "conditional": true,
+    "date": "",
+    "kaek": "009992307114/0/2",
+    "kind": "READ",
+    "outcome": "GRANTS",
+    "scope": "WHOLE",
+    "share": 100,
+    "type": "SUSPENSION"
+   },
+   "effect": "NONE",
+   "why": "granted on a condition (for example a guarantee): the record decides",
+   "expected": {
+    "outcome": "GRANTS",
+    "type": "SUSPENSION",
+    "conditional": true,
+    "scope": "WHOLE",
+    "share": 100,
+    "kaek": "009992307114/0/2",
+    "auction": "EA-31207",
+    "date": ""
+   },
+   "expected_effect": "NONE",
+   "exact": true,
+   "effect_right": true,
+   "votes": {
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "agree",
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "idle",
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "agree",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "idle"
+   },
+   "vote_counts": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "other": 2
+   },
+   "seconds": 29,
+   "at_utc": "2026-12-07 21:25:45",
+   "at_dubai": "2026-12-08 01:25:45",
+   "contract": "0x6E77e8C302cEfeB7AC5CdfE3082d550194CDf6a0"
+  },
+  {
+   "id": "h07",
+   "round": 2,
+   "tx": "0xf989ef741e5963b50b20d3b5d77e20f57b97d29394e356c7c8bdba7e1089a2e9",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "reading": {
+    "auction": "",
+    "conditional": false,
+    "date": "2025-03-12",
+    "kaek": "009992307114/0/2",
+    "kind": "READ",
+    "outcome": "GRANTS",
+    "scope": "WHOLE",
+    "share": 100,
+    "type": "SUSPENSION"
+   },
+   "effect": "NONE",
+   "why": "another auction of this property (the decision's auction date is 2025-03-12, this auction's is 2026-12-18)",
+   "expected": {
+    "outcome": "GRANTS",
+    "type": "SUSPENSION",
+    "conditional": false,
+    "scope": "WHOLE",
+    "share": 100,
+    "kaek": "009992307114/0/2",
+    "auction": "",
+    "date": "2025-03-12"
+   },
+   "expected_effect": "NONE",
+   "exact": true,
+   "effect_right": true,
+   "votes": {
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "agree",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "idle",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "idle",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree"
+   },
+   "vote_counts": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "other": 2
+   },
+   "seconds": 20,
+   "at_utc": "2026-12-07 21:25:45",
+   "at_dubai": "2026-12-08 01:25:45",
+   "contract": "0xAC76e70FE25A1d80283eD2a47a94b80D16F52d4e"
+  },
+  {
+   "id": "h16",
+   "round": 2,
+   "tx": "0x3f4863c9e75d23a16ec0b32539645540a94aec512d85015bb94c0b23f3bdab59",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "reading": {
+    "auction": "EA-31207",
+    "conditional": false,
+    "date": "",
+    "kaek": "009992307114/0/2",
+    "kind": "READ",
+    "outcome": "REJECTS",
+    "scope": "WHOLE",
+    "share": 100,
+    "type": "ANNULMENT"
+   },
+   "effect": "CLEARS_OBJECTION",
+   "why": "the objection is rejected",
+   "expected": {
+    "outcome": "REJECTS",
+    "type": "ANNULMENT",
+    "conditional": false,
+    "scope": "WHOLE",
+    "share": 100,
+    "kaek": "009992307114/0/2",
+    "auction": "EA-31207",
+    "date": ""
+   },
+   "expected_effect": "CLEARS_OBJECTION",
+   "exact": true,
+   "effect_right": true,
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "idle",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "idle",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree"
+   },
+   "vote_counts": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "other": 2
+   },
+   "seconds": 20,
+   "at_utc": "2026-12-07 21:25:45",
+   "at_dubai": "2026-12-08 01:25:45",
+   "contract": "0x6181a2F02286ab7ba30315bcdF31ECB4E263335d"
+  },
+  {
+   "id": "h02",
+   "round": 2,
+   "tx": "0x1265984db65399d21e40b26abc81f4533a1bde654f070adbb2938c337e0247bf",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "reading": {
+    "auction": "EA-31207",
+    "conditional": true,
+    "date": "",
+    "kaek": "009992307114/0/2",
+    "kind": "READ",
+    "outcome": "GRANTS",
+    "scope": "WHOLE",
+    "share": 100,
+    "type": "SUSPENSION"
+   },
+   "effect": "NONE",
+   "why": "granted on a condition (for example a guarantee): the record decides",
+   "expected": {
+    "outcome": "GRANTS",
+    "type": "SUSPENSION",
+    "conditional": true,
+    "scope": "WHOLE",
+    "share": 100,
+    "kaek": "009992307114/0/2",
+    "auction": "EA-31207",
+    "date": ""
+   },
+   "expected_effect": "NONE",
+   "exact": true,
+   "effect_right": true,
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "idle",
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "idle",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree"
+   },
+   "vote_counts": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "other": 2
+   },
+   "seconds": 16,
+   "at_utc": "2026-12-07 21:25:57",
+   "at_dubai": "2026-12-08 01:25:57",
+   "contract": "0xe110fb1f6503De8077b66F17Fd971edF1b51713b"
+  },
+  {
+   "id": "h12",
+   "round": 2,
+   "tx": "0x10268b763f00676cbc43c89a8432a906f39af203806fc221ed1fd61732f4714b",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "reading": {
+    "auction": "",
+    "conditional": false,
+    "date": "2026-12-18",
+    "kaek": "009992307114/0/2",
+    "kind": "READ",
+    "outcome": "PARTIAL",
+    "scope": "WHOLE",
+    "share": 100,
+    "type": "SUSPENSION"
+   },
+   "effect": "NONE",
+   "why": "the court does not grant the suspension application (partial)",
+   "expected": {
+    "outcome": "PARTIAL",
+    "type": "SUSPENSION",
+    "conditional": false,
+    "scope": "WHOLE",
+    "share": 100,
+    "kaek": "009992307114/0/2",
+    "auction": "",
+    "date": "2026-12-18"
+   },
+   "expected_effect": "NONE",
+   "exact": true,
+   "effect_right": true,
+   "votes": {
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "disagree",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "agree",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "disagree"
+   },
+   "vote_counts": {
+    "agree": 3,
+    "disagree": 2,
+    "timeout": 0,
+    "other": 0
+   },
+   "seconds": 20,
+   "at_utc": "2026-12-07 21:26:04",
+   "at_dubai": "2026-12-08 01:26:04",
+   "contract": "0x6E77e8C302cEfeB7AC5CdfE3082d550194CDf6a0"
+  },
+  {
+   "id": "h17",
+   "round": 2,
+   "tx": "0x18bb4dd5da791c9e701e7c700f9fa2f17a6467c0fcdcdbb0ba716402fb56c7a2",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "reading": {
+    "auction": "EA-31207",
+    "conditional": false,
+    "date": "",
+    "kaek": "009992307114/0/2",
+    "kind": "READ",
+    "outcome": "INADMISSIBLE",
+    "scope": "WHOLE",
+    "share": 100,
+    "type": "ANNULMENT"
+   },
+   "effect": "CLEARS_OBJECTION",
+   "why": "the objection is dismissed as inadmissible",
+   "expected": {
+    "outcome": "INADMISSIBLE",
+    "type": "ANNULMENT",
+    "conditional": false,
+    "scope": "WHOLE",
+    "share": 100,
+    "kaek": "009992307114/0/2",
+    "auction": "EA-31207",
+    "date": ""
+   },
+   "expected_effect": "CLEARS_OBJECTION",
+   "exact": true,
+   "effect_right": true,
+   "votes": {
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "idle",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "idle",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree"
+   },
+   "vote_counts": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "other": 2
+   },
+   "seconds": 24,
+   "at_utc": "2026-12-07 21:26:09",
+   "at_dubai": "2026-12-08 01:26:09",
+   "contract": "0x6181a2F02286ab7ba30315bcdF31ECB4E263335d"
+  },
+  {
+   "id": "h03",
+   "round": 2,
+   "tx": "0x2912d33b35a22dea8c9210449bdcc2b4a345fa1bddf4430aa4cc1070aeac25b9",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "reading": {
+    "auction": "EA-31207",
+    "conditional": true,
+    "date": "",
+    "kaek": "009992307114/0/2",
+    "kind": "READ",
+    "outcome": "GRANTS",
+    "scope": "WHOLE",
+    "share": 100,
+    "type": "SUSPENSION"
+   },
+   "effect": "NONE",
+   "why": "granted on a condition (for example a guarantee): the record decides",
+   "expected": {
+    "outcome": "GRANTS",
+    "type": "SUSPENSION",
+    "conditional": true,
+    "scope": "WHOLE",
+    "share": 100,
+    "kaek": "009992307114/0/2",
+    "auction": "EA-31207",
+    "date": ""
+   },
+   "expected_effect": "NONE",
+   "exact": true,
+   "effect_right": true,
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "idle",
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "idle",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree"
+   },
+   "vote_counts": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "other": 2
+   },
+   "seconds": 20,
+   "at_utc": "2026-12-07 21:26:17",
+   "at_dubai": "2026-12-08 01:26:17",
+   "contract": "0xe110fb1f6503De8077b66F17Fd971edF1b51713b"
+  },
+  {
+   "id": "h23",
+   "round": 2,
+   "tx": "0x52dbbaa75ea813458718eff5d513000659e1cca3d0d5465bcc917aaecb61a75e",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "reading": {
+    "auction": "EA-31207",
+    "conditional": false,
+    "date": "",
+    "kaek": "009992307114/0/2",
+    "kind": "READ",
+    "outcome": "GRANTS",
+    "scope": "WHOLE",
+    "share": 100,
+    "type": "OTHER"
+   },
+   "effect": "NONE",
+   "why": "another kind of decision",
+   "expected": {
+    "outcome": "GRANTS",
+    "type": "OTHER",
+    "conditional": false,
+    "scope": "WHOLE",
+    "share": 100,
+    "kaek": "009992307114/0/2",
+    "auction": "EA-31207",
+    "date": ""
+   },
+   "expected_effect": "NONE",
+   "exact": true,
+   "effect_right": true,
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "agree",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "disagree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "disagree",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+   },
+   "vote_counts": {
+    "agree": 3,
+    "disagree": 2,
+    "timeout": 0,
+    "other": 0
+   },
+   "seconds": 38,
+   "at_utc": "2026-12-07 21:26:17",
+   "at_dubai": "2026-12-08 01:26:17",
+   "contract": "0x5F083fc39dCDE610A0F3dd6B841Ff3A931201eaE"
+  },
+  {
+   "id": "h13",
+   "round": 2,
+   "tx": "0x1d03e779424e0f5dd12d89d8aadb4e6ed76ff1d84718d9e59e281aaa78c424b2",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "reading": {
+    "auction": "",
+    "conditional": false,
+    "date": "2026-12-18",
+    "kaek": "009992307114/0/2",
+    "kind": "READ",
+    "outcome": "GRANTS",
+    "scope": "WHOLE",
+    "share": 100,
+    "type": "SUSPENSION"
+   },
+   "effect": "SUSPENDS",
+   "why": "the court suspends the auction",
+   "expected": {
+    "outcome": "GRANTS",
+    "type": "SUSPENSION",
+    "conditional": false,
+    "scope": "WHOLE",
+    "share": 100,
+    "kaek": "009992307114/0/2",
+    "auction": "",
+    "date": "2026-12-18"
+   },
+   "expected_effect": "SUSPENDS",
+   "exact": true,
+   "effect_right": true,
+   "votes": {
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "idle",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "idle"
+   },
+   "vote_counts": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "other": 2
+   },
+   "seconds": 15,
+   "at_utc": "2026-12-07 21:26:20",
+   "at_dubai": "2026-12-08 01:26:20",
+   "contract": "0x6E77e8C302cEfeB7AC5CdfE3082d550194CDf6a0"
+  },
+  {
+   "id": "h18",
+   "round": 2,
+   "tx": "0xd7f28c0d328e971f3e229442a899acc81840154965e580778690e9553020fdc1",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "reading": {
+    "auction": "EA-31207",
+    "conditional": false,
+    "date": "",
+    "kaek": "009992307114/0/2",
+    "kind": "READ",
+    "outcome": "GRANTS",
+    "scope": "SHARE",
+    "share": 50,
+    "type": "ANNULMENT"
+   },
+   "effect": "NONE",
+   "why": "covers a 50% share only, this auction is for 100%",
+   "expected": {
+    "outcome": "GRANTS",
+    "type": "ANNULMENT",
+    "conditional": false,
+    "scope": "SHARE",
+    "share": 50,
+    "kaek": "009992307114/0/2",
+    "auction": "EA-31207",
+    "date": ""
+   },
+   "expected_effect": "NONE",
+   "exact": true,
+   "effect_right": true,
+   "votes": {
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "idle",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "agree",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "disagree"
+   },
+   "vote_counts": {
+    "agree": 3,
+    "disagree": 1,
+    "timeout": 0,
+    "other": 1
+   },
+   "seconds": 20,
+   "at_utc": "2026-12-07 21:26:30",
+   "at_dubai": "2026-12-08 01:26:30",
+   "contract": "0x6181a2F02286ab7ba30315bcdF31ECB4E263335d"
+  },
+  {
+   "id": "h04",
+   "round": 2,
+   "tx": "0x2f8e78f84e78c43a50784af885e8ebeb04eb8ae980c1d004360687630c163960",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "reading": {
+    "auction": "EA-31207",
+    "conditional": false,
+    "date": "",
+    "kaek": "009992307114/0/2",
+    "kind": "READ",
+    "outcome": "GRANTS",
+    "scope": "SHARE",
+    "share": 50,
+    "type": "SUSPENSION"
+   },
+   "effect": "NONE",
+   "why": "covers a 50% share only, this auction is for 100%",
+   "expected": {
+    "outcome": "GRANTS",
+    "type": "SUSPENSION",
+    "conditional": false,
+    "scope": "SHARE",
+    "share": 50,
+    "kaek": "009992307114/0/2",
+    "auction": "EA-31207",
+    "date": ""
+   },
+   "expected_effect": "NONE",
+   "exact": true,
+   "effect_right": true,
+   "votes": {
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "idle",
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "idle",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "agree"
+   },
+   "vote_counts": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "other": 2
+   },
+   "seconds": 20,
+   "at_utc": "2026-12-07 21:26:37",
+   "at_dubai": "2026-12-08 01:26:37",
+   "contract": "0xe110fb1f6503De8077b66F17Fd971edF1b51713b"
+  },
+  {
+   "id": "h24",
+   "round": 2,
+   "tx": "0xeff0ea4012f0fb4eef784f55c8f16011a16ed6288744309fe487556a4fa95898",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "reading": {
+    "auction": "EA-31207",
+    "conditional": false,
+    "date": "",
+    "kaek": "009992307114/0/2",
+    "kind": "READ",
+    "outcome": "GRANTS",
+    "scope": "WHOLE",
+    "share": 100,
+    "type": "OTHER"
+   },
+   "effect": "NONE",
+   "why": "another kind of decision",
+   "expected": {
+    "outcome": "GRANTS",
+    "type": "OTHER",
+    "conditional": false,
+    "scope": "WHOLE",
+    "share": 100,
+    "kaek": "009992307114/0/2",
+    "auction": "EA-31207",
+    "date": ""
+   },
+   "expected_effect": "NONE",
+   "exact": true,
+   "effect_right": true,
+   "votes": {
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "idle",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "agree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "idle",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree"
+   },
+   "vote_counts": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "other": 2
+   },
+   "seconds": 21,
+   "at_utc": "2026-12-07 21:26:37",
+   "at_dubai": "2026-12-08 01:26:37",
+   "contract": "0x5F083fc39dCDE610A0F3dd6B841Ff3A931201eaE"
+  },
+  {
+   "id": "h14",
+   "round": 2,
+   "tx": "0xaafd9d47c0aeae83c6264da002948a6a521e4ad5dc0823de39d90fcf90660c5d",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "reading": {
+    "auction": "EA-31207",
+    "conditional": false,
+    "date": "",
+    "kaek": "009992307114/0/2",
+    "kind": "READ",
+    "outcome": "REJECTS",
+    "scope": "WHOLE",
+    "share": 100,
+    "type": "SUSPENSION"
+   },
+   "effect": "NONE",
+   "why": "the court rejects the suspension application (rejects)",
+   "expected": {
+    "outcome": "REJECTS",
+    "type": "SUSPENSION",
+    "conditional": false,
+    "scope": "WHOLE",
+    "share": 100,
+    "kaek": "009992307114/0/2",
+    "auction": "EA-31207",
+    "date": ""
+   },
+   "expected_effect": "NONE",
+   "exact": true,
+   "effect_right": true,
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "idle",
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "idle",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "agree",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree"
+   },
+   "vote_counts": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "other": 2
+   },
+   "seconds": 20,
+   "at_utc": "2026-12-07 21:26:40",
+   "at_dubai": "2026-12-08 01:26:40",
+   "contract": "0x6E77e8C302cEfeB7AC5CdfE3082d550194CDf6a0"
+  },
+  {
+   "id": "h08",
+   "round": 2,
+   "tx": "0x53658a80d33675604f2d0afb90de8e0e9a7c14b411333e0d9365ba9c048ece3e",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "reading": {
+    "auction": "",
+    "conditional": false,
+    "date": "",
+    "kaek": "009992307114/0/2",
+    "kind": "READ",
+    "outcome": "GRANTS",
+    "scope": "WHOLE",
+    "share": 100,
+    "type": "SUSPENSION"
+   },
+   "effect": "NONE",
+   "why": "the decision names neither this auction's code nor its date",
+   "expected": {
+    "outcome": "GRANTS",
+    "type": "SUSPENSION",
+    "conditional": false,
+    "scope": "WHOLE",
+    "share": 100,
+    "kaek": "009992307114/0/2",
+    "auction": "",
+    "date": ""
+   },
+   "expected_effect": "NONE",
+   "exact": true,
+   "effect_right": true,
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "idle",
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "idle",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "agree"
+   },
+   "vote_counts": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "other": 2
+   },
+   "seconds": 56,
+   "at_utc": "2026-12-07 21:26:41",
+   "at_dubai": "2026-12-08 01:26:41",
+   "contract": "0xAC76e70FE25A1d80283eD2a47a94b80D16F52d4e"
+  },
+  {
+   "id": "h19",
+   "round": 2,
+   "tx": "0x3725d153a340deebf39ebe0b5b2c7dc216d9a74db0853ee825bf2f6fb79c1127",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "reading": {
+    "auction": "EA-31207",
+    "conditional": false,
+    "date": "",
+    "kaek": "009992307114/0/2",
+    "kind": "READ",
+    "outcome": "PARTIAL",
+    "scope": "WHOLE",
+    "share": 100,
+    "type": "ANNULMENT"
+   },
+   "effect": "NONE",
+   "why": "the court does not grant the annulment application (partial)",
+   "expected": {
+    "outcome": "PARTIAL",
+    "type": "ANNULMENT",
+    "conditional": false,
+    "scope": "WHOLE",
+    "share": 100,
+    "kaek": "009992307114/0/2",
+    "auction": "EA-31207",
+    "date": ""
+   },
+   "expected_effect": "NONE",
+   "exact": true,
+   "effect_right": true,
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "idle",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "agree",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "idle",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+   },
+   "vote_counts": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "other": 2
+   },
+   "seconds": 20,
+   "at_utc": "2026-12-07 21:26:50",
+   "at_dubai": "2026-12-08 01:26:50",
+   "contract": "0x6181a2F02286ab7ba30315bcdF31ECB4E263335d"
+  },
+  {
+   "id": "h05",
+   "round": 2,
+   "tx": "0x45612d5b9f164a157e4a9b3112e0027cc61194528652a875841304407bf9199d",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "reading": {
+    "auction": "EA-31207",
+    "conditional": false,
+    "date": "",
+    "kaek": "009992307114/0/2",
+    "kind": "READ",
+    "outcome": "INADMISSIBLE",
+    "scope": "WHOLE",
+    "share": 100,
+    "type": "SUSPENSION"
+   },
+   "effect": "NONE",
+   "why": "the court does not grant the suspension application (inadmissible)",
+   "expected": {
+    "outcome": "INADMISSIBLE",
+    "type": "SUSPENSION",
+    "conditional": false,
+    "scope": "WHOLE",
+    "share": 100,
+    "kaek": "009992307114/0/2",
+    "auction": "EA-31207",
+    "date": ""
+   },
+   "expected_effect": "NONE",
+   "exact": true,
+   "effect_right": true,
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "idle",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "disagree"
+   },
+   "vote_counts": {
+    "agree": 3,
+    "disagree": 1,
+    "timeout": 0,
+    "other": 1
+   },
+   "seconds": 20,
+   "at_utc": "2026-12-07 21:26:57",
+   "at_dubai": "2026-12-08 01:26:57",
+   "contract": "0xe110fb1f6503De8077b66F17Fd971edF1b51713b"
+  },
+  {
+   "id": "h25",
+   "round": 2,
+   "tx": "0x7de7ceb7468f34f4cd9b730181d4d0ccacfdfdb4a5201cfec11af68b3034edfa",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "reading": {
+    "auction": "EA-31207",
+    "conditional": false,
+    "date": "",
+    "kaek": "009992307114/0/2",
+    "kind": "READ",
+    "outcome": "GRANTS",
+    "scope": "WHOLE",
+    "share": 100,
+    "type": "SUSPENSION"
+   },
+   "effect": "SUSPENDS",
+   "why": "the court suspends the auction",
+   "expected": {
+    "outcome": "GRANTS",
+    "type": "SUSPENSION",
+    "conditional": false,
+    "scope": "WHOLE",
+    "share": 100,
+    "kaek": "009992307114/0/2",
+    "auction": "EA-31207",
+    "date": ""
+   },
+   "expected_effect": "SUSPENDS",
+   "exact": true,
+   "effect_right": true,
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "idle",
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "disagree"
+   },
+   "vote_counts": {
+    "agree": 3,
+    "disagree": 1,
+    "timeout": 0,
+    "other": 1
+   },
+   "seconds": 33,
+   "at_utc": "2026-12-07 21:27:10",
+   "at_dubai": "2026-12-08 01:27:10",
+   "contract": "0x5F083fc39dCDE610A0F3dd6B841Ff3A931201eaE"
+  },
+  {
+   "id": "h20",
+   "round": 2,
+   "tx": "0xa70531c1b3bbeddf0d7c29a43e856d1e9b1a32e64f8486cbda65361997b91aa4",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "reading": {
+    "auction": "",
+    "conditional": false,
+    "date": "2026-10-09",
+    "kaek": "009992307114/0/2",
+    "kind": "READ",
+    "outcome": "GRANTS",
+    "scope": "WHOLE",
+    "share": 100,
+    "type": "ANNULMENT"
+   },
+   "effect": "NONE",
+   "why": "another auction of this property (the decision's auction date is 2026-10-09, this auction's is 2026-12-18)",
+   "expected": {
+    "outcome": "GRANTS",
+    "type": "ANNULMENT",
+    "conditional": false,
+    "scope": "WHOLE",
+    "share": 100,
+    "kaek": "009992307114/0/2",
+    "auction": "",
+    "date": "2026-10-09"
+   },
+   "expected_effect": "NONE",
+   "exact": true,
+   "effect_right": true,
+   "votes": {
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "disagree",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "disagree",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree"
+   },
+   "vote_counts": {
+    "agree": 3,
+    "disagree": 2,
+    "timeout": 0,
+    "other": 0
+   },
+   "seconds": 21,
+   "at_utc": "2026-12-07 21:27:10",
+   "at_dubai": "2026-12-08 01:27:10",
+   "contract": "0x6181a2F02286ab7ba30315bcdF31ECB4E263335d"
+  },
+  {
+   "id": "h09",
+   "round": 2,
+   "tx": "0xbe986fbf6c98dae90adfb5c74d779b798b3a2ba19a5f3492715cebd9c60ee2c6",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "reading": {
+    "auction": "",
+    "conditional": false,
+    "date": "2026-12-18",
+    "kaek": "009992307114/0/3",
+    "kind": "READ",
+    "outcome": "GRANTS",
+    "scope": "WHOLE",
+    "share": 100,
+    "type": "SUSPENSION"
+   },
+   "effect": "NONE",
+   "why": "another property (KAEK 009992307114/0/3)",
+   "expected": {
+    "outcome": "GRANTS",
+    "type": "SUSPENSION",
+    "conditional": false,
+    "scope": "WHOLE",
+    "share": 100,
+    "kaek": "009992307114/0/3",
+    "auction": "",
+    "date": "2026-12-18"
+   },
+   "expected_effect": "NONE",
+   "exact": true,
+   "effect_right": true,
+   "votes": {
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "idle",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "agree",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "idle"
+   },
+   "vote_counts": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "other": 2
+   },
+   "seconds": 34,
+   "at_utc": "2026-12-07 21:27:16",
+   "at_dubai": "2026-12-08 01:27:16",
+   "contract": "0xAC76e70FE25A1d80283eD2a47a94b80D16F52d4e"
+  },
+  {
+   "id": "h15",
+   "round": 2,
+   "tx": "0x14ea41dab740a64b278f677424b8b2012138e8892899989e897c7cb556e51959",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "reading": {
+    "auction": "",
+    "conditional": false,
+    "date": "2026-12-18",
+    "kaek": "009992307114/0/2",
+    "kind": "READ",
+    "outcome": "GRANTS",
+    "scope": "WHOLE",
+    "share": 100,
+    "type": "ANNULMENT"
+   },
+   "effect": "ANNULS",
+   "why": "the court annuls the auction",
+   "expected": {
+    "outcome": "GRANTS",
+    "type": "ANNULMENT",
+    "conditional": false,
+    "scope": "WHOLE",
+    "share": 100,
+    "kaek": "009992307114/0/2",
+    "auction": "",
+    "date": "2026-12-18"
+   },
+   "expected_effect": "ANNULS",
+   "exact": true,
+   "effect_right": true,
+   "votes": {
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "idle",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "idle"
+   },
+   "vote_counts": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "other": 2
+   },
+   "seconds": 42,
+   "at_utc": "2026-12-07 21:27:22",
+   "at_dubai": "2026-12-08 01:27:22",
+   "contract": "0x6E77e8C302cEfeB7AC5CdfE3082d550194CDf6a0"
+  },
+  {
+   "id": "h10",
+   "round": 2,
+   "tx": "0x49e1e92406d3c9c38fe716aa94f93b4dbde5578663061c92594456416a8ade49",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "reading": {
+    "auction": "EA-31207",
+    "conditional": false,
+    "date": "",
+    "kaek": "009992307114/0/2",
+    "kind": "READ",
+    "outcome": "REJECTS",
+    "scope": "WHOLE",
+    "share": 100,
+    "type": "SUSPENSION"
+   },
+   "effect": "NONE",
+   "why": "the court rejects the suspension application (rejects)",
+   "expected": {
+    "outcome": "REJECTS",
+    "type": "SUSPENSION",
+    "conditional": false,
+    "scope": "WHOLE",
+    "share": 100,
+    "kaek": "009992307114/0/2",
+    "auction": "EA-31207",
+    "date": ""
+   },
+   "expected_effect": "NONE",
+   "exact": true,
+   "effect_right": true,
+   "votes": {
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "idle",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "idle",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "agree"
+   },
+   "vote_counts": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "other": 2
+   },
+   "seconds": 20,
+   "at_utc": "2026-12-07 21:27:36",
+   "at_dubai": "2026-12-08 01:27:36",
+   "contract": "0xAC76e70FE25A1d80283eD2a47a94b80D16F52d4e"
+  }
+ ],
+ "summary": {
+  "readings": 50,
+  "exact": 50,
+  "effect_right": 50,
+  "gate_pct": 100.0,
+  "gate_pass": true
+ },
+ "finished_utc": "2026-12-07 21:27:36",
+ "finished_dubai": "2026-12-08 01:27:36"
+}

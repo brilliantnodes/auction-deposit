@@ -1,0 +1,132 @@
+[
+ {
+  "t": 1796676972,
+  "what": "accounts",
+  "creditor": "0xF408aA84c315cB8FC4bA2B3dC87a153ccDBc228c",
+  "b1": "0x410A354743D91c7B187bAEaaE0e1FD95e9A27301",
+  "b2": "0xC2dA68259B01c247e7f07b6B9C4f7837b6EDc468"
+ },
+ {
+  "t": 1796676973,
+  "what": "slot",
+  "note": "Auction TRY2-S-2612072115 starts at 21:15 UTC (your time 01:15:00 AM, in 18 min 48 s); deposits close then. See its record page \u00b7 the court's decision (fictional)."
+ },
+ {
+  "t": 1796676982,
+  "what": "open",
+  "note": "Accepted by a majority of validators."
+ },
+ {
+  "t": 1796676982,
+  "what": "auction",
+  "title": "Auction #1: TRY2-S-2612072115",
+  "next": "Lodge the deposits before 21:15:00 UTC (in 18 min 40 s)."
+ },
+ {
+  "t": 1796676991,
+  "what": "deposit Bidder 1",
+  "note": "Accepted by a majority of validators."
+ },
+ {
+  "t": 1796677000,
+  "what": "deposit Bidder 2",
+  "note": "Accepted by a majority of validators."
+ },
+ {
+  "t": 1796677000,
+  "what": "tx",
+  "step": "B-202 lodges the deposit",
+  "note": "Accepted by a majority of validators.",
+  "state": "OPEN"
+ },
+ {
+  "t": 1796677001,
+  "what": "waiting",
+  "next": "Both deposits are in. The auction starts at 21:15:00 UTC (in 18 min 20 s)."
+ },
+ {
+  "t": 1796677121,
+  "what": "waiting",
+  "next": "Both deposits are in. The auction starts at 21:15:00 UTC (in 16 min 20 s)."
+ },
+ {
+  "t": 1796677241,
+  "what": "waiting",
+  "next": "Both deposits are in. The auction starts at 21:15:00 UTC (in 14 min 20 s)."
+ },
+ {
+  "t": 1796677361,
+  "what": "waiting",
+  "next": "Both deposits are in. The auction starts at 21:15:00 UTC (in 12 min 20 s)."
+ },
+ {
+  "t": 1796677482,
+  "what": "waiting",
+  "next": "Both deposits are in. The auction starts at 21:15:00 UTC (in 10 min 20 s)."
+ },
+ {
+  "t": 1796677602,
+  "what": "waiting",
+  "next": "Both deposits are in. The auction starts at 21:15:00 UTC (in 8 min 20 s)."
+ },
+ {
+  "t": 1796677722,
+  "what": "waiting",
+  "next": "Both deposits are in. The auction starts at 21:15:00 UTC (in 6 min 20 s)."
+ },
+ {
+  "t": 1796677842,
+  "what": "waiting",
+  "next": "Both deposits are in. The auction starts at 21:15:00 UTC (in 4 min 20 s)."
+ },
+ {
+  "t": 1796677963,
+  "what": "waiting",
+  "next": "Both deposits are in. The auction starts at 21:15:00 UTC (in 2 min 20 s)."
+ },
+ {
+  "t": 1796678083,
+  "what": "waiting",
+  "next": "Both deposits are in. The auction starts at 21:15:00 UTC (in 20 s)."
+ },
+ {
+  "t": 1796678113,
+  "what": "keep reading for me: on"
+ },
+ {
+  "t": 1796678128,
+  "what": "tx",
+  "step": "Read the court's decision (automatic reading 1 of at most 12)",
+  "note": "Validators agreed: the court grants a suspension application, whole property, KAEK 009991809101/0/1, auction 2026-12-07. Effect once seen twice: SUSPENDS (the court suspends the auction).",
+  "state": "OPEN"
+ },
+ {
+  "t": 1796678204,
+  "what": "waiting",
+  "next": "First reading of the court's decision recorded at 21:15:14 UTC. Read it again from 21:17:24 UTC (in 44 s) to confirm it."
+ },
+ {
+  "t": 1796678279,
+  "what": "final",
+  "state": "SETTLED",
+  "next": "Done: a confirmed court ruling suspended the auction. Each party withdraws what was credited to it (buttons under Accounts).",
+  "money": "Deposited\n2 GEN\nHeld in escrow\n0 GEN\nPaid to the creditor\n0 GEN\nRefunded to bidders\n2 GEN\nWinner confirmed\nnot yet\nReadings so far\n2"
+ },
+ {
+  "t": 1796678291,
+  "what": "withdraw bidder1",
+  "note": "Accepted: 1 GEN is on its way; it reaches the wallet when the transaction is finalized."
+ },
+ {
+  "t": 1796678340,
+  "what": "withdraw bidder2",
+  "note": "Accepted: 1 GEN is on its way; it reaches the wallet when the transaction is finalized."
+ },
+ {
+  "t": 1796678343,
+  "what": "balances",
+  "creditor": "Wallet: 19.9999 GEN. Credited by the contract: 0 GEN.",
+  "b1": "Wallet: 19.9997 GEN. Credited by the contract: 0 GEN.",
+  "b2": "Wallet: 19.9996 GEN. Credited by the contract: 0 GEN."
+ }
+]

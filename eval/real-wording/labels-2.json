@@ -1,0 +1,167 @@
+{
+  "d01": {
+    "page_kind": "court_decision",
+    "outcome": "grants",
+    "type": "annulment",
+    "conditional": "no",
+    "scope": "whole",
+    "share_percent": null,
+    "kaek": "",
+    "auction_id": "991571",
+    "auction_date": "21-2-2024",
+    "reason": "The order accepts the objection and annuls the auction report and the adjudication summary: «ΔΕΧΕΤΑΙ την ανακοπή. ΑΚΥΡΩΝΕΙ την υπ’ αριθμόν …/21-2-2024 έκθεση αναγκαστικού πλειστηριασμού ακινήτου με ηλεκτρονικά μέσα με μοναδικό αριθμό 991571».",
+    "uncertain": [
+      "outcome: the order says plain «ΔΕΧΕΤΑΙ την ανακοπή» (no «εν μέρει»), so labelled grants; the reasons reject the ancillary requests (restoration, deletion from the land register) as not lawful and accept the objection «κατά το μέρος, που κρίθηκε νόμιμη», so 'partial' is arguable.",
+      "auction_date: the order prints the date only inside the auction report number «…/21-2-2024 έκθεση αναγκαστικού πλειστηριασμού»; the reasons confirm the auction was held on 21-2-2024, so recorded as the auction date, but a stricter reading would give \"\".",
+      "kaek: the reasons give ΚΑΕΚ 001570412345, but the order prints none, so left empty."
+    ]
+  },
+  "d02": {
+    "page_kind": "court_decision",
+    "outcome": "grants",
+    "type": "suspension",
+    "conditional": "yes",
+    "scope": "share",
+    "share_percent": 50,
+    "kaek": "001180334512",
+    "auction_id": "",
+    "auction_date": "",
+    "reason": "The order accepts the restoration and suspension requests and suspends enforcement on the debtor's 50% share until a final ruling on the appeal, on payment of a guarantee: «ΑΝΑΣΤΕΛΛΕΙ τη διαδικασία της αναγκαστικής εκτέλεσης ... κατά ποσοστό 50% εξ αδιαιρέτου ... με ΚΑΕΚ 001180334512 ... υπό τον όρο καταβολής εγγυήσεως εκ μέρους του αιτούντος, ποσού πέντε χιλιάδων (5.000) ευρώ».",
+    "uncertain": [
+      "auction_date: the reasons say the e-auction was set for 10 January 2024, but the order prints no auction date, so left empty."
+    ]
+  },
+  "d03": {
+    "page_kind": "court_decision",
+    "outcome": "grants",
+    "type": "annulment",
+    "conditional": "no",
+    "scope": "whole",
+    "share_percent": null,
+    "kaek": "",
+    "auction_id": "991429",
+    "auction_date": "13.09.2023",
+    "reason": "The order accepts the objection and annuls the completed e-auction and the related reports: «ΔΕΧΕΤΑΙ την ανακοπή. ΑΚΥΡΩΝΕΙ (α) τον πλειστηριασμό που διενεργήθηκε την 13.09.2023 και με μοναδικό κωδικό 991429 Ηλεκτρονικού Πλειστηριασμού».",
+    "uncertain": [
+      "kaek: the reasons give ΚΑΕΚ 001429073318, but the order prints none, so left empty.",
+      "auction_date: the order also prints a posting date («ημερομηνία ανάρτησης την 14.06.2023»); the auction date used is the date the auction was held, 13.09.2023."
+    ]
+  },
+  "d04": {
+    "page_kind": "court_decision",
+    "outcome": "grants",
+    "type": "suspension",
+    "conditional": "yes",
+    "scope": "whole",
+    "share_percent": null,
+    "kaek": "",
+    "auction_id": "",
+    "auction_date": "17-12-2025",
+    "reason": "The order accepts the application and suspends the auction set for 17-12-2025 until 17-06-2026, on condition that the applicant pays costs and a quarter of the capital by 10:00 on the auction day: «ΑΝΑΣΤΕΛΛΕΙ μέχρι τις 17-06-2026 τον πλειστηριασμό ... η διενέργεια του οποίου έχει οριστεί για τις 17-12-2025 ... υπό τον όρο καταβολής ... α) ποσού ... (1.600,00 €) ... β) ποσού ... (8.583,10 €)».",
+    "uncertain": [
+      "kaek: the reasons give ΚΑΕΚ 001443025117/0/2 (100% ownership), but the order prints none, so left empty."
+    ]
+  },
+  "d05": {
+    "page_kind": "court_decision",
+    "outcome": "partial",
+    "type": "annulment",
+    "conditional": "no",
+    "scope": "whole",
+    "share_percent": null,
+    "kaek": "",
+    "auction_id": "",
+    "auction_date": "24.4.2024",
+    "reason": "The order partly accepts the objection and annuls the notary's act declaring continuation of the auction that had set it for 24.4.2024: «ΔΕΧΕΤΑΙ εν μέρει την ανακοπή. ΑΚΥΡΩΝΕΙ την αριθ. ./31.1.2024 πράξη δήλωσης συνέχισης του πλειστηριασμού ... με την οποία προσδιορίστηκε ο πλειστηριασμός ... για την 24.4.2024».",
+    "uncertain": [
+      "type: what is annulled is the continuation act (not the auction itself), but that act set the auction date, so the effect on the auction is annulment; the separate suspension request was rejected as not lawful (hence partial)."
+    ]
+  },
+  "d06": {
+    "page_kind": "court_decision",
+    "outcome": "grants",
+    "type": "suspension",
+    "conditional": "no",
+    "scope": "whole",
+    "share_percent": null,
+    "kaek": "",
+    "auction_id": "",
+    "auction_date": "15-07-2026",
+    "reason": "The order accepts the application and suspends the enforcement, including the e-auction set for 15-07-2026, until a decision on the appeal: «ΑΝΑΣΤΕΛΛΕΙ την πρόοδο της εκτέλεσης ... και επίκειται ηλεκτρονικός πλειστηριασμός αυτού στις 15-07-2026 ... μέχρι την έκδοση απόφασης επί της ... έφεσης».",
+    "uncertain": [
+      "conditional: the suspension lasts until the appeal is decided; treated as the ordinary duration of a suspension, not a condition (no guarantee or payment is required)."
+    ]
+  },
+  "d07": {
+    "page_kind": "court_decision",
+    "outcome": "grants",
+    "type": "suspension",
+    "conditional": "no",
+    "scope": "whole",
+    "share_percent": null,
+    "kaek": "",
+    "auction_id": "",
+    "auction_date": "11.06.2025",
+    "reason": "The order accepts the application and suspends all enforcement and the auction of the applicants' main residence set for 11.06.2025 until a final ruling on their appeal: «ΔΙΑΤΑΣΣΕΙ την αναστολή της διενέργειας του ορισθέντος την 11.06.2025 ... πλειστηριασμού της κύριας κατοικίας των αιτούντων».",
+    "uncertain": [
+      "auction_date: the wording «του ορισθέντος την 11.06.2025 δυνάμει της υπ’ αριθμ. .. έκθεσης αναγκαστικής κατάσχεσης ... πλειστηριασμού» is broken by redaction; read as the auction set for 11.06.2025 (the reasons redact the date)."
+    ]
+  },
+  "d08": {
+    "page_kind": "court_decision",
+    "outcome": "partial",
+    "type": "annulment",
+    "conditional": "no",
+    "scope": "whole",
+    "share_percent": null,
+    "kaek": "",
+    "auction_id": "",
+    "auction_date": "",
+    "reason": "The order rejects what was found inadmissible/unfounded, accepts the rest of the objection and annuls the payment demand and the seizure report: «ΑΠΟΡΡΙΠΤΕΙ ό,τι κρίθηκε απορριπτέο. ΔΕΧΕΤΑΙ κατά τα λοιπά την ανακοπή. ΑΚΥΡΩΝΕΙ την από 13.05.2024 επιταγή προς πληρωμή ... ΑΚΥΡΩΝΕΙ την υπ' αριθμόν ... έκθεση αναγκαστικής κατάσχεσης ακίνητης περιουσίας».",
+    "uncertain": [
+      "outcome: the only rejected part is the restoration request (art. 914 ΚΠολΔ); labelled partial because the order expressly rejects part («ΑΠΟΡΡΙΠΤΕΙ ό,τι κρίθηκε απορριπτέο ... κατά τα λοιπά»).",
+      "scope: neither the order nor the reasons describe the seized property or any share; defaulted to whole."
+    ]
+  },
+  "d09": {
+    "page_kind": "court_decision",
+    "outcome": "partial",
+    "type": "suspension",
+    "conditional": "no",
+    "scope": "whole",
+    "share_percent": null,
+    "kaek": "",
+    "auction_id": "",
+    "auction_date": "",
+    "reason": "The order partly accepts the application and provisionally suspends enforcement of the payment order until a final ruling on the applicants' objection: «ΔΕΧΕΤΑΙ εν μέρει την κρινόμενη αίτηση. ΑΝΑΣΤΕΛΛΕΙ προσωρινά ως προς τις αιτούσες την εκτέλεση της υπ' αριθμ. ./2022 διαταγής πληρωμής».",
+    "uncertain": [
+      "type: the suspension targets the payment order (enforcement title), not the seizure report; the request to suspend the seizure was rejected as not lawful, hence partial. The reasons mention an auction on 25-9-2024, but the order prints no auction date.",
+      "scope: no share mentioned in the order; defaulted to whole."
+    ]
+  },
+  "d10": {
+    "page_kind": "court_decision",
+    "outcome": "rejects",
+    "type": "other",
+    "conditional": "no",
+    "scope": "whole",
+    "share_percent": null,
+    "kaek": "",
+    "auction_id": "",
+    "auction_date": "",
+    "reason": "The order simply rejects the application (the reasons reject it on the merits as «αβάσιμη κατ’ ουσίαν», not as inadmissible) and awards costs: «ΑΠΟΡΡΙΠΤΕΙ την αίτηση. ΚΑΤΑΔΙΚΑΖΕΙ τον αιτούντα στην καταβολή των δικαστικών εξόδων».",
+    "uncertain": [
+      "type: the order neither suspends nor annuls anything, so labelled other; the relief sought was suspension of execution of a payment demand (επιταγή), so 'suspension' is the label if type means the relief sought.",
+      "scope: the case concerns a payment demand only; no property or share appears in the order or reasons; defaulted to whole."
+    ]
+  },
+  "notes": [
+    "Values were taken only from the text after the last «ΓΙΑ ΤΟΥΣ ΛΟΓΟΥΣ ΑΥΤΟΥΣ»; the reasons were used only to interpret the order (e.g. why an acceptance is partial).",
+    "kaek / auction_id / auction_date are left \"\" whenever the order does not print them, even if the reasons do (d01, d03, d04 have a ΚΑΕΚ only in the reasons; d02 and d09 have an auction date only in the reasons).",
+    "auction_date: only a date the order ties to the auction itself counts (auction held / set for / pending on). Dates of seizure reports, payment demands, continuation acts, appeals and posting dates were not used. In d01 the only date is in the auction report number «…/21-2-2024 έκθεση αναγκαστικού πλειστηριασμού»; an auction report is drawn up on the auction day (the reasons confirm 21-2-2024), so it was recorded, with a flag.",
+    "outcome: taken from the order's wording. «ΔΕΧΕΤΑΙ εν μέρει» or «ΑΠΟΡΡΙΠΤΕΙ ό,τι κρίθηκε απορριπτέο ... ΔΕΧΕΤΑΙ κατά τα λοιπά» = partial; a plain «ΔΕΧΕΤΑΙ» = grants, even where the reasons dismissed ancillary requests such as costs or restoration (d01, d02, d06); «ΑΠΟΡΡΙΠΤΕΙ» on the merits = rejects (d10); inadmissible only if the order or reasons reject as «απαράδεκτη» (none here).",
+    "conditional: yes only when the effect depends on a guarantee or payment (d02 guarantee of 5.000 €, d04 payment of costs and 1/4 of capital by 10:00 on the auction day). A suspension lasting 'until a decision on the appeal/objection' is treated as its ordinary duration, not a condition.",
+    "scope: share only when the order names a fractional share (d02: «κατά ποσοστό 50% εξ αδιαιρέτου»); otherwise whole, including cases where the order names no property at all (d08, d09, d10).",
+    "type for a plain rejection (d10) is 'other', because the order does nothing to the enforcement; flagged in case 'type' is meant as the relief sought."
+  ]
+}

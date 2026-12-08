@@ -1,0 +1,51 @@
+{
+ "rules": ", fixed before any contract reading (9 Dec 2026, 00:50 Dubai):\n- fields compared: outcome, type, conditional, scope and share, kaek, auction code, auction date;\n- conventions mapped, not judged: \"court_ruling\" and \"court_decision\" both mean a court decision page;\n  share_percent null with scope \"whole\" means 100; \"yes\"/\"no\" and true/false are the same;\n- dates are compared as calendar dates (21-2-2024 = 2024-02-21); codes and KAEKs exactly (upper case);\n- the contract's reading counts as its fields as stored by v2.1 (a code or date v2.1 does not keep, it\n  reports as \"\"); a no-reading misses every field;\n- \"agrees with at least one\": a field the contract got equal to the builder's or to labeller 2's value.",
+ "builder_vs_labeller2": {
+  "d01": {
+   "agree_fields": 7,
+   "differ": {}
+  },
+  "d02": {
+   "agree_fields": 7,
+   "differ": {}
+  },
+  "d03": {
+   "agree_fields": 7,
+   "differ": {}
+  },
+  "d04": {
+   "agree_fields": 7,
+   "differ": {}
+  },
+  "d05": {
+   "agree_fields": 7,
+   "differ": {}
+  },
+  "d06": {
+   "agree_fields": 7,
+   "differ": {}
+  },
+  "d07": {
+   "agree_fields": 7,
+   "differ": {}
+  },
+  "d08": {
+   "agree_fields": 7,
+   "differ": {}
+  },
+  "d09": {
+   "agree_fields": 7,
+   "differ": {}
+  },
+  "d10": {
+   "agree_fields": 6,
+   "differ": {
+    "type": [
+     "suspension",
+     "other"
+    ]
+   }
+  }
+ },
+ "builder_vs_labeller2_total": "69 of 70 fields agree; 9 of 10 decisions agree on every field"
+}

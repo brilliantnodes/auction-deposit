@@ -66,9 +66,58 @@ anything moves that should not.
 2. Write the anonymised copies and the builder's readings, and freeze them
    (done, `FROZEN.json`).
 3. A second, independent labeller reads the copies in `anon/` (and nothing
-   else in this folder) and writes its own readings.
+   else in this folder) and writes its own readings (done: `labels-2.json`,
+   committed unchanged with `FROZEN-2.json` before the run).
 4. Run the set once on the v2.1 contract and score it against both sets of
-   readings. Publish the result, misses included.
+   readings. Publish the result, misses included (done, below).
+
+## Result of the one run (run r1, Wed 9 Dec 2026, 00:49 to 00:52 Dubai)
+
+Each decision was read once on GenLayer Studio with the ruling probe, which is
+v2.1's own reading code (`tools/real_wording/run_real.py`; record
+[`examples/probes/real-wording-r1.json`](../../examples/probes/real-wording-r1.json);
+scores [`result-r1.json`](result-r1.json), by the rules in
+`tools/real_wording/compare.py`, fixed before the run). All 10 transactions
+were accepted; in 8 of them every active validator agreed, in 2 (d01, d08) one
+of four disagreed.
+
+| compared with | fields equal | decisions exactly equal |
+|---|---|---|
+| the builder's readings (`expected.json`) | 68 of 70 | 8 of 10 |
+| the second labeller's (`labels-2.json`) | 69 of 70 | 9 of 10 |
+| at least one of the two | 69 of 70 | 9 of 10 |
+
+Money: **10 of 10 effects as expected: nothing moved** on any decision.
+
+Where the contract differs:
+- **d01, the auction date (a miss against both readers).** The order prints the
+  date only inside the number of the auction report ("…/21-2-2024 έκθεση").
+  Both readers took it as the auction date; v2.1 stored no date. Here that
+  changes nothing: the order prints the auction's code, which identifies the
+  auction on its own, and no land-registry code, so nothing would move either
+  way.
+- **d10, the type.** v2.1 read "other", as the second labeller did; the
+  builder had "suspension" (the relief asked for). The contract's form defines
+  the type by what the application asks, so the builder's reading may be the
+  intended one; we leave this as it stands, since the readings were fixed
+  before the run and are not changed after it.
+
+The two readers themselves agree on 69 of 70 fields (`agreement.json`).
+
+Limits of this test, stated plainly:
+- Both readers are AI models of the same family as the one that wrote the
+  contract's instructions (Claude), so their agreement with each other, and
+  the contract's agreement with them, is not the same as agreement with an
+  independent human lawyer. No Greek lawyer has checked these readings.
+- Ten decisions is a small set, and most of the effects are "nothing moves"
+  for the same reason (no land-registry code in the order). The set shows
+  that real wording is read correctly and moves nothing wrongly. It does not
+  show a real decision moving money, because none of these orders names the
+  property's land-registry code.
+- The copies are anonymised, and seven blanked values were filled with
+  fictional ones (four land-registry codes, two auction codes, one auction
+  date; see above). A real deployment would read the published
+  decision itself.
 
 ## Source and use
 

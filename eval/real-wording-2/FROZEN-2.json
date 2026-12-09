@@ -1,0 +1,23 @@
+{
+ "frozen_at": "2026-12-09T16:00+04:00 (2026-12-09T12:00Z)",
+ "note": "The independent labeller's readings of the second set, committed unchanged as received (it saw only the ten texts in texts/, whose hashes it matched; never edits.json, expected.json, the first set's labels or the repository), the scoring (tools/real_wording/compare2.py, which imports the first set's rules from compare.py unchanged) and the agreement between the two readings. Taken before any contract read any of the decisions.",
+ "labeller3_texts_sha256_checked": {
+  "d01": "21c3afad68fe7ffa9ac7fb674e2503ca3c9c1822fca937a09fdd0bbd9d8fd5bb",
+  "d02": "fd0c9da9878cc7fc864ed01347b77cc2cf23f47ee677bde71c4142cd72a4a38e",
+  "d03": "0fead6dc8940f606ab27c7110622e99a63a268d2552901063d3604a84fd7cd98",
+  "d04": "03118cf7cc00276ba74a02392c277c60a00aa34ba88408f081f0fb0655d691c4",
+  "d05": "b78824264259d4132b09e40c93ad384c345486f55f3912adfdf810fc5a7c683c",
+  "d06": "e0dce14bc61903f46c77da734040a37ad0ad895e36b61fe46a8cbc27bd88d06a",
+  "d07": "8b8898940e03bbf940e53d1e869f6a7f554f5a5687fa0dee35e4ce7caf928318",
+  "d08": "f219d66c348ec720d4ff9944a19939c77ccfc2faf316a86e4730a801a4ff7473",
+  "d09": "b99d519f7253188e13a9bd803df0b20646733d070fcdab654befbdd13594c34b",
+  "d10": "a9fba3eba4cb3834ffa08e9b72d777fc6fcbb0bc8deaa66f349c2eca2376f122"
+ },
+ "sha256": {
+  "eval/real-wording-2/labels-3.json": "70ea0fd805ac38b7595db3be031c41b9582f4d734c24c1d1d3f918dc54446c75",
+  "eval/real-wording-2/agreement.json": "f2226e1dd6f8a8676b1c85a999328742e66096fdf1a1f72695d26f63e3a17f61",
+  "tools/real_wording/compare2.py": "a5dc4dcc39ece8bafc4c03619de412eab3f4665de5c54cf489638649b8e04f5d",
+  "tools/real_wording/compare.py": "a8042503d213414438e28f763adbba17cde5d3cf45a5d6b1874f8f9ced9b3e9c",
+  "eval/real-wording-2/FROZEN.json": "ddea53352a7ac6ce9ce54d7fd1a6c7498a5479cae7484617f0673cbed620156a"
+ }
+}

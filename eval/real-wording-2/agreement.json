@@ -1,0 +1,51 @@
+{
+ "rules": "the first set's (tools/real_wording/compare.py), plus: money effects checked against expected.json",
+ "builder_vs_labeller3": {
+  "d01": {
+   "agree_fields": 7,
+   "differ": {}
+  },
+  "d02": {
+   "agree_fields": 7,
+   "differ": {}
+  },
+  "d03": {
+   "agree_fields": 7,
+   "differ": {}
+  },
+  "d04": {
+   "agree_fields": 7,
+   "differ": {}
+  },
+  "d05": {
+   "agree_fields": 7,
+   "differ": {}
+  },
+  "d06": {
+   "agree_fields": 7,
+   "differ": {}
+  },
+  "d07": {
+   "agree_fields": 7,
+   "differ": {}
+  },
+  "d08": {
+   "agree_fields": 7,
+   "differ": {}
+  },
+  "d09": {
+   "agree_fields": 7,
+   "differ": {}
+  },
+  "d10": {
+   "agree_fields": 6,
+   "differ": {
+    "type": [
+     "suspension",
+     "other"
+    ]
+   }
+  }
+ },
+ "builder_vs_labeller3_total": "69 of 70 fields agree; 9 of 10 decisions agree on every field"
+}

@@ -19,7 +19,7 @@ BUILD="${2:-bradbury/build/auction_deposit_packed.py}"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
-(cd "$ROOT" && git ls-files -co --exclude-standard -- contracts tests tools bradbury examples docs/rulings web/src/main.js gltest.config.yaml | tar -cf - -T -) | tar -xf - -C "$TMP"
+(cd "$ROOT" && git ls-files -co --exclude-standard -- contracts tests tools bradbury examples eval docs/rulings web/src/main.js gltest.config.yaml | tar -cf - -T -) | tar -xf - -C "$TMP"
 cp "$TMP/tests/conftest_v6.py" "$TMP/tests/direct/conftest.py"
 cd "$TMP"
 if [ "$BUILD" = "--v2" ]; then

@@ -18,17 +18,22 @@ ahead, M-E the date in the operative part as a whole token) are added.
 After the third audit (8 Dec 2026, v2.1) the third auditor's three surviving
 mutants (F6) and the mutants of the two code fixes (F3 the auction code in
 the order only and a date next to it, F4 a long decision keeps its order)
-are added.
+are added. After the final check (9 Dec 2026) its eight surviving mutants
+(V, R, G, C, D, M, FF, HH; tests in tests/v2/test_v2_final.py) are added.
+Every run writes a header line to the log with the sha256 of the contract
+and of the tests it ran, so the log shows which code it tested.
 Resumable: with --log FILE every result is appended to FILE as it comes, and
 a rerun with the same FILE skips the mutants already there.
 Each mutant runs tests/v2 and the whole v1.1 suite (tests/direct) against it
 (AD2_CONTRACT and AD_CONTRACT). contracts/auction_deposit_v2.py itself is
 never modified.
 """
+import hashlib
 import os
 import subprocess
 import sys
 import tempfile
+import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -311,6 +316,15 @@ V2 = [
     ("F4: the heading compared without folding", '        f = _fold(c.lower())\n', '        f = c\n'),
     ("F4: a piece cut mid-line at its start", '            return text[i + 1:] if keep_end else text[:i]', '            return text[i - 5:] if keep_end else text[:i]'),
     ("F4: the kept start ten times longer", 'RULING_HEAD_CHARS = 2500', 'RULING_HEAD_CHARS = 25000'),
+    # ---- after the final check of 9 Dec 2026: its eight surviving mutants (tests/v2/test_v2_final.py)
+    ("final V: the code in the order matched as a plain substring", '        if not _token_on_page(op, a_raw):\n            auction = ""', '        if a_raw not in op:\n            auction = ""'),
+    ("final R: the heading search collapses ASCII white space only", '        if c.isspace():', '        if c in " \\t\\n\\r":'),
+    ("final G: a marker line not stripped from a decision page", '    text = str(text or "").replace(PAGE_BEGIN, " ").replace(PAGE_END, " ").replace("=====", " ")', '    text = str(text or "").replace(PAGE_BEGIN, " ").replace(PAGE_END, " ")'),
+    ("final C: the cut mark not counted in the budget", '    room = PAGE_CHARS - len(head) - len(CUT) - len(op)', '    room = PAGE_CHARS - len(head) - len(op)'),
+    ("final D: no room left read as too long", '    if room < 0:\n        return TOO_LONG', '    if room <= 0:\n        return TOO_LONG'),
+    ("final M: a page of exactly the limit cut", '    if len(text) <= PAGE_CHARS:\n        return text\n    h = _operative_start(text)', '    if len(text) < PAGE_CHARS:\n        return text\n    h = _operative_start(text)'),
+    ("final FF: a dropped mark ends a white-space run", '        if f:\n            space = False', '        if True:\n            space = False'),
+    ("final HH: the kept start not stopped at the heading", '    head = _line_cut(text[:min(RULING_HEAD_CHARS, h)], keep_end=False)', '    head = _line_cut(text[:RULING_HEAD_CHARS], keep_end=False)'),
 ]
 
 EQUIVALENT_V2 = [
@@ -325,6 +339,13 @@ EQUIVALENT_V2 = [
     # _release_if_due is only called right after a pending objection ended, so its objection test is belt and braces.
     ("release with an objection pending", ' and s["objection"] != "PENDING" and s["hold_start"] and at >= _hold_end(t, s):', ' and s["hold_start"] and at >= _hold_end(t, s):'),
 ]
+
+
+def tests_sha256() -> str:
+    h = hashlib.sha256()
+    for f in sorted(p for p in (ROOT / "tests").rglob("*.py") if "__pycache__" not in p.parts):
+        h.update(str(f.relative_to(ROOT)).encode() + b"\0" + f.read_bytes() + b"\0")
+    return h.hexdigest()
 
 
 def nth_replace(src, old, new, k):
@@ -372,6 +393,11 @@ def main() -> int:
     if "--list" in sys.argv:
         print(f"{len(work)} mutants ({len(done)} already in the log)")
         return 0
+    if logf:
+        with logf.open("a") as f:
+            f.write(f"# run {time.strftime('%Y-%m-%d %H:%M:%S', time.gmtime())} UTC: contracts/auction_deposit_v2.py sha256 "
+                    f"{hashlib.sha256(SRC.encode('utf-8')).hexdigest()}, tests sha256 {tests_sha256()} "
+                    f"(every .py file under tests/, in path order); mutants to run now: {len([w for w in work if (w[0], w[1]) not in done])}\n")
     caught = sum(1 for i, name, _p in work if done.get((i, name)))
     for i, name, _p in work:
         if (i, name) in done:

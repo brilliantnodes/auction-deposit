@@ -146,7 +146,7 @@ Limits of this test, stated plainly:
 
 The same copies with the property's land-registry code added to seven orders,
 read once on v2.1 after the expected money effects were frozen: 10 of 10
-money effects as frozen, four of them moving money. See
+money effects as frozen (for four of them v2.1's code gave 'every deposit back'; read with the ruling probe, so no deposits were held). See
 [`eval/real-wording-2/`](../real-wording-2/).
 
 ## Source and use

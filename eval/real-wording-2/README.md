@@ -69,11 +69,13 @@ scores [`result-r2.json`](result-r2.json), by the rules fixed before the run
 in `tools/real_wording/compare2.py`). All 10 transactions were accepted; in 9
 of them every active validator agreed, in one (d09) one of four disagreed.
 
-**Money: 10 of 10 effects as frozen.** All four decisions that should move
-money did: d01 and d03 annulled the auction (every deposit back), d06 and d07
-suspended it (every deposit back). All six that should not, did not: d02 and
-d04 (conditional), d05 (accepted only in part), d08, d09 and d10 (no
-land-registry code in the order).
+**10 of 10 money effects as frozen:** for the two annulments (d01, d03) and
+the two suspensions (d06, d07), v2.1's own code gave the effect 'every deposit
+back'; for the two conditional suspensions (d02, d04), the partial acceptance
+(d05) and the three orders without the code (d08, d09, d10) it gave 'nothing
+moves'. (Read with the ruling probe, v2.1's reading and effect code on its
+own: no deposits were held in this run. Deposits moving on a ruling are shown
+in the live runs v2d and v2e, on decisions we wrote.)
 
 | compared with | fields equal | decisions exactly equal |
 |---|---|---|
@@ -89,8 +91,8 @@ Where the contract differs:
 - **d01, the auction date (a miss against both readers, as in the first
   set).** The order prints the date only inside the number of the auction
   report ("…/21-2-2024 έκθεση"). Both readers took it; v2.1 stored no date. The
-  order's own auction code identified the auction, so the annulment moved the
-  money as frozen.
+  order's own auction code identified the auction, so the effect was the
+  annulment, as frozen.
 - **d10, the type.** v2.1 read "other", as the labeller did; the builder had
   "suspension". No effect on money (the application is rejected).
 

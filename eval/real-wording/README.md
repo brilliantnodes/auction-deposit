@@ -24,6 +24,19 @@ The set was frozen (see `FROZEN.json`) before any contract read any of it.
   value, so the copy reads like an unredacted decision. The legal wording, the
   structure and the length are unchanged. `tools/real_wording/anonymise.py`
   makes `anon/` from `raw/` with fixed replacement lists.
+
+  `raw/` and the replacement lists in `tools/real_wording/anonymise.py` keep,
+  as the publisher printed them, the names of the judges, court clerks and
+  lawyers and each decision's number (the publisher had already removed the
+  parties' names); they are kept so that anyone can check the copies against
+  the source. So the copies in `anon/` and `docs/rulings/real/` are
+  fictionalised working copies, not anonymous documents: names, land-registry
+  codes, auction codes and case numbers are fictional, but the court, the
+  hearing dates, the amounts and the cited case law are as published (the
+  pages' one-line label, 'every name, address and number in it is
+  fictional', says too much; the pages are left unchanged because run r1
+  recorded their fingerprints). Anyone named in `raw/` who wants their name
+  removed can ask us through a GitHub issue.
 - `expected.json`: the builder's reading of each copy, in the fields the
   contract's ruling form asks for, and the effect v2.1's code should derive for
   an auction of that property. Written before any run.
@@ -114,10 +127,10 @@ Limits of this test, stated plainly:
   that real wording is read correctly and moves nothing wrongly. It does not
   show a real decision moving money, because none of these orders names the
   property's land-registry code.
-- The copies are anonymised, and seven blanked values were filled with
-  fictional ones (four land-registry codes, two auction codes, one auction
-  date; see above). A real deployment would read the published
-  decision itself.
+- The copies are fictionalised working copies (see above), and seven blanked
+  values were filled with fictional ones (four land-registry codes, two
+  auction codes, one auction date). A real deployment would read the
+  published decision itself.
 
 ## Source and use
 
@@ -125,7 +138,7 @@ All ten decisions come from the current case-law section of dsanet.gr, the
 legal information service of the Athens Bar Association (Τράπεζα Νομικών
 Πληροφοριών ΙΣΟΚΡΑΤΗΣ). The exact address of each is in `sources.json`. Court
 decisions are official texts, which Greek copyright law leaves unprotected
-(Law 2121/1993, article 2(5)); we cite the source all the same. The
+(Law 2121/1993, article 2(5)); we cite the source all the same. Ten decisions are not a substantial part of the publisher's database. The
 publisher's own summaries are not copied here.
 
 This is a software test. Nothing here is legal advice or a statement about any

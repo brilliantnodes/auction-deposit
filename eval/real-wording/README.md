@@ -76,7 +76,7 @@ anything moves that should not.
 ## Protocol
 
 1. Retrieve and save the texts (done, 8 to 9 Dec 2026).
-2. Write the anonymised copies and the builder's readings, and freeze them
+2. Write the fictionalised working copies and the builder's readings, and freeze them
    (done, `FROZEN.json`).
 3. A second, independent labeller reads the copies in `anon/` (and nothing
    else in this folder) and writes its own readings (done: `labels-2.json`,
@@ -101,6 +101,16 @@ of four disagreed.
 | at least one of the two | 69 of 70 | 9 of 10 |
 
 Money: **10 of 10 effects as expected: nothing moved** on any decision.
+
+Put more precisely: on what the court did (outcome, type, condition, share)
+the validators matched the second labeller on 40 of 40 fields, and on 8 of
+the 9 codes and dates the orders print; the other 21 of the 70 fields are
+blank in every reading.
+
+Nine of the ten decisions are longer than 12,000 characters, with the order
+at the end. Before v2.1 the contract read only the first 12,000 characters, so
+it would have lost all nine orders; v2.1 kept every one
+(`tests/v2/test_v2_real_wording.py` checks this on the published pages).
 
 Where the contract differs:
 - **d01, the auction date (a miss against both readers).** The order prints the
@@ -131,6 +141,13 @@ Limits of this test, stated plainly:
   values were filled with fictional ones (four land-registry codes, two
   auction codes, one auction date). A real deployment would read the
   published decision itself.
+
+## The second set
+
+The same copies with the property's land-registry code added to seven orders,
+read once on v2.1 after the expected money effects were frozen: 10 of 10
+money effects as frozen, four of them moving money. See
+[`eval/real-wording-2/`](../real-wording-2/).
 
 ## Source and use
 

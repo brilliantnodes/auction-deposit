@@ -317,6 +317,13 @@ def ai_section(sett, hset, base):
 <p class="small">On these 26 the seven-phrase rule list is perfect by construction: it was written after seeing them. Runs g1 and g2 (6 Dec) used the first AI instructions, which named the trick words ({ox} of {on} readings exactly right); run g3 uses the instructions without them ({g3x} of {g3n} effects right).</p></div>
 <details><summary class="small">Decision by decision (first 26)</summary><div class="card" style="overflow-x:auto">{ruling_table(sett, base, new1 + old)}</div></details>
 <p class="small">Fine print. The held-out decisions were written by the same team that wrote the contract and the rules, so they are not independent; their expected readings were committed (commit 9f4b25d) before the run. The new AI instructions and the held-out set were written in the same session and committed together in that commit, so the instructions were not frozen before the set was written. After the second audit the rule tables count capitals and small letters alike, which raised the best held-out rule score from 15 to 16. Day-1 gate, set before the first run: at least 90% of agreed readings exactly the expected reading. Scripts: <a href="{REPO}/blob/main/tools/baseline.py">tools/baseline.py</a>, <a href="{REPO}/blob/main/tools/make_heldout.py">tools/make_heldout.py</a>, records in <a href="{REPO}/tree/main/examples/probes">examples/probes</a>.</p>
+<h3>Real court decisions</h3>
+<div class="card"><p>Ten published Greek first-instance decisions, as fictionalised working copies (names and numbers fictional, the court's wording as published), read once each on contract v2.1, with two readings fixed before any contract read them: the builder's and an independent labeller's.</p>
+<ul>
+<li><b>As published:</b> nine of the ten are longer than 12,000 characters, with the order at the end; before v2.1 the contract would have lost all nine orders, and v2.1 kept every one. On what the court did (outcome, type, condition, share) the validators matched the labeller on 40 of 40 fields, and on 8 of the 9 codes and dates the orders print. Nothing moved, as expected: no published order prints the property's land-registry code.</li>
+<li><b>With the land-registry code in the order:</b> the same copies with a fictional code added to seven orders, the way real orders print it, and the money effects frozen first: <b>10 of 10 money effects as frozen</b> (two annulments and two suspensions refunded every deposit; six decisions moved nothing).</li>
+</ul>
+<p class="small">Misses: one decision's auction date, printed only inside the auction report's number (no effect on money); one decision's type, where the contract agreed with the labeller and not the builder. Both readers are AI models of the same family as the one that wrote the contract's instructions; no Greek lawyer checked them; the second set's codes were added by the team. Everything: <a href="{REPO}/tree/main/eval/real-wording">eval/real-wording</a> and <a href="{REPO}/tree/main/eval/real-wording-2">eval/real-wording-2</a>.</p></div>
 """
 
 
@@ -379,7 +386,8 @@ def index():
 <li>Conditional, partial and share-only orders move nothing: the record (or a person) decides what happens next.</li>
 {LIMITS_READING}
 <li>The Greek phrase tables are written for this demo and have not been checked against real platform wording. Look-alike letters from another script read as unclear. An auction code typed with Greek look-alike letters (a Greek Ε or Α in «ΕΑ-24117») is not a valid code, so the whole decision gives no reading and nothing moves.</li>
-<li>The held-out decisions were written by the same team as the contract; an independent set would be a stronger test.</li>
+<li>The held-out decisions were written by the same team as the contract; an independent set would be a stronger test. The real decisions were read by AI labellers of the same family, not by a lawyer, and the land-registry codes in the second set's orders were added by the team.</li>
+<li>Code finds the court's order only by its standard heading «ΓΙΑ ΤΟΥΣ ΛΟΓΟΥΣ ΑΥΤΟΥΣ»: other forms («ΔΙΑ ΤΑΥΤΑ», a letter-spaced or look-alike heading) give no reading (it fails safe); an earlier order quoted with its heading in the reasons weakens the code's check of where the auction code stands (only the validators then tell the quote from the order); a footer after the order that contains the heading makes the decision unreadable; a very large page can make a reading run out of time, but never moves money.</li>
 <li>5 test GEN from abandoned Try it auctions (1 on 0xDA9A…2835, 2 on 0x01bd…52F0, 2 on 0xE719…b2BA) sit credited to temporary browser accounts whose keys were not kept; they cannot be withdrawn.</li>
 <li>Test GEN only; fictional demo; not legal advice.</li>
 </ul>

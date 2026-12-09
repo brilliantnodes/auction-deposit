@@ -1,3 +1,4 @@
+# run 2026-12-09 12:13:40 UTC: contracts/auction_deposit_v2.py sha256 ac6a6025e41b475ac4fd9dee23dcb24306946ef98ffbfcb96575b19f956a6a1c, tests sha256 24fdde9779725a47ce2bfc63a6bf8da8343e9d0083d6064190de4090761c1ae7 (every .py file under tests/, in path order); mutants to run now: 394
 caught    1 v1.1: label not stripped
 caught    2 v1.1: label stripped without a separator
 caught    3 v1.1: label match case-sensitive
@@ -384,7 +385,15 @@ caught  383 v2: F4: white space not collapsed
 caught  384 v2: F4: the heading compared without folding
 caught  385 v2: F4: a piece cut mid-line at its start
 caught  386 v2: F4: the kept start ten times longer
+caught  387 v2: final V: the code in the order matched as a plain substring
+caught  388 v2: final R: the heading search collapses ASCII white space only
+caught  389 v2: final G: a marker line not stripped from a decision page
+caught  390 v2: final C: the cut mark not counted in the budget
+caught  391 v2: final D: no room left read as too long
+caught  392 v2: final M: a page of exactly the limit cut
+caught  393 v2: final FF: a dropped mark ends a white-space run
+caught  394 v2: final HH: the kept start not stopped at the heading
 
 5 further changes listed as equivalent in tools/mutate_v2.py, with the reasons
 
-386 of 386 mutants caught (159 from v1.1, 227 new in v2)
+394 of 394 mutants caught (159 from v1.1, 235 new in v2)

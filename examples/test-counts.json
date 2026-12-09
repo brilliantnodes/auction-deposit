@@ -1,3 +1,3 @@
-{"note": "From the pytest runs of 8 Dec 2026 (Dubai) after the third audit's fixes, contract v2.1 (GenVM v0.2 direct mode, genlayer-test 0.29.2; GenVM v0.6 via tools/test_v6.sh, packed Bradbury build, genlayer-test 0.30.0rc2).",
- "v2_suite_passed": 661, "v2_functions": 240, "v11_on_v2": "259 passed, 28 skipped", "v11_on_v11": "259 passed, 28 skipped",
- "v06": "920 passed, 28 skipped", "v06_v11_build": "259 passed, 28 skipped"}
+{"note": "From the pytest runs of 9 Dec 2026 (Dubai) after the final check, contract v2.1 unchanged (GenVM v0.2 direct mode, genlayer-test 0.29.2; GenVM v0.6 via tools/test_v6.sh, packed Bradbury build, genlayer-test 0.30.0rc2).",
+ "v2_suite_passed": 674, "v2_functions": 252, "v11_on_v2": "259 passed, 28 skipped", "v11_on_v11": "259 passed, 28 skipped",
+ "v06": "933 passed, 28 skipped", "v06_v11_build": "259 passed, 28 skipped"}

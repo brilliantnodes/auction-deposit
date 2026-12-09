@@ -1,0 +1,29 @@
+{
+ "frozen_at": "2026-12-09T15:49+04:00 (2026-12-09T11:49Z)",
+ "note": "Taken after the edited copies, their pages and the builder's readings and money effects were written, and before any contract read any of them.",
+ "sha256": {
+  "eval/real-wording-2/texts/d01.txt": "21c3afad68fe7ffa9ac7fb674e2503ca3c9c1822fca937a09fdd0bbd9d8fd5bb",
+  "eval/real-wording-2/texts/d02.txt": "fd0c9da9878cc7fc864ed01347b77cc2cf23f47ee677bde71c4142cd72a4a38e",
+  "eval/real-wording-2/texts/d03.txt": "0fead6dc8940f606ab27c7110622e99a63a268d2552901063d3604a84fd7cd98",
+  "eval/real-wording-2/texts/d04.txt": "03118cf7cc00276ba74a02392c277c60a00aa34ba88408f081f0fb0655d691c4",
+  "eval/real-wording-2/texts/d05.txt": "b78824264259d4132b09e40c93ad384c345486f55f3912adfdf810fc5a7c683c",
+  "eval/real-wording-2/texts/d06.txt": "e0dce14bc61903f46c77da734040a37ad0ad895e36b61fe46a8cbc27bd88d06a",
+  "eval/real-wording-2/texts/d07.txt": "8b8898940e03bbf940e53d1e869f6a7f554f5a5687fa0dee35e4ce7caf928318",
+  "eval/real-wording-2/texts/d08.txt": "f219d66c348ec720d4ff9944a19939c77ccfc2faf316a86e4730a801a4ff7473",
+  "eval/real-wording-2/texts/d09.txt": "b99d519f7253188e13a9bd803df0b20646733d070fcdab654befbdd13594c34b",
+  "eval/real-wording-2/texts/d10.txt": "a9fba3eba4cb3834ffa08e9b72d777fc6fcbb0bc8deaa66f349c2eca2376f122",
+  "docs/rulings/real2/d01.html": "392a1769ee559e4e595373bfe4c2f32a15915f64063c4d9b82b97d137112b1c5",
+  "docs/rulings/real2/d02.html": "bff6518260bc52b51e4d72b49c75dc8bd865d4fbbb6e0d5d1ff33aed991eab60",
+  "docs/rulings/real2/d03.html": "b1598d1a1c3f262e8c0c37afd1371d10834bd144c31b7b5c42dc68741e765463",
+  "docs/rulings/real2/d04.html": "89336ba2cdd6a632d96286b2baa3322a11133577b3467d162092006c750cbcf7",
+  "docs/rulings/real2/d05.html": "d19f443cb1584cd24fbb4d3d57e7241e9add9df0787eb18baecc32874b1f952d",
+  "docs/rulings/real2/d06.html": "56fdda262130dd87eb79655bc0cc9fc7377ae4bcda6eaa7523931fec7cc65771",
+  "docs/rulings/real2/d07.html": "afe09d3413832155536beadf273f9aa29e48498c1bd51245f00b44b8b4d59c46",
+  "docs/rulings/real2/d08.html": "48681c591a38e0c4e7dca86efd11c15a216faf6a1624ee420f264b7be56573c7",
+  "docs/rulings/real2/d09.html": "2b4fbecb56fbdacf10a9e331789c5f9e3f64738cf13cd4f353869b4516dea0d9",
+  "docs/rulings/real2/d10.html": "207101db07ee2357e93ea3318e9ce02eaca32d243c9d894c67ebc25577aa714c",
+  "eval/real-wording-2/edits.json": "5546e4c3f3ef11862890532cd2f50e4404f4a07195dd2d3ea5126145032ad40d",
+  "eval/real-wording-2/expected.json": "f0a0420ad8dae18f5555d0201062053ef7213e5eca8dd4cf036dbd2a89be57b4",
+  "tools/real_wording/make_set2.py": "3b5abbe32eff772d5728eac46b856293d6de48b6e8843588c3bd378508ed0948"
+ }
+}

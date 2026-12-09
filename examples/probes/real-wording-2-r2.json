@@ -1,0 +1,433 @@
+{
+ "tag": "r2",
+ "net": "studio",
+ "probe_sha256": "288f0173debc96c541af02ae0539c72e51d6556b10717129c96ea38da3881fb0",
+ "v2_sha256": "ac6a6025e41b475ac4fd9dee23dcb24306946ef98ffbfcb96575b19f956a6a1c",
+ "frozen_sha256": "ddea53352a7ac6ce9ce54d7fd1a6c7498a5479cae7484617f0673cbed620156a",
+ "frozen2_sha256": "7e5320ca25ebf4e46ac362c58d4962f9a2a55b9447475b2e21d2c543399e24eb",
+ "pages_sha256": {
+  "d01": "392a1769ee559e4e595373bfe4c2f32a15915f64063c4d9b82b97d137112b1c5",
+  "d02": "bff6518260bc52b51e4d72b49c75dc8bd865d4fbbb6e0d5d1ff33aed991eab60",
+  "d03": "b1598d1a1c3f262e8c0c37afd1371d10834bd144c31b7b5c42dc68741e765463",
+  "d04": "89336ba2cdd6a632d96286b2baa3322a11133577b3467d162092006c750cbcf7",
+  "d05": "d19f443cb1584cd24fbb4d3d57e7241e9add9df0787eb18baecc32874b1f952d",
+  "d06": "56fdda262130dd87eb79655bc0cc9fc7377ae4bcda6eaa7523931fec7cc65771",
+  "d07": "afe09d3413832155536beadf273f9aa29e48498c1bd51245f00b44b8b4d59c46",
+  "d08": "48681c591a38e0c4e7dca86efd11c15a216faf6a1624ee420f264b7be56573c7",
+  "d09": "2b4fbecb56fbdacf10a9e331789c5f9e3f64738cf13cd4f353869b4516dea0d9",
+  "d10": "207101db07ee2357e93ea3318e9ce02eaca32d243c9d894c67ebc25577aa714c"
+ },
+ "site": "https://brilliantnodes.github.io/auction-deposit/rulings/real2/",
+ "started_utc": "2026-12-09 12:00:59",
+ "started_dubai": "2026-12-09 16:00:59",
+ "contracts": [
+  {
+   "group": 0,
+   "address": "0x5267662E107EECBbd7ced315d5d8a495c0955E22",
+   "deploy_tx": "0x78c9eb13c8b3bb2072256f73dd071153c53b907b4b1224b98e78b89243b00f80",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS"
+  },
+  {
+   "group": 1,
+   "address": "0x573d6c21E1CD6Cc9413A5C8F5A6FA8ed8464C883",
+   "deploy_tx": "0xfbb5d3060de9c014814d21b7ee5c42c9fb2d1ba482cbde389f4cd991a9250a6e",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS"
+  }
+ ],
+ "readings": {
+  "d01": {
+   "id": "d01",
+   "tx": "0x80aece5d7ebc39a8e54819658114624e4e85f1c5e789aba2621388b7004d4ade",
+   "args": [
+    "d01",
+    "https://brilliantnodes.github.io/auction-deposit/rulings/real2/d01.html",
+    "001570412345",
+    "991571",
+    100,
+    1708509600
+   ],
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "ruling": {
+    "auction": "991571",
+    "conditional": false,
+    "date": "",
+    "kaek": "001570412345",
+    "kind": "READ",
+    "outcome": "GRANTS",
+    "scope": "WHOLE",
+    "share": 100,
+    "type": "ANNULMENT"
+   },
+   "effect": "ANNULS",
+   "why": "the court annuls the auction",
+   "votes": {
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "agree",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "idle",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "idle"
+   },
+   "seconds": 33,
+   "at_utc": "2026-12-09 12:01:40",
+   "at_dubai": "2026-12-09 16:01:40",
+   "contract": "0x5267662E107EECBbd7ced315d5d8a495c0955E22",
+   "error": null
+  },
+  "d06": {
+   "id": "d06",
+   "tx": "0x1d2b41881db8fd232eb5dcc3cdaa3b8914153dde648647a984bb5befa3c4e776",
+   "args": [
+    "d06",
+    "https://brilliantnodes.github.io/auction-deposit/rulings/real2/d06.html",
+    "001198076540",
+    "991198",
+    100,
+    1784109600
+   ],
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "ruling": {
+    "auction": "991198",
+    "conditional": false,
+    "date": "2026-07-15",
+    "kaek": "001198076540",
+    "kind": "READ",
+    "outcome": "GRANTS",
+    "scope": "WHOLE",
+    "share": 100,
+    "type": "SUSPENSION"
+   },
+   "effect": "SUSPENDS",
+   "why": "the court suspends the auction",
+   "votes": {
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "idle",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "idle"
+   },
+   "seconds": 46,
+   "at_utc": "2026-12-09 12:01:53",
+   "at_dubai": "2026-12-09 16:01:53",
+   "contract": "0x573d6c21E1CD6Cc9413A5C8F5A6FA8ed8464C883",
+   "error": null
+  },
+  "d02": {
+   "id": "d02",
+   "tx": "0x4c429a2c48add288ceab66c9903db19f9008135a235ebb06a1d9b10f5235008d",
+   "args": [
+    "d02",
+    "https://brilliantnodes.github.io/auction-deposit/rulings/real2/d02.html",
+    "001180334512",
+    "991132",
+    50,
+    1704880800
+   ],
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "ruling": {
+    "auction": "",
+    "conditional": true,
+    "date": "2024-01-10",
+    "kaek": "001180334512",
+    "kind": "READ",
+    "outcome": "GRANTS",
+    "scope": "SHARE",
+    "share": 50,
+    "type": "SUSPENSION"
+   },
+   "effect": "NONE",
+   "why": "granted on a condition (for example a guarantee): the record decides",
+   "votes": {
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "agree",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "idle",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "idle"
+   },
+   "seconds": 41,
+   "at_utc": "2026-12-09 12:02:21",
+   "at_dubai": "2026-12-09 16:02:21",
+   "contract": "0x5267662E107EECBbd7ced315d5d8a495c0955E22",
+   "error": null
+  },
+  "d07": {
+   "id": "d07",
+   "tx": "0x694189a09c1d189b34b5002a4ee1ddf45b10c7622b09fd1a6929886799b2ca32",
+   "args": [
+    "d07",
+    "https://brilliantnodes.github.io/auction-deposit/rulings/real2/d07.html",
+    "001094038826",
+    "991094",
+    100,
+    1749636000
+   ],
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "ruling": {
+    "auction": "",
+    "conditional": false,
+    "date": "2025-06-11",
+    "kaek": "001094038826",
+    "kind": "READ",
+    "outcome": "GRANTS",
+    "scope": "WHOLE",
+    "share": 100,
+    "type": "SUSPENSION"
+   },
+   "effect": "SUSPENDS",
+   "why": "the court suspends the auction",
+   "votes": {
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "agree",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "idle",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "idle"
+   },
+   "seconds": 63,
+   "at_utc": "2026-12-09 12:02:56",
+   "at_dubai": "2026-12-09 16:02:56",
+   "contract": "0x573d6c21E1CD6Cc9413A5C8F5A6FA8ed8464C883",
+   "error": null
+  },
+  "d03": {
+   "id": "d03",
+   "tx": "0xe4605b89016f03493cad5b491fe8ad39b08793f339549b77d0f4faee2943815b",
+   "args": [
+    "d03",
+    "https://brilliantnodes.github.io/auction-deposit/rulings/real2/d03.html",
+    "001429073318",
+    "991429",
+    100,
+    1694599200
+   ],
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "ruling": {
+    "auction": "991429",
+    "conditional": false,
+    "date": "2023-09-13",
+    "kaek": "001429073318",
+    "kind": "READ",
+    "outcome": "GRANTS",
+    "scope": "WHOLE",
+    "share": 100,
+    "type": "ANNULMENT"
+   },
+   "effect": "ANNULS",
+   "why": "the court annuls the auction",
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "idle",
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "idle"
+   },
+   "seconds": 45,
+   "at_utc": "2026-12-09 12:03:06",
+   "at_dubai": "2026-12-09 16:03:06",
+   "contract": "0x5267662E107EECBbd7ced315d5d8a495c0955E22",
+   "error": null
+  },
+  "d08": {
+   "id": "d08",
+   "tx": "0xe17dc04fb30ca51cab0a76ca56da0c8ac84710b1d466e709dd816d610e109a04",
+   "args": [
+    "d08",
+    "https://brilliantnodes.github.io/auction-deposit/rulings/real2/d08.html",
+    "001037000008",
+    "991037",
+    100,
+    1739354400
+   ],
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "ruling": {
+    "auction": "",
+    "conditional": false,
+    "date": "",
+    "kaek": "",
+    "kind": "READ",
+    "outcome": "PARTIAL",
+    "scope": "WHOLE",
+    "share": 100,
+    "type": "ANNULMENT"
+   },
+   "effect": "NONE",
+   "why": "the operative part prints no land-registry code",
+   "votes": {
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "idle",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "idle"
+   },
+   "seconds": 28,
+   "at_utc": "2026-12-09 12:03:25",
+   "at_dubai": "2026-12-09 16:03:25",
+   "contract": "0x573d6c21E1CD6Cc9413A5C8F5A6FA8ed8464C883",
+   "error": null
+  },
+  "d04": {
+   "id": "d04",
+   "tx": "0x7b3d69bfd4dfc5a0878e3a9b8cbf86b98903ff89147f9d47c1812f0994955284",
+   "args": [
+    "d04",
+    "https://brilliantnodes.github.io/auction-deposit/rulings/real2/d04.html",
+    "001443025117/0/2",
+    "991509",
+    100,
+    1765965600
+   ],
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "ruling": {
+    "auction": "991509",
+    "conditional": true,
+    "date": "2025-12-17",
+    "kaek": "001443025117/0/2",
+    "kind": "READ",
+    "outcome": "GRANTS",
+    "scope": "WHOLE",
+    "share": 100,
+    "type": "SUSPENSION"
+   },
+   "effect": "NONE",
+   "why": "granted on a condition (for example a guarantee): the record decides",
+   "votes": {
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "agree",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "idle",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "idle"
+   },
+   "seconds": 24,
+   "at_utc": "2026-12-09 12:03:30",
+   "at_dubai": "2026-12-09 16:03:30",
+   "contract": "0x5267662E107EECBbd7ced315d5d8a495c0955E22",
+   "error": null
+  },
+  "d09": {
+   "id": "d09",
+   "tx": "0x62a0ee6be812f728fa86d168d479f314a149b092f1f2893476f23ecdf13ec55e",
+   "args": [
+    "d09",
+    "https://brilliantnodes.github.io/auction-deposit/rulings/real2/d09.html",
+    "001634000009",
+    "991634",
+    100,
+    1727258400
+   ],
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "ruling": {
+    "auction": "",
+    "conditional": false,
+    "date": "",
+    "kaek": "",
+    "kind": "READ",
+    "outcome": "PARTIAL",
+    "scope": "WHOLE",
+    "share": 100,
+    "type": "SUSPENSION"
+   },
+   "effect": "NONE",
+   "why": "the operative part prints no land-registry code",
+   "votes": {
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "idle",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "disagree"
+   },
+   "seconds": 32,
+   "at_utc": "2026-12-09 12:03:57",
+   "at_dubai": "2026-12-09 16:03:57",
+   "contract": "0x573d6c21E1CD6Cc9413A5C8F5A6FA8ed8464C883",
+   "error": null
+  },
+  "d05": {
+   "id": "d05",
+   "tx": "0x55f923259fdab31700b63bc66b74d71f642ec7e9ff8b548bd683e27bdac03f12",
+   "args": [
+    "d05",
+    "https://brilliantnodes.github.io/auction-deposit/rulings/real2/d05.html",
+    "001617052291",
+    "991617",
+    100,
+    1713952800
+   ],
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "ruling": {
+    "auction": "",
+    "conditional": false,
+    "date": "2024-04-24",
+    "kaek": "001617052291",
+    "kind": "READ",
+    "outcome": "PARTIAL",
+    "scope": "WHOLE",
+    "share": 100,
+    "type": "ANNULMENT"
+   },
+   "effect": "NONE",
+   "why": "the court does not grant the annulment application (partial)",
+   "votes": {
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "idle",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "agree",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "idle"
+   },
+   "seconds": 28,
+   "at_utc": "2026-12-09 12:03:58",
+   "at_dubai": "2026-12-09 16:03:58",
+   "contract": "0x5267662E107EECBbd7ced315d5d8a495c0955E22",
+   "error": null
+  },
+  "d10": {
+   "id": "d10",
+   "tx": "0xf30de10c4de406f67f42d4f6552e638482a16474e51c5a19fdce7cc643899ea0",
+   "args": [
+    "d10",
+    "https://brilliantnodes.github.io/auction-deposit/rulings/real2/d10.html",
+    "001810000010",
+    "991810",
+    100,
+    1768989600
+   ],
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "ruling": {
+    "auction": "",
+    "conditional": false,
+    "date": "",
+    "kaek": "",
+    "kind": "READ",
+    "outcome": "REJECTS",
+    "scope": "WHOLE",
+    "share": 100,
+    "type": "OTHER"
+   },
+   "effect": "NONE",
+   "why": "the operative part prints no land-registry code",
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "agree",
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "agree",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "idle",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "idle"
+   },
+   "seconds": 15,
+   "at_utc": "2026-12-09 12:04:12",
+   "at_dubai": "2026-12-09 16:04:12",
+   "contract": "0x573d6c21E1CD6Cc9413A5C8F5A6FA8ed8464C883",
+   "error": null
+  }
+ },
+ "finished_utc": "2026-12-09 12:04:12",
+ "finished_dubai": "2026-12-09 16:04:12"
+}

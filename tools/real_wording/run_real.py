@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Run the real-wording set once on v2.1 (GenLayer Studio), with the ruling probe.
 
-    LIVE_KEY_DIR=/home/claude/ic-keys-auctiondeposit /home/claude/live-venv/bin/python tools/real_wording/run_real.py <tag>
+    LIVE_KEY_DIR=/home/claude/ic-keys-auctiondeposit /home/claude/live-venv/bin/python tools/real_wording/run_real.py <tag> [--set2]
 
 The probe (tools/probes/ruling_probe.py) is v2.1's own source with one extra
 write that runs read_ruling()'s leader and validator code on one address and
@@ -10,7 +10,9 @@ Each decision is read exactly once, with its own terms from expected.json
 (this property's KAEK, an auction code, the share, deposits closing at noon
 on the auction day, Greek time). Nothing is resent: a reading that times out
 or is refused counts as a miss. Writes examples/probes/real-wording-<tag>.json
-as it goes; score it with tools/real_wording/compare.py.
+as it goes; score it with tools/real_wording/compare.py. With --set2 it reads
+the second set (eval/real-wording-2, pages docs/rulings/real2) and writes
+examples/probes/real-wording-2-<tag>.json; score it with compare2.py.
 """
 import calendar
 import hashlib
@@ -43,13 +45,17 @@ def noon_utc(day: str) -> int:
 
 
 def main() -> None:
+    global SET, SITE
     tag = sys.argv[1]
+    pages, name = "real", "real-wording"
+    if "--set2" in sys.argv:
+        SET, SITE, pages, name = ROOT / "eval" / "real-wording-2", SITE.replace("/real/", "/real2/"), "real2", "real-wording-2"
     exp = json.loads((SET / "expected.json").read_text(encoding="utf-8"))["readings"]
     h = lambda p: hashlib.sha256(Path(p).read_bytes()).hexdigest()
-    rec_path = ROOT / "examples" / "probes" / f"real-wording-{tag}.json"
+    rec_path = ROOT / "examples" / "probes" / f"{name}-{tag}.json"
     rec = {"tag": tag, "net": "studio", "probe_sha256": h(PROBE), "v2_sha256": h(ROOT / "contracts" / "auction_deposit_v2.py"),
            "frozen_sha256": h(SET / "FROZEN.json"), "frozen2_sha256": h(SET / "FROZEN-2.json"),
-           "pages_sha256": {k: h(ROOT / "docs" / "rulings" / "real" / f"{k}.html") for k in exp},
+           "pages_sha256": {k: h(ROOT / "docs" / "rulings" / pages / f"{k}.html") for k in exp}, "site": SITE,
            "started_utc": utc(), "started_dubai": dubai(), "contracts": [], "readings": {}}
 
     def flush():
@@ -59,7 +65,7 @@ def main() -> None:
     flush()
     ids = sorted(exp)
     groups = [ids[0:5], ids[5:10]]
-    S.make_accounts(f"real-wording-{tag}", [f"p{i}" for i in range(len(groups))], fund=100)
+    S.make_accounts(f"{name}-{tag}", [f"p{i}" for i in range(len(groups))], fund=100)
 
     def run_group(ig):
         i, ks = ig

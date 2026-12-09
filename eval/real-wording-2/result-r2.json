@@ -1,0 +1,839 @@
+{
+ "rules": "the first set's (tools/real_wording/compare.py), plus: money effects checked against expected.json",
+ "builder_vs_labeller3": {
+  "d01": {
+   "agree_fields": 7,
+   "differ": {}
+  },
+  "d02": {
+   "agree_fields": 7,
+   "differ": {}
+  },
+  "d03": {
+   "agree_fields": 7,
+   "differ": {}
+  },
+  "d04": {
+   "agree_fields": 7,
+   "differ": {}
+  },
+  "d05": {
+   "agree_fields": 7,
+   "differ": {}
+  },
+  "d06": {
+   "agree_fields": 7,
+   "differ": {}
+  },
+  "d07": {
+   "agree_fields": 7,
+   "differ": {}
+  },
+  "d08": {
+   "agree_fields": 7,
+   "differ": {}
+  },
+  "d09": {
+   "agree_fields": 7,
+   "differ": {}
+  },
+  "d10": {
+   "agree_fields": 6,
+   "differ": {
+    "type": [
+     "suspension",
+     "other"
+    ]
+   }
+  }
+ },
+ "builder_vs_labeller3_total": "69 of 70 fields agree; 9 of 10 decisions agree on every field",
+ "contract": {
+  "d01": {
+   "contract": {
+    "page": true,
+    "outcome": "grants",
+    "type": "annulment",
+    "conditional": false,
+    "share": 100,
+    "kaek": "001570412345",
+    "auction": "991571",
+    "date": ""
+   },
+   "no_reading": null,
+   "effect": "ANNULS",
+   "effect_expected": "ANNULS",
+   "effect_right": true,
+   "why": "the court annuls the auction",
+   "fields": {
+    "outcome": {
+     "contract": "grants",
+     "builder": "grants",
+     "labeller3": "grants",
+     "vs_builder": true,
+     "vs_labeller3": true,
+     "vs_either": true
+    },
+    "type": {
+     "contract": "annulment",
+     "builder": "annulment",
+     "labeller3": "annulment",
+     "vs_builder": true,
+     "vs_labeller3": true,
+     "vs_either": true
+    },
+    "conditional": {
+     "contract": false,
+     "builder": false,
+     "labeller3": false,
+     "vs_builder": true,
+     "vs_labeller3": true,
+     "vs_either": true
+    },
+    "share": {
+     "contract": 100,
+     "builder": 100,
+     "labeller3": 100,
+     "vs_builder": true,
+     "vs_labeller3": true,
+     "vs_either": true
+    },
+    "kaek": {
+     "contract": "001570412345",
+     "builder": "001570412345",
+     "labeller3": "001570412345",
+     "vs_builder": true,
+     "vs_labeller3": true,
+     "vs_either": true
+    },
+    "auction": {
+     "contract": "991571",
+     "builder": "991571",
+     "labeller3": "991571",
+     "vs_builder": true,
+     "vs_labeller3": true,
+     "vs_either": true
+    },
+    "date": {
+     "contract": "",
+     "builder": "2024-02-21",
+     "labeller3": "2024-02-21",
+     "vs_builder": false,
+     "vs_labeller3": false,
+     "vs_either": false
+    }
+   },
+   "exact_vs_builder": false,
+   "exact_vs_labeller3": false,
+   "exact_vs_either": false
+  },
+  "d02": {
+   "contract": {
+    "page": true,
+    "outcome": "grants",
+    "type": "suspension",
+    "conditional": true,
+    "share": 50,
+    "kaek": "001180334512",
+    "auction": "",
+    "date": "2024-01-10"
+   },
+   "no_reading": null,
+   "effect": "NONE",
+   "effect_expected": "NONE",
+   "effect_right": true,
+   "why": "granted on a condition (for example a guarantee): the record decides",
+   "fields": {
+    "outcome": {
+     "contract": "grants",
+     "builder": "grants",
+     "labeller3": "grants",
+     "vs_builder": true,
+     "vs_labeller3": true,
+     "vs_either": true
+    },
+    "type": {
+     "contract": "suspension",
+     "builder": "suspension",
+     "labeller3": "suspension",
+     "vs_builder": true,
+     "vs_labeller3": true,
+     "vs_either": true
+    },
+    "conditional": {
+     "contract": true,
+     "builder": true,
+     "labeller3": true,
+     "vs_builder": true,
+     "vs_labeller3": true,
+     "vs_either": true
+    },
+    "share": {
+     "contract": 50,
+     "builder": 50,
+     "labeller3": 50,
+     "vs_builder": true,
+     "vs_labeller3": true,
+     "vs_either": true
+    },
+    "kaek": {
+     "contract": "001180334512",
+     "builder": "001180334512",
+     "labeller3": "001180334512",
+     "vs_builder": true,
+     "vs_labeller3": true,
+     "vs_either": true
+    },
+    "auction": {
+     "contract": "",
+     "builder": "",
+     "labeller3": "",
+     "vs_builder": true,
+     "vs_labeller3": true,
+     "vs_either": true
+    },
+    "date": {
+     "contract": "2024-01-10",
+     "builder": "2024-01-10",
+     "labeller3": "2024-01-10",
+     "vs_builder": true,
+     "vs_labeller3": true,
+     "vs_either": true
+    }
+   },
+   "exact_vs_builder": true,
+   "exact_vs_labeller3": true,
+   "exact_vs_either": true
+  },
+  "d03": {
+   "contract": {
+    "page": true,
+    "outcome": "grants",
+    "type": "annulment",
+    "conditional": false,
+    "share": 100,
+    "kaek": "001429073318",
+    "auction": "991429",
+    "date": "2023-09-13"
+   },
+   "no_reading": null,
+   "effect": "ANNULS",
+   "effect_expected": "ANNULS",
+   "effect_right": true,
+   "why": "the court annuls the auction",
+   "fields": {
+    "outcome": {
+     "contract": "grants",
+     "builder": "grants",
+     "labeller3": "grants",
+     "vs_builder": true,
+     "vs_labeller3": true,
+     "vs_either": true
+    },
+    "type": {
+     "contract": "annulment",
+     "builder": "annulment",
+     "labeller3": "annulment",
+     "vs_builder": true,
+     "vs_labeller3": true,
+     "vs_either": true
+    },
+    "conditional": {
+     "contract": false,
+     "builder": false,
+     "labeller3": false,
+     "vs_builder": true,
+     "vs_labeller3": true,
+     "vs_either": true
+    },
+    "share": {
+     "contract": 100,
+     "builder": 100,
+     "labeller3": 100,
+     "vs_builder": true,
+     "vs_labeller3": true,
+     "vs_either": true
+    },
+    "kaek": {
+     "contract": "001429073318",
+     "builder": "001429073318",
+     "labeller3": "001429073318",
+     "vs_builder": true,
+     "vs_labeller3": true,
+     "vs_either": true
+    },
+    "auction": {
+     "contract": "991429",
+     "builder": "991429",
+     "labeller3": "991429",
+     "vs_builder": true,
+     "vs_labeller3": true,
+     "vs_either": true
+    },
+    "date": {
+     "contract": "2023-09-13",
+     "builder": "2023-09-13",
+     "labeller3": "2023-09-13",
+     "vs_builder": true,
+     "vs_labeller3": true,
+     "vs_either": true
+    }
+   },
+   "exact_vs_builder": true,
+   "exact_vs_labeller3": true,
+   "exact_vs_either": true
+  },
+  "d04": {
+   "contract": {
+    "page": true,
+    "outcome": "grants",
+    "type": "suspension",
+    "conditional": true,
+    "share": 100,
+    "kaek": "001443025117/0/2",
+    "auction": "991509",
+    "date": "2025-12-17"
+   },
+   "no_reading": null,
+   "effect": "NONE",
+   "effect_expected": "NONE",
+   "effect_right": true,
+   "why": "granted on a condition (for example a guarantee): the record decides",
+   "fields": {
+    "outcome": {
+     "contract": "grants",
+     "builder": "grants",
+     "labeller3": "grants",
+     "vs_builder": true,
+     "vs_labeller3": true,
+     "vs_either": true
+    },
+    "type": {
+     "contract": "suspension",
+     "builder": "suspension",
+     "labeller3": "suspension",
+     "vs_builder": true,
+     "vs_labeller3": true,
+     "vs_either": true
+    },
+    "conditional": {
+     "contract": true,
+     "builder": true,
+     "labeller3": true,
+     "vs_builder": true,
+     "vs_labeller3": true,
+     "vs_either": true
+    },
+    "share": {
+     "contract": 100,
+     "builder": 100,
+     "labeller3": 100,
+     "vs_builder": true,
+     "vs_labeller3": true,
+     "vs_either": true
+    },
+    "kaek": {
+     "contract": "001443025117/0/2",
+     "builder": "001443025117/0/2",
+     "labeller3": "001443025117/0/2",
+     "vs_builder": true,
+     "vs_labeller3": true,
+     "vs_either": true
+    },
+    "auction": {
+     "contract": "991509",
+     "builder": "991509",
+     "labeller3": "991509",
+     "vs_builder": true,
+     "vs_labeller3": true,
+     "vs_either": true
+    },
+    "date": {
+     "contract": "2025-12-17",
+     "builder": "2025-12-17",
+     "labeller3": "2025-12-17",
+     "vs_builder": true,
+     "vs_labeller3": true,
+     "vs_either": true
+    }
+   },
+   "exact_vs_builder": true,
+   "exact_vs_labeller3": true,
+   "exact_vs_either": true
+  },
+  "d05": {
+   "contract": {
+    "page": true,
+    "outcome": "partial",
+    "type": "annulment",
+    "conditional": false,
+    "share": 100,
+    "kaek": "001617052291",
+    "auction": "",
+    "date": "2024-04-24"
+   },
+   "no_reading": null,
+   "effect": "NONE",
+   "effect_expected": "NONE",
+   "effect_right": true,
+   "why": "the court does not grant the annulment application (partial)",
+   "fields": {
+    "outcome": {
+     "contract": "partial",
+     "builder": "partial",
+     "labeller3": "partial",
+     "vs_builder": true,
+     "vs_labeller3": true,
+     "vs_either": true
+    },
+    "type": {
+     "contract": "annulment",
+     "builder": "annulment",
+     "labeller3": "annulment",
+     "vs_builder": true,
+     "vs_labeller3": true,
+     "vs_either": true
+    },
+    "conditional": {
+     "contract": false,
+     "builder": false,
+     "labeller3": false,
+     "vs_builder": true,
+     "vs_labeller3": true,
+     "vs_either": true
+    },
+    "share": {
+     "contract": 100,
+     "builder": 100,
+     "labeller3": 100,
+     "vs_builder": true,
+     "vs_labeller3": true,
+     "vs_either": true
+    },
+    "kaek": {
+     "contract": "001617052291",
+     "builder": "001617052291",
+     "labeller3": "001617052291",
+     "vs_builder": true,
+     "vs_labeller3": true,
+     "vs_either": true
+    },
+    "auction": {
+     "contract": "",
+     "builder": "",
+     "labeller3": "",
+     "vs_builder": true,
+     "vs_labeller3": true,
+     "vs_either": true
+    },
+    "date": {
+     "contract": "2024-04-24",
+     "builder": "2024-04-24",
+     "labeller3": "2024-04-24",
+     "vs_builder": true,
+     "vs_labeller3": true,
+     "vs_either": true
+    }
+   },
+   "exact_vs_builder": true,
+   "exact_vs_labeller3": true,
+   "exact_vs_either": true
+  },
+  "d06": {
+   "contract": {
+    "page": true,
+    "outcome": "grants",
+    "type": "suspension",
+    "conditional": false,
+    "share": 100,
+    "kaek": "001198076540",
+    "auction": "991198",
+    "date": "2026-07-15"
+   },
+   "no_reading": null,
+   "effect": "SUSPENDS",
+   "effect_expected": "SUSPENDS",
+   "effect_right": true,
+   "why": "the court suspends the auction",
+   "fields": {
+    "outcome": {
+     "contract": "grants",
+     "builder": "grants",
+     "labeller3": "grants",
+     "vs_builder": true,
+     "vs_labeller3": true,
+     "vs_either": true
+    },
+    "type": {
+     "contract": "suspension",
+     "builder": "suspension",
+     "labeller3": "suspension",
+     "vs_builder": true,
+     "vs_labeller3": true,
+     "vs_either": true
+    },
+    "conditional": {
+     "contract": false,
+     "builder": false,
+     "labeller3": false,
+     "vs_builder": true,
+     "vs_labeller3": true,
+     "vs_either": true
+    },
+    "share": {
+     "contract": 100,
+     "builder": 100,
+     "labeller3": 100,
+     "vs_builder": true,
+     "vs_labeller3": true,
+     "vs_either": true
+    },
+    "kaek": {
+     "contract": "001198076540",
+     "builder": "001198076540",
+     "labeller3": "001198076540",
+     "vs_builder": true,
+     "vs_labeller3": true,
+     "vs_either": true
+    },
+    "auction": {
+     "contract": "991198",
+     "builder": "991198",
+     "labeller3": "991198",
+     "vs_builder": true,
+     "vs_labeller3": true,
+     "vs_either": true
+    },
+    "date": {
+     "contract": "2026-07-15",
+     "builder": "2026-07-15",
+     "labeller3": "2026-07-15",
+     "vs_builder": true,
+     "vs_labeller3": true,
+     "vs_either": true
+    }
+   },
+   "exact_vs_builder": true,
+   "exact_vs_labeller3": true,
+   "exact_vs_either": true
+  },
+  "d07": {
+   "contract": {
+    "page": true,
+    "outcome": "grants",
+    "type": "suspension",
+    "conditional": false,
+    "share": 100,
+    "kaek": "001094038826",
+    "auction": "",
+    "date": "2025-06-11"
+   },
+   "no_reading": null,
+   "effect": "SUSPENDS",
+   "effect_expected": "SUSPENDS",
+   "effect_right": true,
+   "why": "the court suspends the auction",
+   "fields": {
+    "outcome": {
+     "contract": "grants",
+     "builder": "grants",
+     "labeller3": "grants",
+     "vs_builder": true,
+     "vs_labeller3": true,
+     "vs_either": true
+    },
+    "type": {
+     "contract": "suspension",
+     "builder": "suspension",
+     "labeller3": "suspension",
+     "vs_builder": true,
+     "vs_labeller3": true,
+     "vs_either": true
+    },
+    "conditional": {
+     "contract": false,
+     "builder": false,
+     "labeller3": false,
+     "vs_builder": true,
+     "vs_labeller3": true,
+     "vs_either": true
+    },
+    "share": {
+     "contract": 100,
+     "builder": 100,
+     "labeller3": 100,
+     "vs_builder": true,
+     "vs_labeller3": true,
+     "vs_either": true
+    },
+    "kaek": {
+     "contract": "001094038826",
+     "builder": "001094038826",
+     "labeller3": "001094038826",
+     "vs_builder": true,
+     "vs_labeller3": true,
+     "vs_either": true
+    },
+    "auction": {
+     "contract": "",
+     "builder": "",
+     "labeller3": "",
+     "vs_builder": true,
+     "vs_labeller3": true,
+     "vs_either": true
+    },
+    "date": {
+     "contract": "2025-06-11",
+     "builder": "2025-06-11",
+     "labeller3": "2025-06-11",
+     "vs_builder": true,
+     "vs_labeller3": true,
+     "vs_either": true
+    }
+   },
+   "exact_vs_builder": true,
+   "exact_vs_labeller3": true,
+   "exact_vs_either": true
+  },
+  "d08": {
+   "contract": {
+    "page": true,
+    "outcome": "partial",
+    "type": "annulment",
+    "conditional": false,
+    "share": 100,
+    "kaek": "",
+    "auction": "",
+    "date": ""
+   },
+   "no_reading": null,
+   "effect": "NONE",
+   "effect_expected": "NONE",
+   "effect_right": true,
+   "why": "the operative part prints no land-registry code",
+   "fields": {
+    "outcome": {
+     "contract": "partial",
+     "builder": "partial",
+     "labeller3": "partial",
+     "vs_builder": true,
+     "vs_labeller3": true,
+     "vs_either": true
+    },
+    "type": {
+     "contract": "annulment",
+     "builder": "annulment",
+     "labeller3": "annulment",
+     "vs_builder": true,
+     "vs_labeller3": true,
+     "vs_either": true
+    },
+    "conditional": {
+     "contract": false,
+     "builder": false,
+     "labeller3": false,
+     "vs_builder": true,
+     "vs_labeller3": true,
+     "vs_either": true
+    },
+    "share": {
+     "contract": 100,
+     "builder": 100,
+     "labeller3": 100,
+     "vs_builder": true,
+     "vs_labeller3": true,
+     "vs_either": true
+    },
+    "kaek": {
+     "contract": "",
+     "builder": "",
+     "labeller3": "",
+     "vs_builder": true,
+     "vs_labeller3": true,
+     "vs_either": true
+    },
+    "auction": {
+     "contract": "",
+     "builder": "",
+     "labeller3": "",
+     "vs_builder": true,
+     "vs_labeller3": true,
+     "vs_either": true
+    },
+    "date": {
+     "contract": "",
+     "builder": "",
+     "labeller3": "",
+     "vs_builder": true,
+     "vs_labeller3": true,
+     "vs_either": true
+    }
+   },
+   "exact_vs_builder": true,
+   "exact_vs_labeller3": true,
+   "exact_vs_either": true
+  },
+  "d09": {
+   "contract": {
+    "page": true,
+    "outcome": "partial",
+    "type": "suspension",
+    "conditional": false,
+    "share": 100,
+    "kaek": "",
+    "auction": "",
+    "date": ""
+   },
+   "no_reading": null,
+   "effect": "NONE",
+   "effect_expected": "NONE",
+   "effect_right": true,
+   "why": "the operative part prints no land-registry code",
+   "fields": {
+    "outcome": {
+     "contract": "partial",
+     "builder": "partial",
+     "labeller3": "partial",
+     "vs_builder": true,
+     "vs_labeller3": true,
+     "vs_either": true
+    },
+    "type": {
+     "contract": "suspension",
+     "builder": "suspension",
+     "labeller3": "suspension",
+     "vs_builder": true,
+     "vs_labeller3": true,
+     "vs_either": true
+    },
+    "conditional": {
+     "contract": false,
+     "builder": false,
+     "labeller3": false,
+     "vs_builder": true,
+     "vs_labeller3": true,
+     "vs_either": true
+    },
+    "share": {
+     "contract": 100,
+     "builder": 100,
+     "labeller3": 100,
+     "vs_builder": true,
+     "vs_labeller3": true,
+     "vs_either": true
+    },
+    "kaek": {
+     "contract": "",
+     "builder": "",
+     "labeller3": "",
+     "vs_builder": true,
+     "vs_labeller3": true,
+     "vs_either": true
+    },
+    "auction": {
+     "contract": "",
+     "builder": "",
+     "labeller3": "",
+     "vs_builder": true,
+     "vs_labeller3": true,
+     "vs_either": true
+    },
+    "date": {
+     "contract": "",
+     "builder": "",
+     "labeller3": "",
+     "vs_builder": true,
+     "vs_labeller3": true,
+     "vs_either": true
+    }
+   },
+   "exact_vs_builder": true,
+   "exact_vs_labeller3": true,
+   "exact_vs_either": true
+  },
+  "d10": {
+   "contract": {
+    "page": true,
+    "outcome": "rejects",
+    "type": "other",
+    "conditional": false,
+    "share": 100,
+    "kaek": "",
+    "auction": "",
+    "date": ""
+   },
+   "no_reading": null,
+   "effect": "NONE",
+   "effect_expected": "NONE",
+   "effect_right": true,
+   "why": "the operative part prints no land-registry code",
+   "fields": {
+    "outcome": {
+     "contract": "rejects",
+     "builder": "rejects",
+     "labeller3": "rejects",
+     "vs_builder": true,
+     "vs_labeller3": true,
+     "vs_either": true
+    },
+    "type": {
+     "contract": "other",
+     "builder": "suspension",
+     "labeller3": "other",
+     "vs_builder": false,
+     "vs_labeller3": true,
+     "vs_either": true
+    },
+    "conditional": {
+     "contract": false,
+     "builder": false,
+     "labeller3": false,
+     "vs_builder": true,
+     "vs_labeller3": true,
+     "vs_either": true
+    },
+    "share": {
+     "contract": 100,
+     "builder": 100,
+     "labeller3": 100,
+     "vs_builder": true,
+     "vs_labeller3": true,
+     "vs_either": true
+    },
+    "kaek": {
+     "contract": "",
+     "builder": "",
+     "labeller3": "",
+     "vs_builder": true,
+     "vs_labeller3": true,
+     "vs_either": true
+    },
+    "auction": {
+     "contract": "",
+     "builder": "",
+     "labeller3": "",
+     "vs_builder": true,
+     "vs_labeller3": true,
+     "vs_either": true
+    },
+    "date": {
+     "contract": "",
+     "builder": "",
+     "labeller3": "",
+     "vs_builder": true,
+     "vs_labeller3": true,
+     "vs_either": true
+    }
+   },
+   "exact_vs_builder": false,
+   "exact_vs_labeller3": true,
+   "exact_vs_either": true
+  }
+ },
+ "contract_totals": {
+  "builder": "68 of 70 fields, 8 of 10 decisions exact",
+  "labeller3": "69 of 70 fields, 9 of 10 decisions exact",
+  "either": "69 of 70 fields, 9 of 10 decisions exact"
+ },
+ "contract_effects": "10 of 10 effects as frozen (4 of 4 that should move money, 6 of 6 that should not)"
+}

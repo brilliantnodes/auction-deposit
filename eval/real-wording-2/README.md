@@ -54,10 +54,47 @@ label says that they are edited test copies.
 1. Make the edited copies, their pages and the builder's readings, and freeze
    them (`FROZEN.json`).
 2. An independent labeller reads `texts/` only and writes its own readings.
-   They are committed unchanged before any reading.
+   They are committed unchanged before any reading (done: `labels-3.json`,
+   with `FROZEN-2.json`).
 3. Run the set once on v2.1, score it against both readings by the first set's
    rules (`tools/real_wording/compare.py`), and publish the result, misses
-   included.
+   included (done, below).
+
+## Result of the one run (run r2, Wed 9 Dec 2026, 16:01 to 16:04 Dubai)
+
+Each decision was read once on GenLayer Studio with the ruling probe, which is
+v2.1's own reading code (`tools/real_wording/run_real.py --set2`; record
+[`examples/probes/real-wording-2-r2.json`](../../examples/probes/real-wording-2-r2.json);
+scores [`result-r2.json`](result-r2.json), by the rules fixed before the run
+in `tools/real_wording/compare2.py`). All 10 transactions were accepted; in 9
+of them every active validator agreed, in one (d09) one of four disagreed.
+
+**Money: 10 of 10 effects as frozen.** All four decisions that should move
+money did: d01 and d03 annulled the auction (every deposit back), d06 and d07
+suspended it (every deposit back). All six that should not, did not: d02 and
+d04 (conditional), d05 (accepted only in part), d08, d09 and d10 (no
+land-registry code in the order).
+
+| compared with | fields equal | decisions exactly equal |
+|---|---|---|
+| the builder's readings (`expected.json`) | 68 of 70 | 8 of 10 |
+| the independent labeller's (`labels-3.json`) | 69 of 70 | 9 of 10 |
+| at least one of the two | 69 of 70 | 9 of 10 |
+
+On what the court did (outcome, type, condition, share) the validators matched
+the labeller on 40 of 40 fields. On the codes and dates the orders print, they
+matched 17 of 18; the other 12 identifier fields are blank in every reading.
+
+Where the contract differs:
+- **d01, the auction date (a miss against both readers, as in the first
+  set).** The order prints the date only inside the number of the auction
+  report ("…/21-2-2024 έκθεση"). Both readers took it; v2.1 stored no date. The
+  order's own auction code identified the auction, so the annulment moved the
+  money as frozen.
+- **d10, the type.** v2.1 read "other", as the labeller did; the builder had
+  "suspension". No effect on money (the application is rejected).
+
+The two readers agree on 69 of 70 fields (`agreement.json`).
 
 ## Limits
 
